@@ -1,10 +1,10 @@
 {
-  "version": "1.10.14",
+  "version": "1.10.17",
   "stats": {
     "cloudstream": 140,
     "passive": 1,
     "nuvioTotal": 140,
-    "nuvioActive": 139,
+    "nuvioActive": 138,
     "liveRows": 9,
     "liveChannels": 184
   },
@@ -500,7 +500,7 @@
       "icon": "assets/icons/diziboxtv.png",
       "cloudstream": false,
       "passive": true,
-      "nuvio": true,
+      "nuvio": false,
       "nuvioAddon": false,
       "vpnNote": false
     },
