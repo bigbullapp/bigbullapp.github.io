@@ -1,12 +1,12 @@
 {
-  "version": "1.10.24",
+  "version": "1.10.25",
   "stats": {
     "cloudstream": 140,
     "passive": 1,
     "nuvioTotal": 140,
     "nuvioActive": 138,
-    "liveRows": 9,
-    "liveChannels": 184
+    "liveRows": 7,
+    "liveChannels": 183
   },
   "providers": [
     {
