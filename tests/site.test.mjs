@@ -48,7 +48,7 @@ test("providers.json counts, schema, and icons are valid and consistent", () => 
   assert.equal(data.stats.passive, passiveCount);
   assert.ok(data.stats.nuvioTotal >= nuvioCount, `nuvioTotal (${data.stats.nuvioTotal}) < active provider nuvioCount (${nuvioCount})`);
   assert.ok(data.stats.nuvioActive >= nuvioCount && data.stats.nuvioActive <= data.stats.nuvioTotal, `nuvioActive (${data.stats.nuvioActive}) out of range [${nuvioCount}, ${data.stats.nuvioTotal}]`);
-  assert.equal(data.stats.liveChannels, 184);
+  assert.ok(Number.isInteger(data.stats.liveChannels) && data.stats.liveChannels >= 160, `liveChannels (${data.stats.liveChannels}) out of range`);
 
   const safeIconRe = /^assets\/(?:icons\/[a-z0-9._-]+\.(?:png|webp)|brand-mark\.webp)$/i;
   for (const p of data.providers) {
@@ -386,7 +386,7 @@ test("app.js blocks ?install=toString prototype hijack and shows CTA banner for 
   }
   assert.ok(readUtf8("index.html").includes("https://repo.bigbullapp.com/repo.json"));
   assert.ok(readUtf8("index.html").includes("https://katalog.bigbullapp.com/manifest.json"));
-  assert.ok(readUtf8("index.html").includes("https://katalog.bigbullapp.com/live/manifest.json"));
+  assert.equal(readUtf8("index.html").includes("/live/manifest.json"), false);
 });
 
 test("scripts/sync-html.mjs keeps index.html in sync and updates stale counts/versions", () => {

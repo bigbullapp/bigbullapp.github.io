@@ -921,12 +921,6 @@
       label: "BigBullApp Katalog addon'u",
       actionLabel: "Nuvio'ya Ekle",
       uri: "nuvio://katalog.bigbullapp.com/manifest.json"
-    },
-    "nuvio-canli": {
-      tabId: "tab-nuvio",
-      label: "BigBull Canlı TV addon'u",
-      actionLabel: "Nuvio'ya Ekle",
-      uri: "nuvio://katalog.bigbullapp.com/live/manifest.json"
     }
   });
 
