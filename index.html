@@ -178,10 +178,7 @@
 
         <section id="kurulum" class="install-glass" aria-labelledby="install-heading">
           <div class="install-head">
-            <div class="install-title-group">
-              <h2 id="install-heading">Kurulum</h2>
-              <p class="install-subtitle">Ayarlar ekranından bağlantıyı ekleyin</p>
-            </div>
+            <h2 id="install-heading">Kurulum</h2>
 
             <div class="tablist" role="tablist" aria-label="İstemci seçimi">
               <button
@@ -214,17 +211,10 @@
           </div>
 
           <div id="panel-cs" class="install-panel" role="tabpanel" aria-labelledby="tab-cs">
-            <p class="panel-path">
-              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
-                <rect x="2" y="4" width="20" height="14" rx="2"></rect>
-                <path d="M8 20h8M12 18v2"></path>
-              </svg>
-              <span>Tek tıkla doğrudan Cloudstream'e ekleyin (VPN gerekmez) veya Ayarlar › Eklentiler › Depo Ekle ekranına adresi yapıştırın.</span>
-            </p>
             <div class="install-list">
               <div class="install-row">
                 <div class="install-meta">
-                  <span class="install-label">Depo Adresi (VPN'siz Doğrudan Kurulum)</span>
+                  <span class="install-label">Depo Adresi (VPN'siz)</span>
                   <code class="install-code">https://repo.bigbullapp.com/repo.json</code>
                 </div>
                 <div class="install-actions">
@@ -246,7 +236,7 @@
 
               <div class="install-row">
                 <div class="install-meta">
-                  <span class="install-label">Kısa Kod (Release Sürüm · VPN'siz)</span>
+                  <span class="install-label">Kısa Kod (VPN'siz)</span>
                   <code class="install-code">!bigbull</code>
                 </div>
                 <div class="install-actions">
@@ -262,7 +252,7 @@
 
               <div class="install-row">
                 <div class="install-meta">
-                  <span class="install-label">Kısa Kod (Yalnız VPN)</span>
+                  <span class="install-label">Kısa Kod (VPN)</span>
                   <code class="install-code">bigbullapp</code>
                 </div>
                 <div class="install-actions">
@@ -279,13 +269,6 @@
           </div>
 
           <div id="panel-nuvio" class="install-panel" role="tabpanel" aria-labelledby="tab-nuvio" hidden>
-            <p class="panel-path">
-              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
-                <circle cx="12" cy="12" r="9"></circle>
-                <path d="M12 8v4m0 4h.01"></path>
-              </svg>
-              <span>Yalnız resmi sideload sürümde çalışır. Plugin deposunu kopyalayıp Plugins ekranına ekleyin; Katalog ve Canlı TV addon'larını tek tıkla, akış kartı rozet paketini ise Badge URLs alanına yapıştırarak ekleyebilirsiniz.</span>
-            </p>
             <div class="install-list">
               <div class="install-row">
                 <div class="install-meta">
@@ -305,7 +288,7 @@
 
               <div class="install-row">
                 <div class="install-meta">
-                  <span class="install-label">BigBullApp Katalog (Film, Dizi &amp; Canlı TV)</span>
+                  <span class="install-label">Katalog</span>
                   <code class="install-code">https://katalog.bigbullapp.com/manifest.json</code>
                 </div>
                 <div class="install-actions">
@@ -313,9 +296,9 @@
                     <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
                       <path d="M12 5v14M5 12h14"></path>
                     </svg>
-                    <span>Nuvio'ya Ekle</span><span class="visually-hidden"> (BigBullApp Katalog)</span>
+                    <span>Nuvio'ya Ekle</span><span class="visually-hidden"> (Katalog)</span>
                   </a>
-                  <button type="button" class="copy-btn" data-copy="https://katalog.bigbullapp.com/manifest.json" aria-label="Kopyala: BigBullApp Katalog adresi">
+                  <button type="button" class="copy-btn" data-copy="https://katalog.bigbullapp.com/manifest.json" aria-label="Kopyala: Katalog adresi">
                     <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
                       <rect x="9" y="9" width="13" height="13" rx="2"></rect>
                       <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
@@ -327,36 +310,34 @@
 
               <div class="install-row">
                 <div class="install-meta">
-                  <span class="install-label">BigBullApp Koleksiyonlar (Türler &amp; Raflar · İsteğe Bağlı)</span>
+                  <span class="install-label">Koleksiyonlar</span>
                   <code class="install-code">https://katalog.bigbullapp.com/collections.json</code>
-                  <p class="install-note">Ana ekranı şişirmeden Öne Çıkanlar, 16 Türkçe Tür (Aksiyon, Dram, Komedi, Bilim Kurgu, Korku…) ve Canlı TV klasör raflarını ekler; TMDB anahtarı gerekmez. NuvioTV'de URL'yi (Koleksiyonlar → İçe Aktar → URL), NuvioMobile'da ise "JSON Kopyala (Mobil)" butonuyla kopyaladığınız JSON metnini (Ayarlar → Koleksiyonlar → İçe Aktar) yapıştırın.</p>
                 </div>
                 <div class="install-actions">
-                  <button type="button" class="copy-btn" data-copy-json="https://katalog.bigbullapp.com/collections.json">
+                  <button type="button" class="copy-btn" data-copy-json="https://katalog.bigbullapp.com/collections.json" aria-label="JSON (Mobil) kopyala: Koleksiyonlar">
                     <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
                       <rect x="9" y="9" width="13" height="13" rx="2"></rect>
                       <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                     </svg>
-                    <span class="copy-label">JSON Kopyala (Mobil)</span>
+                    <span class="copy-label">JSON (Mobil)</span>
                   </button>
-                  <button type="button" class="copy-btn" data-copy="https://katalog.bigbullapp.com/collections.json">
+                  <button type="button" class="copy-btn" data-copy="https://katalog.bigbullapp.com/collections.json" aria-label="URL (TV) kopyala: Koleksiyonlar">
                     <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
                       <rect x="9" y="9" width="13" height="13" rx="2"></rect>
                       <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                     </svg>
-                    <span class="copy-label">URL Kopyala (TV)</span>
+                    <span class="copy-label">URL (TV)</span>
                   </button>
                 </div>
               </div>
 
               <div class="install-row">
                 <div class="install-meta">
-                  <span class="install-label">Özel Rozet Paketi (Badge URL · İsteğe Bağlı)</span>
+                  <span class="install-label">Badges</span>
                   <code class="install-code">https://bigbullapp.github.io/badges/bigbull-badges.json</code>
-                  <p class="install-note">Nuvio akış kartlarının altında çözünürlük (8K/4K/2K/1080p/720p), HDR/Dolby Vision, BluRay/WEB-DL/REMUX, Atmos/DTS/AAC, Netflix/Prime/Disney+/BluTV/Exxen/Tabii platformları ve TR Dublaj/Altyazı dahil 78 renkli görsel rozet gösterir. Adresi kopyalayıp Nuvio → Ayarlar → Badge URLs bölümüne yapıştırın.</p>
                 </div>
                 <div class="install-actions">
-                  <button type="button" class="copy-btn" data-copy="https://bigbullapp.github.io/badges/bigbull-badges.json" aria-label="Kopyala: Nuvio özel rozet paketi adresi">
+                  <button type="button" class="copy-btn" data-copy="https://bigbullapp.github.io/badges/bigbull-badges.json" aria-label="Kopyala: Badges adresi">
                     <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
                       <rect x="9" y="9" width="13" height="13" rx="2"></rect>
                       <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>

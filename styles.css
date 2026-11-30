@@ -755,27 +755,15 @@
   .install-head {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
     gap: 20px;
-    padding-block-end: 20px;
+    padding-block-end: 16px;
     border-block-end: 1px solid var(--border-hairline);
   }
 
-  .install-title-group {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 14px;
-  }
-
-  .install-title-group h2 {
+  .install-head h2 {
     font-size: var(--text-xl);
-  }
-
-  .install-subtitle {
-    font-size: var(--text-sm);
-    color: var(--text-secondary);
   }
 
   .tablist {
@@ -808,7 +796,7 @@
   }
 
   .install-panel {
-    padding-block-start: 20px;
+    padding-block-start: 4px;
   }
 
   .install-cta-banner {
@@ -835,15 +823,6 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-  }
-
-  .panel-path {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: var(--text-sm);
-    color: var(--text-secondary);
-    margin-block-end: 16px;
   }
 
   .install-list {
@@ -884,13 +863,6 @@
     color: var(--text-secondary);
     overflow-wrap: anywhere;
     line-height: 1.5;
-  }
-
-  .install-note {
-    font-size: var(--text-xs);
-    color: var(--text-secondary);
-    line-height: 1.5;
-    margin: 2px 0 0;
   }
 
   .install-actions {
