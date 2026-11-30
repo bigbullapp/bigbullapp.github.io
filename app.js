@@ -267,8 +267,28 @@
     return svg;
   }
 
-  function markCopied(button, value) {
+  var jsonCopyCache = Object.create(null);
+  var lastCopyAnnouncement = "";
+
+  function announceCopy(message) {
+    if (!refs.copyAnnouncer) return;
+    var next = message === lastCopyAnnouncement ? message + "\u00A0" : message;
+    lastCopyAnnouncement = message;
+    refs.copyAnnouncer.textContent = next;
+  }
+
+  function getOriginalCopyLabel(button, labelSpan) {
+    var orig = button.getAttribute("data-orig-label");
+    if (!orig && labelSpan) {
+      orig = labelSpan.textContent || "Kopyala";
+      button.setAttribute("data-orig-label", orig);
+    }
+    return orig || "Kopyala";
+  }
+
+  function markCopied(button, value, announceText) {
     var labelSpan = button.querySelector(".copy-label");
+    var origLabel = getOriginalCopyLabel(button, labelSpan);
     var existingIcon = button.querySelector("svg");
     if (existingIcon) {
       button.replaceChild(createSvgIcon("check"), existingIcon);
@@ -276,11 +296,10 @@
     if (labelSpan) {
       labelSpan.textContent = "Kopyalandı";
     }
+    button.classList.remove("is-copy-failed");
     button.classList.add("is-copied");
 
-    if (refs.copyAnnouncer) {
-      refs.copyAnnouncer.textContent = value + " panoya kopyalandı.";
-    }
+    announceCopy(announceText || (value + " panoya kopyalandı."));
 
     if (button._copyTimer) {
       window.clearTimeout(button._copyTimer);
@@ -291,25 +310,46 @@
         button.replaceChild(createSvgIcon("copy"), iconNow);
       }
       if (labelSpan) {
-        labelSpan.textContent = "Kopyala";
+        labelSpan.textContent = origLabel;
       }
       button.classList.remove("is-copied");
     }, 1800);
   }
 
-  function copyText(text, button) {
+  function markCopyFailed(button) {
+    var labelSpan = button.querySelector(".copy-label");
+    var origLabel = getOriginalCopyLabel(button, labelSpan);
+    if (labelSpan) {
+      labelSpan.textContent = "Kopyalanamadı";
+    }
+    button.classList.remove("is-copied");
+    button.classList.add("is-copy-failed");
+    announceCopy("Kopyalama başarısız oldu. Tekrar deneyin.");
+
+    if (button._copyTimer) {
+      window.clearTimeout(button._copyTimer);
+    }
+    button._copyTimer = window.setTimeout(function () {
+      if (labelSpan) {
+        labelSpan.textContent = origLabel;
+      }
+      button.classList.remove("is-copy-failed");
+    }, 2000);
+  }
+
+  function copyText(text, button, announceText) {
     if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
       navigator.clipboard.writeText(text).then(function () {
-        markCopied(button, text);
+        markCopied(button, text, announceText);
       }).catch(function () {
-        fallbackCopy(text, button);
+        fallbackCopy(text, button, announceText);
       });
       return;
     }
-    fallbackCopy(text, button);
+    fallbackCopy(text, button, announceText);
   }
 
-  function fallbackCopy(text, button) {
+  function fallbackCopy(text, button, announceText) {
     var area = document.createElement("textarea");
     area.value = text;
     area.setAttribute("readonly", "");
@@ -323,8 +363,12 @@
     area.select();
     try {
       if (document.execCommand("copy")) {
-        markCopied(button, text);
+        markCopied(button, text, announceText);
+      } else {
+        markCopyFailed(button);
       }
+    } catch (e) {
+      markCopyFailed(button);
     } finally {
       document.body.removeChild(area);
       if (button && typeof button.focus === "function") {
@@ -333,9 +377,63 @@
     }
   }
 
+  function fetchJsonText(url) {
+    if (jsonCopyCache[url]) {
+      return Promise.resolve(jsonCopyCache[url]);
+    }
+    return window.fetch(url, { headers: { Accept: "application/json" } }).then(function (res) {
+      if (!res || !res.ok) {
+        throw new Error("HTTP " + (res ? res.status : 0));
+      }
+      return res.text();
+    }).then(function (text) {
+      JSON.parse(text);
+      jsonCopyCache[url] = text;
+      return text;
+    });
+  }
+
+  function copyRemoteJson(url, button) {
+    var okMsg = "Koleksiyon JSON içeriği panoya kopyalandı.";
+    if (jsonCopyCache[url]) {
+      copyText(jsonCopyCache[url], button, okMsg);
+      return;
+    }
+    if (
+      navigator.clipboard &&
+      typeof navigator.clipboard.write === "function" &&
+      typeof window.ClipboardItem === "function" &&
+      typeof window.Blob === "function"
+    ) {
+      var blobPromise = fetchJsonText(url).then(function (text) {
+        return new window.Blob([text], { type: "text/plain" });
+      });
+      navigator.clipboard.write([new window.ClipboardItem({ "text/plain": blobPromise })]).then(function () {
+        markCopied(button, url, okMsg);
+      }).catch(function () {
+        fetchJsonText(url).then(function (text) {
+          copyText(text, button, okMsg);
+        }).catch(function () {
+          markCopyFailed(button);
+        });
+      });
+      return;
+    }
+    fetchJsonText(url).then(function (text) {
+      copyText(text, button, okMsg);
+    }).catch(function () {
+      markCopyFailed(button);
+    });
+  }
+
   function initCopyButtons() {
     refs.copyButtons.forEach(function (button) {
       button.addEventListener("click", function () {
+        var jsonUrl = button.getAttribute("data-copy-json");
+        if (jsonUrl) {
+          copyRemoteJson(jsonUrl, button);
+          return;
+        }
         var value = button.getAttribute("data-copy");
         if (value) {
           copyText(value, button);

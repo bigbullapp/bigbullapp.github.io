@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#070B18">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F+2Oej1TmnvH5j8nQz00TuHBiJl2NPHX6X3Rqi+W4+4=' 'sha256-3DHV2Jaw73EVAiecoKqbXNPFkeufyD8MNbKO1zswd5o='; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F+2Oej1TmnvH5j8nQz00TuHBiJl2NPHX6X3Rqi+W4+4=' 'sha256-3DHV2Jaw73EVAiecoKqbXNPFkeufyD8MNbKO1zswd5o='; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://katalog.bigbullapp.com; object-src 'none'; base-uri 'none'; form-action 'self'">
   <title>BigBullApp | Türkçe Cloudstream ve Nuvio Sağlayıcı Deposu</title>
   <meta name="description" content="Cloudstream ve Nuvio için Türkçe dizi, film, anime ve canlı TV eklenti deposu. 140 modül, 138 eklenti ve 182 canlı TV kanalı.">
   <link rel="canonical" href="https://bigbullapp.github.io/">
@@ -329,15 +329,22 @@
                 <div class="install-meta">
                   <span class="install-label">BigBullApp Koleksiyonlar (Türler &amp; Raflar · İsteğe Bağlı)</span>
                   <code class="install-code">https://katalog.bigbullapp.com/collections.json</code>
-                  <p class="install-note">Ana ekranı şişirmeden Öne Çıkanlar, 15+ Türkçe Tür (Aksiyon, Dram, Komedi, Bilim Kurgu, Korku…) ve Canlı TV klasör raflarını ekler; TMDB anahtarı gerekmez. Adresi kopyalayıp Nuvio → Ayarlar → Koleksiyonlar → İçe Aktar bölümüne yapıştırın.</p>
+                  <p class="install-note">Ana ekranı şişirmeden Öne Çıkanlar, 16 Türkçe Tür (Aksiyon, Dram, Komedi, Bilim Kurgu, Korku…) ve Canlı TV klasör raflarını ekler; TMDB anahtarı gerekmez. NuvioTV'de URL'yi (Koleksiyonlar → İçe Aktar → URL), NuvioMobile'da ise "JSON Kopyala (Mobil)" butonuyla kopyaladığınız JSON metnini (Ayarlar → Koleksiyonlar → İçe Aktar) yapıştırın.</p>
                 </div>
                 <div class="install-actions">
-                  <button type="button" class="copy-btn" data-copy="https://katalog.bigbullapp.com/collections.json" aria-label="Kopyala: BigBullApp Koleksiyonlar adresi">
+                  <button type="button" class="copy-btn" data-copy-json="https://katalog.bigbullapp.com/collections.json">
                     <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
                       <rect x="9" y="9" width="13" height="13" rx="2"></rect>
                       <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                     </svg>
-                    <span class="copy-label">Kopyala</span>
+                    <span class="copy-label">JSON Kopyala (Mobil)</span>
+                  </button>
+                  <button type="button" class="copy-btn" data-copy="https://katalog.bigbullapp.com/collections.json">
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
+                      <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <span class="copy-label">URL Kopyala (TV)</span>
                   </button>
                 </div>
               </div>

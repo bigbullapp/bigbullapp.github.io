@@ -72,11 +72,13 @@ test("index.html matches providers.json counts, security headers, SEO, and a11y"
   assert.match(html, new RegExp(`id="bar-nuvio-val">${data.stats.nuvioActive} / ${data.providers.length}<`));
   assert.ok(html.includes(`${data.stats.liveChannels} canlı TV kanalı`));
   assert.ok(html.includes("https://katalog.bigbullapp.com/collections.json"));
+  assert.ok(html.includes('data-copy-json="https://katalog.bigbullapp.com/collections.json"'));
 
   // Security: strict CSP with SHA-256 hashes, Referrer-Policy, no inline styles
   const cspMatch = /<meta\s+http-equiv="Content-Security-Policy"\s+content="([^"]+)"/i.exec(html);
   assert.ok(cspMatch, "Missing Content-Security-Policy meta tag");
   const csp = cspMatch[1];
+  assert.ok(csp.includes("connect-src 'self' https://katalog.bigbullapp.com"), "CSP must allow katalog.bigbullapp.com for mobile JSON copy");
   assert.equal(csp.includes("'unsafe-inline'"), false, "CSP must not use unsafe-inline");
   assert.match(html, /<meta\s+name="referrer"\s+content="strict-origin-when-cross-origin">/i);
   assert.equal(/\sstyle="/i.test(html), false, "index.html must not contain inline style attributes");
