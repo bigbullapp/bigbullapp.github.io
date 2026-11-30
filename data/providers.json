@@ -1,10 +1,10 @@
 {
-  "version": "1.10.34",
+  "version": "1.10.36",
   "stats": {
-    "cloudstream": 140,
-    "passive": 1,
+    "cloudstream": 139,
+    "passive": 2,
     "nuvioTotal": 140,
-    "nuvioActive": 138,
+    "nuvioActive": 137,
     "liveRows": 7,
     "liveChannels": 182
   },
@@ -383,9 +383,9 @@
         "anime"
       ],
       "icon": "assets/icons/deokwave.png",
-      "cloudstream": true,
-      "passive": false,
-      "nuvio": true,
+      "cloudstream": false,
+      "passive": true,
+      "nuvio": false,
       "nuvioAddon": false,
       "vpnNote": false
     },
