@@ -71,6 +71,7 @@ test("index.html matches providers.json counts, security headers, SEO, and a11y"
   assert.match(html, new RegExp(`id="stat-channels">${data.stats.liveChannels}<`));
   assert.match(html, new RegExp(`id="bar-nuvio-val">${data.stats.nuvioActive} / ${data.providers.length}<`));
   assert.ok(html.includes(`${data.stats.liveChannels} canlı TV kanalı`));
+  assert.ok(html.includes("https://katalog.bigbullapp.com/collections.json"));
 
   // Security: strict CSP with SHA-256 hashes, Referrer-Policy, no inline styles
   const cspMatch = /<meta\s+http-equiv="Content-Security-Policy"\s+content="([^"]+)"/i.exec(html);
