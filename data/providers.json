@@ -1,10 +1,11 @@
 {
-  "version": "1.10.48",
+  "version": "1.10.49",
   "stats": {
     "cloudstream": 139,
     "passive": 2,
     "nuvioTotal": 140,
     "nuvioActive": 136,
+    "nuvioPlugins": 136,
     "liveRows": 7,
     "liveChannels": 182
   },
