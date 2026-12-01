@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
- * BigBullApp Nuvio & Stremio stream badge generator (203px height, vector SVG + HTML/CSS via Headless Chrome CDP).
- * Faithfully reproduces the v2.0.1 dark-glass neon capsule design with unified typography, icon scale, and clean margins.
+ * BigBullApp Nuvio & Stremio stream badge generator (v3.0.0 Glow Bar, 160px height, Headless Chrome/Edge CDP).
+ * High-contrast condensed typography, zero outer padding waste, circular BigBull logo on BIGBULL,
+ * and brand-authentic SVG/typographic marks for all 20 streaming platforms.
  */
 import fs from "node:fs";
 import os from "node:os";
@@ -13,9 +14,10 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const BADGES_JSON = path.join(ROOT, "badges", "bigbull-badges.json");
 const ICONS_DIR = path.join(ROOT, "badges", "icons");
-const TARGET_HEIGHT = 203;
-const CACHE_BUST = "?v=4";
-const PACK_VERSION = "2.2.0";
+const LOGO_PNG = path.join(ROOT, "assets", "logo.png");
+const TARGET_HEIGHT = 160;
+const CACHE_BUST = "?v=5";
+const PACK_VERSION = "3.0.0";
 
 const BROWSER_CANDIDATES = [
   process.env.CHROME_PATH,
@@ -28,144 +30,111 @@ const BROWSER_CANDIDATES = [
   "/usr/bin/chromium-browser",
 ].filter(Boolean);
 
-const ICONS = {
-  "crown-filled": `<path fill="currentColor" d="M3 17.5 2 7.5l5.2 4.1L12 5l4.8 6.6L22 7.5l-1 10H3Zm1 2.2h16v1.6H4v-1.6Z"/>`,
-  "crown-outline": `<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3.5 17 2.5 8l5 3.8L12 5.5l4.5 6.3 5-3.8-1 9h-17Z"/><path fill="currentColor" d="M4 19.2h16v1.7H4z"/>`,
-  "diamond": `<path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M6.5 4.5h11l4 5.2L12 20 2.5 9.7l4-5.2Z"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M2.8 9.7h18.4M8.3 4.6 10 9.7 12 20l2-10.3 1.7-5.1"/>`,
-  "tv-play": `<rect x="2.5" y="4" width="19" height="13" rx="2.3" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10.2 7.6 15.6 10.5l-5.4 2.9V7.6Z"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8.5 20h7M12 17v3"/>`,
-  "tv-lines": `<rect x="2.5" y="4" width="19" height="13" rx="2.3" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M7.5 8.5h9M7.5 12h6"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8.5 20h7M12 17v3"/>`,
-  "screen-play": `<rect x="2.5" y="4.5" width="19" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.5 16 12l-6 3.5V8.5Z"/>`,
-  "square-dot": `<rect x="3.5" y="3.5" width="17" height="17" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/>`,
-  "camcorder": `<rect x="2.5" y="6.5" width="13.5" height="11" rx="2.4" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="m16 10.2 5.5-2.7v9L16 13.8v-3.6Z"/>`,
-  "eye": `<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M2 12s3.8-6.2 10-6.2S22 12 22 12s-3.8 6.2-10 6.2S2 12 2 12Z"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/>`,
-  "sun": `<circle cx="12" cy="12" r="4.3" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2.2v2.6M12 19.2v2.6M2.2 12h2.6M19.2 12h2.6M5.1 5.1l1.8 1.8M17.1 17.1l1.8 1.8M18.9 5.1l-1.8 1.8M6.9 17.1l-1.8 1.8"/>`,
-  "sparkle": `<path fill="currentColor" d="M12 2.2 14.3 9.7 21.8 12l-7.5 2.3L12 21.8l-2.3-7.5L2.2 12l7.5-2.3L12 2.2Z"/>`,
-  "bars-box": `<rect x="3" y="3.5" width="18" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="6.6" y="7.5" width="2.4" height="9" rx="1" fill="currentColor"/><rect x="10.8" y="6.5" width="2.4" height="11" rx="1" fill="currentColor"/><rect x="15" y="8.5" width="2.4" height="8" rx="1" fill="currentColor"/>`,
-  "glasses-3d": `<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M2.5 8h19v7.5a1.5 1.5 0 0 1-1.5 1.5h-5.3l-1.8-2.8a1 1 0 0 0-1.8 0L9.3 17H4a1.5 1.5 0 0 1-1.5-1.5V8Z"/><rect x="5" y="10.4" width="4.4" height="3.2" rx="0.6" fill="currentColor"/><rect x="14.6" y="10.4" width="4.4" height="3.2" rx="0.6" fill="currentColor"/>`,
-  "disc": `<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1" fill="currentColor"/>`,
-  "globe": `<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.9"/><ellipse cx="12" cy="12" rx="4.2" ry="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path stroke="currentColor" stroke-width="1.6" d="M3.4 9.2h17.2M3.4 14.8h17.2"/>`,
-  "antenna": `<path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 20V8.5M7 20l5-3.8 5 3.8M5.2 4.5 12 9l6.8-4.5"/><circle cx="12" cy="6.2" r="1.6" fill="currentColor"/>`,
-  "bolt": `<path fill="currentColor" d="M13.5 2 4.8 13.2h6.1L9.6 22l9.6-11.6h-6.2L13.5 2Z"/>`,
-  "chip": `<rect x="6.2" y="6.2" width="11.6" height="11.6" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="0.8" fill="currentColor"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M9 2.6v3.2M12 2.6v3.2M15 2.6v3.2M9 18.2v3.2M12 18.2v3.2M15 18.2v3.2M2.6 9h3.2M2.6 12h3.2M2.6 15h3.2M18.2 9h3.2M18.2 12h3.2M18.2 15h3.2"/>`,
-  "codec": `<rect x="2.5" y="4.5" width="19" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m7.2 8.7 3.3 3.3-3.3 3.3M13 8.7l3.3 3.3-3.3 3.3"/>`,
-  "speaker": `<path fill="currentColor" d="M3 9.2h4.2l5.3-4.2v14l-5.3-4.2H3V9.2Z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.8 8.6a4.8 4.8 0 0 1 0 6.8M18.6 6a8.5 8.5 0 0 1 0 12"/>`,
-  "waveform": `<rect x="3" y="9.5" width="2.4" height="5" rx="1.2" fill="currentColor"/><rect x="7" y="6" width="2.4" height="12" rx="1.2" fill="currentColor"/><rect x="11" y="3.5" width="2.4" height="17" rx="1.2" fill="currentColor"/><rect x="15" y="7" width="2.4" height="10" rx="1.2" fill="currentColor"/><rect x="19" y="9.5" width="2.4" height="5" rx="1.2" fill="currentColor"/>`,
-  "music": `<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 17.5V6.2l10-2v11.3"/><circle cx="6.7" cy="17.8" r="2.6" fill="currentColor"/><circle cx="16.7" cy="15.8" r="2.6" fill="currentColor"/>`,
-  "hls": `<path fill="currentColor" d="M9.6 7.8 16.4 12l-6.8 4.2V7.8Z"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M6.2 7.5a6.5 6.5 0 0 0 0 9M3.6 5.2a9.8 9.8 0 0 0 0 13.6M17.8 7.5a6.5 6.5 0 0 1 0 9M20.4 5.2a9.8 9.8 0 0 1 0 13.6"/>`,
-  "clapper": `<rect x="3" y="8" width="18" height="12.2" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M3 8.2h18V5.5a1.5 1.5 0 0 0-1.5-1.5h-15A1.5 1.5 0 0 0 3 5.5v2.7Z"/><path stroke="currentColor" stroke-width="1.8" d="m7.5 4 2 4M13.5 4l2 4"/>`,
-  "browser": `<rect x="2.5" y="4" width="19" height="16" rx="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="1.8" d="M2.5 8.8h19"/><circle cx="5.8" cy="6.4" r="0.9" fill="currentColor"/><circle cx="8.6" cy="6.4" r="0.9" fill="currentColor"/>`,
-  "headphones": `<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.6" y="12.5" width="3.8" height="7" rx="1.6" fill="currentColor"/><rect x="17.6" y="12.5" width="3.8" height="7" rx="1.6" fill="currentColor"/>`,
-  "mic": `<rect x="8.8" y="3" width="6.4" height="10.2" rx="3.2" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5.5 10.8a6.5 6.5 0 0 0 13 0M12 17.3V21M8.5 21h7"/>`,
-  "cc": `<rect x="2.4" y="4.8" width="19.2" height="14.4" rx="2.8" fill="none" stroke="currentColor" stroke-width="2"/><text x="12" y="15.2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="9.5" fill="currentColor">CC</text>`,
-  "sub-lines": `<rect x="2.5" y="4.5" width="19" height="15" rx="2.8" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6.2 9.5h11.6M6.2 13h8.5M6.2 16.5h11.6"/>`,
-  "tr-emblem": `<circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path fill="currentColor" d="M13.5 7.4a4.9 4.9 0 1 0 0 9.2 4.1 4.1 0 1 1 0-9.2Z"/><path fill="currentColor" d="m16.4 9.7.6 1.5 1.6.1-1.2 1 .4 1.6-1.4-.9-1.3.9.4-1.6-1.2-1 1.6-.1.5-1.5Z"/>`,
-  "star5": `<path fill="currentColor" d="m12 2.4 2.9 6 6.6.9-4.8 4.6 1.2 6.6L12 17.3l-5.9 3.2 1.2-6.6-4.8-4.6 6.6-.9L12 2.4Z"/>`,
-  "bull": `<path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M4.2 4.5C3.4 7.8 5.4 10 8 10.5M19.8 4.5c.8 3.3-1.2 5.5-3.8 6"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M4.5 10.5 7 9.5l1.6 2L12 11l3.4.5 1.6-2 2.5 1-2.1 2.2-1.2 4.5A3.2 3.2 0 0 1 13.1 19.5h-2.2a3.2 3.2 0 0 1-3.1-2.3l-1.2-4.5-2.1-2.2Z"/><circle cx="10.1" cy="16.2" r="1" fill="currentColor"/><circle cx="13.9" cy="16.2" r="1" fill="currentColor"/>`,
-  "netflix-n": `<path fill="currentColor" d="M6.2 3.5h3.5l4.6 11.2V3.5h3.5v17h-3.4L9.7 9.2v11.3H6.2v-17Z"/>`,
-  "play-smile": `<path fill="currentColor" d="m9 4.5 8 4.9-8 4.9V4.5Z"/><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M4.2 16.4c4.8 3.2 10.8 3.2 15.6 0"/>`,
-  "arc-plus": `<path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M3 15.2c4.4-4.6 11.4-4.6 15.8 0"/><path stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M18.6 6.8v5.8M15.7 9.7h5.8"/>`,
-  "target-o": `<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.3"/><circle cx="12" cy="12" r="3" fill="currentColor"/>`,
-  "hulu-tv": `<rect x="2.5" y="4.5" width="19" height="12.5" rx="2.3" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M7.5 13.2V8.8M11.2 13.2V10M15 13.2V8.2M8.5 20h7M12 17v3"/>`,
-  "mountain": `<path fill="currentColor" d="M12 6.5 18.8 18H5.2L12 6.5Z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M4.2 10.5a9.2 9.2 0 0 1 15.6 0"/><circle cx="12" cy="3.6" r="1.2" fill="currentColor"/>`,
-  "crunchyroll": `<path fill="currentColor" d="M12 3a9 9 0 1 0 8.6 11.7 5.8 5.8 0 1 1-5.8-8.9A9 9 0 0 0 12 3Z"/><circle cx="14.2" cy="12.5" r="2.2" fill="currentColor"/>`,
-  "yt-play": `<rect x="2.5" y="5.2" width="19" height="13.6" rx="3.8" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="m10 8.8 5.8 3.2-5.8 3.2V8.8Z"/>`,
-  "mubi-dots": `<circle cx="7" cy="6.5" r="2" fill="currentColor"/><circle cx="12.5" cy="6.5" r="2" fill="currentColor"/><circle cx="7" cy="12" r="2" fill="currentColor"/><circle cx="12.5" cy="12" r="2" fill="currentColor"/><circle cx="18" cy="12" r="2" fill="currentColor"/><circle cx="7" cy="17.5" r="2" fill="currentColor"/><circle cx="12.5" cy="17.5" r="2" fill="currentColor"/>`,
-  "bbc-blocks": `<rect x="3" y="6" width="5" height="12" rx="1" fill="currentColor"/><rect x="9.5" y="6" width="5" height="12" rx="1" fill="currentColor"/><rect x="16" y="6" width="5" height="12" rx="1" fill="currentColor"/>`,
-  "exxen-x": `<path stroke="currentColor" stroke-width="3" stroke-linecap="round" d="m5.5 5.5 13 13M18.5 5.5l-13 13"/>`,
-  "gain-bars": `<rect x="4" y="6" width="3.6" height="12" rx="1.8" fill="currentColor"/><rect x="10.2" y="4" width="3.6" height="16" rx="1.8" fill="currentColor"/><rect x="16.4" y="7" width="3.6" height="10" rx="1.8" fill="currentColor"/>`,
-};
-
+// Exact 78 IDs in the exact order of badges/bigbull-badges.json (tested by tests/site.test.mjs)
 export const SPECS = [
-  { id: "8k-uhd", label: "8K UHD", icon: "crown-filled", accent: "#e845c9" },
-  { id: "4k-uhd", label: "4K UHD", icon: "crown-outline", accent: "#eab308" },
-  { id: "2k-qhd", label: "2K QHD", icon: "diamond", accent: "#14b8a6" },
-  { id: "1080p-fhd", label: "1080p FHD", icon: "tv-play", accent: "#22d3ee" },
-  { id: "720p-hd", label: "720p HD", icon: "tv-lines", accent: "#6366f1" },
-  { id: "480p-sd", label: "480p SD", icon: "screen-play", accent: "#94a3b8" },
-  { id: "360p", label: "360p", icon: "square-dot", accent: "#64748b" },
-  { id: "cam-ts", label: "CAM / TS", icon: "camcorder", accent: "#ea580c" },
+  // Resolution
+  { id: "8k-uhd", label: "8K", accent: "#E845C9" },
+  { id: "4k-uhd", label: "4K", accent: "#F59E0B" },
+  { id: "2k-qhd", label: "2K", accent: "#14B8A6" },
+  { id: "1080p-fhd", label: "1080p", accent: "#22D3EE" },
+  { id: "720p-hd", label: "720p", accent: "#818CF8" },
+  { id: "480p-sd", label: "480p", accent: "#94A3B8" },
+  { id: "360p", label: "360p", accent: "#64748B" },
+  { id: "cam-ts", label: "CAM / TS", accent: "#EF4444" },
 
-  { id: "dolby-vision", label: "DOLBY VISION", icon: "eye", accent: "#a855f7" },
-  { id: "hdr10-plus", label: "HDR10+", icon: "sun", accent: "#f59e0b" },
-  { id: "hdr10", label: "HDR10", icon: "sun", accent: "#fb923c" },
-  { id: "hlg", label: "HLG", icon: "sparkle", accent: "#34d399" },
-  { id: "imax", label: "IMAX", icon: "tv-play", accent: "#3b82f6" },
-  { id: "10-bit", label: "10-BIT", icon: "bars-box", accent: "#06b6d4" },
-  { id: "3d", label: "3D", icon: "glasses-3d", accent: "#ec4899" },
+  // HDR & Video
+  { id: "dolby-vision", label: "VISION", accent: "#A855F7", brand: "dolby" },
+  { id: "hdr10-plus", label: "HDR10+", accent: "#F59E0B" },
+  { id: "hdr10", label: "HDR10", accent: "#FB923C" },
+  { id: "hlg", label: "HLG", accent: "#34D399" },
+  { id: "imax", label: "IMAX", accent: "#0072CE", brand: "imax" },
+  { id: "10-bit", label: "10-BIT", accent: "#06B6D4" },
+  { id: "3d", label: "3D", accent: "#EC4899" },
 
-  { id: "remux", label: "REMUX", icon: "disc", accent: "#f59e0b" },
-  { id: "bluray", label: "BLURAY", icon: "disc", accent: "#0ea5e9" },
-  { id: "web-dl", label: "WEB-DL", icon: "globe", accent: "#10b981" },
-  { id: "webrip", label: "WEBRIP", icon: "globe", accent: "#14b8a6" },
-  { id: "hdtv", label: "HDTV", icon: "antenna", accent: "#6366f1" },
-  { id: "dvd", label: "DVD", icon: "disc", accent: "#94a3b8" },
-  { id: "60fps", label: "60 FPS", icon: "bolt", accent: "#22c55e" },
+  // Source
+  { id: "remux", label: "REMUX", accent: "#F59E0B" },
+  { id: "bluray", label: "BLURAY", accent: "#38BDF8" },
+  { id: "web-dl", label: "WEB-DL", accent: "#10B981" },
+  { id: "webrip", label: "WEBRIP", accent: "#14B8A6" },
+  { id: "hdtv", label: "HDTV", accent: "#818CF8" },
+  { id: "dvd", label: "DVD", accent: "#94A3B8" },
+  { id: "60fps", label: "60 FPS", accent: "#22C55E" },
 
-  { id: "hevc-h265", label: "HEVC H.265", icon: "chip", accent: "#a855f7" },
-  { id: "avc-h264", label: "AVC H.264", icon: "chip", accent: "#818cf8" },
-  { id: "av1", label: "AV1", icon: "codec", accent: "#9333ea" },
-  { id: "vp9", label: "VP9", icon: "codec", accent: "#3b82f6" },
-  { id: "xvid", label: "XVID", icon: "codec", accent: "#64748b" },
+  // Video Codec
+  { id: "hevc-h265", label: "HEVC", accent: "#A855F7" },
+  { id: "avc-h264", label: "H.264", accent: "#818CF8" },
+  { id: "av1", label: "AV1", accent: "#9333EA" },
+  { id: "vp9", label: "VP9", accent: "#3B82F6" },
+  { id: "xvid", label: "XVID", accent: "#64748B" },
 
-  { id: "atmos", label: "ATMOS", icon: "speaker", accent: "#2563eb" },
-  { id: "truehd", label: "TRUEHD", icon: "speaker", accent: "#f59e0b" },
-  { id: "dtsx", label: "DTS:X", icon: "speaker", accent: "#ef4444" },
-  { id: "dts-hd-ma", label: "DTS-HD MA", icon: "speaker", accent: "#f97316" },
-  { id: "dts", label: "DTS", icon: "speaker", accent: "#ea580c" },
-  { id: "ddp-eac3", label: "DD+ EAC3", icon: "waveform", accent: "#6366f1" },
-  { id: "dd-ac3", label: "DD AC3", icon: "waveform", accent: "#6d79b8" },
-  { id: "flac", label: "FLAC", icon: "waveform", accent: "#10b981" },
-  { id: "aac", label: "AAC", icon: "music", accent: "#818cf8" },
-  { id: "opus", label: "OPUS", icon: "waveform", accent: "#06b6d4" },
+  // Audio Codec
+  { id: "atmos", label: "ATMOS", accent: "#3B82F6", brand: "dolby" },
+  { id: "truehd", label: "TRUEHD", accent: "#F59E0B" },
+  { id: "dtsx", label: "DTS:X", accent: "#EF4444" },
+  { id: "dts-hd-ma", label: "DTS-HD MA", accent: "#F97316" },
+  { id: "dts", label: "DTS", accent: "#EA580C" },
+  { id: "ddp-eac3", label: "DD+", accent: "#6366F1" },
+  { id: "dd-ac3", label: "DD AC3", accent: "#818CF8" },
+  { id: "flac", label: "FLAC", accent: "#10B981" },
+  { id: "aac", label: "AAC", accent: "#818CF8" },
+  { id: "opus", label: "OPUS", accent: "#06B6D4" },
 
-  { id: "ch-71", label: "7.1", icon: "speaker", accent: "#0ea5e9" },
-  { id: "ch-51", label: "5.1", icon: "speaker", accent: "#38bdf8" },
-  { id: "ch-20", label: "2.0", icon: "speaker", accent: "#64748b" },
+  // Audio Channels
+  { id: "ch-71", label: "7.1", accent: "#0EA5E9" },
+  { id: "ch-51", label: "5.1", accent: "#38BDF8" },
+  { id: "ch-20", label: "2.0", accent: "#94A3B8" },
 
-  { id: "hls", label: "HLS", icon: "hls", accent: "#10b981" },
-  { id: "mp4", label: "MP4", icon: "clapper", accent: "#0ea5e9" },
-  { id: "mkv", label: "MKV", icon: "clapper", accent: "#10b981" },
-  { id: "webm", label: "WEBM", icon: "browser", accent: "#06b6d4" },
+  // Format
+  { id: "hls", label: "HLS", accent: "#10B981" },
+  { id: "mp4", label: "MP4", accent: "#0EA5E9" },
+  { id: "mkv", label: "MKV", accent: "#10B981" },
+  { id: "webm", label: "WEBM", accent: "#06B6D4" },
 
-  { id: "dual-audio", label: "DUAL AUDIO", icon: "headphones", accent: "#2dd4bf" },
-  { id: "multi-audio", label: "MULTI AUDIO", icon: "waveform", accent: "#14b8a6" },
-  { id: "tr-dub", label: "DUBBED", icon: "mic", accent: "#f97316" },
+  // Audio Track
+  { id: "dual-audio", label: "DUAL AUDIO", accent: "#2DD4BF" },
+  { id: "multi-audio", label: "MULTI AUDIO", accent: "#14B8A6" },
+  { id: "tr-dub", label: "DUBBED", accent: "#F97316" },
 
-  { id: "multi-sub", label: "MULTI SUB", icon: "cc", accent: "#3b82f6" },
-  { id: "tr-sub", label: "TR SUB", icon: "cc", accent: "#e11d48" },
-  { id: "hardsub", label: "HARDSUB", icon: "sub-lines", accent: "#e11d48" },
-  { id: "sdh", label: "SDH", icon: "sub-lines", accent: "#f59e0b" },
+  // Subtitles
+  { id: "multi-sub", label: "MULTI SUB", accent: "#3B82F6" },
+  { id: "tr-sub", label: "TR SUB", accent: "#E11D48" },
+  { id: "hardsub", label: "HARDSUB", accent: "#E11D48" },
+  { id: "sdh", label: "SDH", accent: "#F59E0B" },
 
-  { id: "tr-turkish", label: "TUR | Turkish", icon: "tr-emblem", accent: "#ef4444", splitTurkish: true },
+  // Language
+  { id: "tr-turkish", label: "TÜRKÇE", accent: "#EF4444", brand: "turkish" },
 
-  { id: "extended", label: "EXTENDED", icon: "star5", accent: "#8b5cf6" },
-  { id: "directors-cut", label: "DIRECTOR'S CUT", icon: "star5", accent: "#a855f7" },
-  { id: "remastered", label: "REMASTERED", icon: "sparkle", accent: "#f97316" },
-  { id: "repack", label: "REPACK", icon: "sparkle", accent: "#0ea5e9" },
-  { id: "cached", label: "INSTANT", icon: "bolt", accent: "#eab308" },
-  { id: "bigbull", label: "BIGBULL", icon: "bull", accent: "#eab308" },
+  // Edition & Status
+  { id: "extended", label: "EXTENDED", accent: "#8B5CF6" },
+  { id: "directors-cut", label: "DIRECTOR'S CUT", accent: "#A855F7" },
+  { id: "remastered", label: "REMASTERED", accent: "#F97316" },
+  { id: "repack", label: "REPACK", accent: "#0EA5E9" },
+  { id: "cached", label: "INSTANT", accent: "#EAB308" },
+  { id: "bigbull", label: "bigbullapp", accent: "#EAB308", brand: "bigbull" },
 
-  { id: "netflix", label: "NETFLIX", icon: "netflix-n", accent: "#e50914" },
-  { id: "prime-video", label: "PRIME VIDEO", icon: "play-smile", accent: "#00a8e1" },
-  { id: "disney-plus", label: "DISNEY+", icon: "arc-plus", accent: "#2563eb" },
-  { id: "apple-tv", label: "APPLE TV+", icon: "tv-play", accent: "#94a3b8" },
-  { id: "max-hbo", label: "MAX", icon: "target-o", accent: "#2563eb" },
-  { id: "hulu", label: "HULU", icon: "hulu-tv", accent: "#1ce783" },
-  { id: "paramount-plus", label: "PARAMOUNT+", icon: "mountain", accent: "#0064ff" },
-  { id: "peacock", label: "PEACOCK", icon: "sparkle", accent: "#f59e0b" },
-  { id: "crunchyroll", label: "CRUNCHYROLL", icon: "crunchyroll", accent: "#f47521" },
-  { id: "youtube", label: "YOUTUBE", icon: "yt-play", accent: "#ef4444" },
-  { id: "mubi", label: "MUBI", icon: "mubi-dots", accent: "#2563eb" },
-  { id: "showtime", label: "SHOWTIME", icon: "target-o", accent: "#e11d48" },
-  { id: "starz", label: "STARZ", icon: "star5", accent: "#94a3b8" },
-  { id: "bbc", label: "BBC", icon: "bbc-blocks", accent: "#dc2626" },
+  // Global Streaming Platforms (brand-authentic marks)
+  { id: "netflix", label: "NETFLIX", accent: "#E50914", brand: "netflix" },
+  { id: "prime-video", label: "prime video", accent: "#00A8E1", brand: "prime-video" },
+  { id: "disney-plus", label: "Disney+", accent: "#0072D2", brand: "disney-plus" },
+  { id: "apple-tv", label: "tv+", accent: "#E2E8F0", brand: "apple-tv" },
+  { id: "max-hbo", label: "max", accent: "#2563EB", brand: "max-hbo" },
+  { id: "hulu", label: "hulu", accent: "#1CE783", brand: "hulu" },
+  { id: "paramount-plus", label: "Paramount+", accent: "#0064FF", brand: "paramount-plus" },
+  { id: "peacock", label: "peacock", accent: "#F59E0B", brand: "peacock" },
+  { id: "crunchyroll", label: "crunchyroll", accent: "#F47521", brand: "crunchyroll" },
+  { id: "youtube", label: "YouTube", accent: "#FF0000", brand: "youtube" },
+  { id: "mubi", label: "MUBI", accent: "#2563EB", brand: "mubi" },
+  { id: "showtime", label: "SHOWTIME", accent: "#E11D48", brand: "showtime" },
+  { id: "starz", label: "STARZ", accent: "#E2E8F0", brand: "starz" },
+  { id: "bbc", label: "BBC", accent: "#DC2626", brand: "bbc" },
 
-  { id: "blutv", label: "BLUTV", icon: "play-smile", accent: "#0ea5e9" },
-  { id: "exxen", label: "EXXEN", icon: "exxen-x", accent: "#eab308" },
-  { id: "gain", label: "GAIN", icon: "gain-bars", accent: "#e11d48" },
-  { id: "tod", label: "TOD", icon: "target-o", accent: "#8b5cf6" },
-  { id: "tabii", label: "TABII", icon: "target-o", accent: "#10b981" },
-  { id: "tvplus", label: "TV+", icon: "arc-plus", accent: "#0284c7" },
+  // Turkish OTT Platforms (brand-authentic marks)
+  { id: "blutv", label: "blutv", accent: "#00AEEF", brand: "blutv" },
+  { id: "exxen", label: "EXXEN", accent: "#FACC15", brand: "exxen" },
+  { id: "gain", label: "GAİN", accent: "#E11D48", brand: "gain" },
+  { id: "tod", label: "TOD", accent: "#A855F7", brand: "tod" },
+  { id: "tabii", label: "tabii", accent: "#00D68F", brand: "tabii" },
+  { id: "tvplus", label: "TV+", accent: "#0095FF", brand: "tvplus" },
 ];
 
 function hexToRgb(hex) {
@@ -177,15 +146,6 @@ function hexToRgb(hex) {
   ];
 }
 
-function mixWithWhite(rgb, factor = 0.45) {
-  const [r, g, b] = rgb;
-  return [
-    Math.round(r + (255 - r) * factor),
-    Math.round(g + (255 - g) * factor),
-    Math.round(b + (255 - b) * factor),
-  ];
-}
-
 function escapeHtml(s) {
   return s
     .replaceAll("&", "&amp;")
@@ -194,28 +154,207 @@ function escapeHtml(s) {
     .replaceAll('"', "&quot;");
 }
 
-function buildHtml() {
+function renderInner(spec, logoUri) {
+  switch (spec.brand) {
+    case "dolby":
+      // Authentic Dolby Double-D geometric mark
+      return `
+        <svg class="mark mark-dolby" viewBox="0 0 116 74" aria-hidden="true">
+          <path fill="#FFFFFF" d="M6 6h22c20 0 34 13 34 31S48 68 28 68H6V6Zm16 14v34h6c11 0 18-7 18-17s-7-17-18-17h-6Z"/>
+          <path fill="#FFFFFF" d="M110 6H88C68 6 54 19 54 37s14 31 34 31h22V6ZM94 20v34h-6c-11 0-18-7-18-17s7-17 18-17h6Z"/>
+        </svg>
+        <span class="label">${escapeHtml(spec.label)}</span>`;
+
+    case "imax":
+      return `<span class="brand-imax">IMAX</span>`;
+
+    case "turkish":
+      return `
+        <svg class="mark mark-tr" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="40" r="36" fill="#DC2626"/>
+          <circle cx="35" cy="40" r="18" fill="#FFFFFF"/>
+          <circle cx="40" cy="40" r="14.5" fill="#DC2626"/>
+          <polygon fill="#FFFFFF" points="56,40 60.2,45.8 53.5,43.6 49.3,49.4 49.3,42.3 42.6,40 49.3,37.7 49.3,30.6 53.5,36.4 60.2,34.2"/>
+        </svg>
+        <span class="label">TÜRKÇE</span>`;
+
+    case "bigbull":
+      return `
+        <img class="bb-logo" src="${logoUri}" alt="" />
+        <span class="label">bigbullapp</span>`;
+
+    case "netflix":
+      // Folded 3-part crimson N ribbon + iconic tall red NETFLIX wordmark
+      return `
+        <svg class="mark mark-netflix" viewBox="0 0 56 96" aria-hidden="true">
+          <rect x="4" y="4" width="16" height="88" fill="#B20710"/>
+          <rect x="36" y="4" width="16" height="88" fill="#B20710"/>
+          <polygon points="4,4 20,4 52,92 36,92" fill="#E50914"/>
+        </svg>
+        <span class="brand-netflix">NETFLIX</span>`;
+
+    case "prime-video":
+      // Lowercase prime + cyan video + iconic Amazon curved smile arrow beneath prime
+      return `
+        <div class="brand-prime">
+          <div class="prime-words"><span class="pw-prime">prime</span><span class="pw-video">video</span></div>
+          <svg class="prime-smile" viewBox="0 0 210 30" aria-hidden="true">
+            <path d="M12 6 C 68 28, 138 28, 190 9" fill="none" stroke="#00A8E1" stroke-width="6.5" stroke-linecap="round"/>
+            <path d="M174 3 L 196 7 L 185 24" fill="none" stroke="#00A8E1" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>`;
+
+    case "disney-plus":
+      // Sweeping glowing arc over Disney + bright blue/cyan plus
+      return `
+        <div class="brand-disney">
+          <svg class="disney-arc" viewBox="0 0 260 44" aria-hidden="true">
+            <defs>
+              <linearGradient id="dArc" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.15"/>
+                <stop offset="55%" stop-color="#38BDF8"/>
+                <stop offset="100%" stop-color="#E0F2FE"/>
+              </linearGradient>
+            </defs>
+            <path d="M18 38 C 72 -4, 188 -4, 240 34" fill="none" stroke="url(#dArc)" stroke-width="6.5" stroke-linecap="round"/>
+          </svg>
+          <div class="disney-word">Disney<span class="disney-p">+</span></div>
+        </div>`;
+
+    case "apple-tv":
+      // Crisp Apple silhouette + clean tv+
+      return `
+        <svg class="mark mark-apple" viewBox="0 0 80 96" aria-hidden="true">
+          <path fill="#FFFFFF" d="M51.8 18.8c4.4-5.4 7.4-12.8 6.5-18.8-6.4.3-14.2 4.3-18.7 9.6-4.1 4.7-7.7 12.3-6.7 19.5 7.2.6 14.5-3.6 18.9-10.3ZM66.6 51.3c-.1-11.2 9.2-16.6 9.6-16.9-5.2-7.6-13.4-8.7-16.3-8.8-6.9-.7-13.5 4.1-17 4.1-3.6 0-9-4-14.8-3.9-7.6.1-14.6 4.4-18.5 11.2-7.9 13.7-2 34 5.7 45.1 3.8 5.5 8.3 11.6 14.2 11.4 5.7-.2 7.9-3.7 14.8-3.7 6.9 0 8.9 3.7 14.9 3.6 6.2-.1 10.1-5.6 13.8-11.1 4.4-6.4 6.2-12.6 6.3-12.9-.1-.1-12.6-4.9-12.7-18Z"/>
+        </svg>
+        <span class="brand-appletv">tv+</span>`;
+
+    case "max-hbo":
+      // Bold lowercase max with signature glowing blue dot inside 'a'
+      return `
+        <span class="brand-max">m<span class="max-a">a<span class="max-dot"></span></span>x</span>`;
+
+    case "hulu":
+      return `<span class="brand-hulu">hulu</span>`;
+
+    case "paramount-plus":
+      // Mountain peak + semicircular arc of stars + Paramount+
+      return `
+        <svg class="mark mark-paramount" viewBox="0 0 100 84" aria-hidden="true">
+          <path fill="#38BDF8" d="M50 22 L80 74 H20 Z"/>
+          <path fill="#FFFFFF" d="M50 22 L62 44 L53 40 L48 48 L42 40 L38 44 Z"/>
+          <g fill="#FFFFFF">
+            <circle cx="15" cy="54" r="3.4"/>
+            <circle cx="19" cy="36" r="3.4"/>
+            <circle cx="30" cy="21" r="3.6"/>
+            <circle cx="43" cy="12" r="3.8"/>
+            <circle cx="57" cy="12" r="3.8"/>
+            <circle cx="70" cy="21" r="3.6"/>
+            <circle cx="81" cy="36" r="3.4"/>
+            <circle cx="85" cy="54" r="3.4"/>
+          </g>
+        </svg>
+        <span class="brand-paramount">Paramount<span class="p-plus">+</span></span>`;
+
+    case "peacock":
+      // 6-colored Peacock feather dots + crisp lowercase peacock
+      return `
+        <svg class="mark mark-peacock" viewBox="0 0 54 96" aria-hidden="true">
+          <circle cx="15" cy="16" r="10" fill="#FACC15"/>
+          <circle cx="15" cy="48" r="10" fill="#A855F7"/>
+          <circle cx="15" cy="80" r="10" fill="#22C55E"/>
+          <circle cx="39" cy="28" r="10" fill="#F97316"/>
+          <circle cx="39" cy="60" r="10" fill="#EF4444"/>
+          <circle cx="39" cy="88" r="7" fill="#3B82F6"/>
+        </svg>
+        <span class="brand-peacock">peacock</span>`;
+
+    case "crunchyroll":
+      // Iconic Crunchyroll orange crescent-eye emblem
+      return `
+        <svg class="mark mark-cr" viewBox="0 0 88 88" aria-hidden="true">
+          <circle cx="44" cy="44" r="38" fill="#F47521"/>
+          <circle cx="49" cy="46" r="24" fill="#131721"/>
+          <circle cx="54" cy="46" r="17" fill="#F47521"/>
+          <circle cx="62" cy="40" r="6" fill="#131721"/>
+        </svg>
+        <span class="brand-cr">crunchyroll</span>`;
+
+    case "youtube":
+      // Solid crimson YouTube play button + YouTube wordmark
+      return `
+        <svg class="mark mark-yt" viewBox="0 0 108 76" aria-hidden="true">
+          <rect x="2" y="2" width="104" height="72" rx="20" fill="#FF0000"/>
+          <polygon points="43,21 75,38 43,55" fill="#FFFFFF"/>
+        </svg>
+        <span class="brand-yt">YouTube</span>`;
+
+    case "mubi":
+      // MUBI 7-dot geometric grid (2, 3, 2) + bold wide MUBI
+      return `
+        <svg class="mark mark-mubi" viewBox="0 0 78 78" aria-hidden="true">
+          <circle cx="16" cy="15" r="10.5" fill="#FFFFFF"/>
+          <circle cx="42" cy="15" r="10.5" fill="#FFFFFF"/>
+          <circle cx="16" cy="39" r="10.5" fill="#FFFFFF"/>
+          <circle cx="42" cy="39" r="10.5" fill="#FFFFFF"/>
+          <circle cx="66" cy="39" r="10.5" fill="#3B82F6"/>
+          <circle cx="16" cy="63" r="10.5" fill="#FFFFFF"/>
+          <circle cx="42" cy="63" r="10.5" fill="#FFFFFF"/>
+        </svg>
+        <span class="brand-mubi">MUBI</span>`;
+
+    case "showtime":
+      // Signature solid red circle around SHO + WTIME
+      return `
+        <span class="brand-sho"><span class="sho-circ">SHO</span><span class="sho-rest">WTIME</span></span>`;
+
+    case "starz":
+      return `
+        <span class="brand-starz">STARZ</span>
+        <svg class="mark mark-starz" viewBox="0 0 40 40" aria-hidden="true">
+          <path fill="#FFFFFF" d="M20 2 L24 16 L38 20 L24 24 L20 38 L16 24 L2 20 L16 16 Z"/>
+        </svg>`;
+
+    case "bbc":
+      // Iconic 3 solid white square tiles [B] [B] [C]
+      return `
+        <div class="brand-bbc">
+          <span class="bbc-tile">B</span>
+          <span class="bbc-tile">B</span>
+          <span class="bbc-tile">C</span>
+        </div>`;
+
+    case "blutv":
+      return `<span class="brand-blutv"><span class="blu-c">blu</span><span class="blu-w">tv</span></span>`;
+
+    case "exxen":
+      return `<span class="brand-exxen">E<span class="exx-y">XX</span>EN</span>`;
+
+    case "gain":
+      return `<span class="brand-gain">GA<span class="gain-i">İ</span>N</span>`;
+
+    case "tod":
+      return `<span class="brand-tod">T<span class="tod-o"></span>D</span>`;
+
+    case "tabii":
+      return `<span class="brand-tabii">tab<span class="tabii-ii">ii</span></span>`;
+
+    case "tvplus":
+      return `<span class="brand-tvplus">TV<span class="tvp-plus">+</span></span>`;
+
+    default:
+      return `<span class="label">${escapeHtml(spec.label)}</span>`;
+  }
+}
+
+function buildHtml(logoUri) {
   const items = SPECS.map((spec) => {
     const rgb = hexToRgb(spec.accent);
-    const tint = mixWithWhite(rgb, 0.46);
-    const labelHtml = spec.splitTurkish
-      ? `TUR<span class="sep">|</span>Turkish`
-      : escapeHtml(spec.label);
-    const svgBody = ICONS[spec.icon];
-    if (!svgBody) throw new Error(`Unknown icon: ${spec.icon}`);
+    const extraCls = spec.brand ? ` is-brand brand-id-${spec.brand}` : "";
     return `
-      <div class="row">
-        <div class="badge-wrap" data-id="${spec.id}"
-          style="--accent:${spec.accent}; --r:${rgb[0]}; --g:${rgb[1]}; --b:${rgb[2]}; --tint:rgb(${tint[0]},${tint[1]},${tint[2]});">
-          <div class="pill">
-            <div class="pill-bg"></div>
-            <div class="content">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${svgBody}</svg>
-              <span class="label">${labelHtml}</span>
-            </div>
-          </div>
-          <div class="sig">bigbullapp</div>
-        </div>
+      <div class="badge-wrap${extraCls}" data-id="${spec.id}"
+        style="--accent:${spec.accent}; --r:${rgb[0]}; --g:${rgb[1]}; --b:${rgb[2]};">
+        ${renderInner(spec, logoUri)}
       </div>`;
   }).join("\n");
 
@@ -223,121 +362,394 @@ function buildHtml() {
 <html>
 <head>
 <meta charset="utf-8" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Montserrat:wght@800;900&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   html, body {
     margin: 0;
     padding: 0;
     background: transparent;
-    font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
   .stage {
+    width: 1720px;
     padding: 24px;
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
     align-items: flex-start;
-    gap: 28px;
-  }
-  .row {
-    display: block;
+    gap: 24px;
   }
   .badge-wrap {
     height: ${TARGET_HEIGHT}px;
     display: inline-flex;
-    align-items: flex-start;
-    justify-content: center;
-    padding: 8px 10px 0 10px;
-    position: relative;
-  }
-  .pill {
-    position: relative;
-    height: 162px;
-    min-width: 376px;
-    border-radius: 9999px;
-    border: 4.5px solid var(--accent);
-    box-shadow:
-      0 0 10px rgba(var(--r), var(--g), var(--b), 0.36),
-      0 4px 10px rgba(0, 0, 0, 0.45);
-    display: inline-flex;
     align-items: center;
     justify-content: center;
-  }
-  .pill-bg {
-    position: absolute;
-    inset: 0;
-    border-radius: 9999px;
-    overflow: hidden;
+    gap: 18px;
+    border-radius: 20px;
+    padding: 0 32px 0 26px;
+    border: 3px solid rgba(255, 255, 255, 0.13);
+    border-left: 18px solid var(--accent);
     background:
-      radial-gradient(ellipse 68% 125% at 24% 48%, rgba(var(--r), var(--g), var(--b), 0.42) 0%, rgba(var(--r), var(--g), var(--b), 0.14) 55%, rgba(var(--r), var(--g), var(--b), 0) 100%),
-      linear-gradient(180deg, #171c29 0%, #0d111a 100%);
-    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.20);
-  }
-  .pill-bg::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    height: 44%;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 78%, rgba(255, 255, 255, 0) 100%);
-  }
-  .content {
+      linear-gradient(90deg, rgba(var(--r), var(--g), var(--b), 0.30) 0%, rgba(var(--r), var(--g), var(--b), 0.05) 40%, rgba(19, 23, 33, 0.98) 72%),
+      #131721;
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.10);
+    white-space: nowrap;
     position: relative;
-    z-index: 2;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-    padding: 0 42px 14px 40px;
-  }
-  .icon {
-    width: 56px;
-    height: 56px;
-    flex: 0 0 auto;
-    color: var(--tint);
-    filter: drop-shadow(0 0 4px rgba(var(--r), var(--g), var(--b), 0.45));
   }
   .label {
-    font-size: 60px;
-    font-weight: 700;
+    font-family: "Barlow Condensed", "Bahnschrift", "Segoe UI", system-ui, sans-serif;
+    font-size: 112px;
+    font-weight: 800;
     line-height: 1;
     letter-spacing: 0.015em;
-    color: #ffffff;
-    text-shadow: 0 3px 6px rgba(0, 0, 0, 0.55);
-    white-space: nowrap;
+    color: #F8FAFC;
+    display: block;
+    transform: translateY(-2px);
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
   }
-  .label .sep {
-    color: var(--tint);
-    opacity: 0.85;
-    margin: 0 10px;
-    font-weight: 600;
+  .mark { flex: 0 0 auto; display: block; }
+
+  /* Dolby Double-D */
+  .mark-dolby { width: 100px; height: 64px; }
+
+  /* IMAX */
+  .brand-imax {
+    font-family: "Montserrat", "Segoe UI", sans-serif;
+    font-size: 86px;
+    font-weight: 800;
+    letter-spacing: 0.22em;
+    padding-left: 12px;
+    color: #38BDF8;
+    line-height: 1;
+    text-shadow: 0 0 18px rgba(0, 114, 206, 0.55);
   }
-  .sig {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    top: 146px;
-    height: 48px;
-    min-width: 196px;
-    padding: 0 24px;
-    background: #0b0d14;
-    border: 3px solid var(--accent);
-    border-radius: 9999px;
-    box-shadow:
-      0 0 7px rgba(var(--r), var(--g), var(--b), 0.32),
-      0 2px 5px rgba(0, 0, 0, 0.6);
-    z-index: 5;
+
+  /* Turkish emblem */
+  .mark-tr { width: 78px; height: 78px; }
+
+  /* BigBull circular logo */
+  .brand-id-bigbull { padding: 0 30px 0 20px; }
+  .bb-logo {
+    width: 104px;
+    height: 104px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #EAB308;
+    flex: 0 0 auto;
+    display: block;
+  }
+
+  /* Netflix */
+  .mark-netflix { width: 52px; height: 90px; }
+  .brand-netflix {
+    font-family: "Barlow Condensed", "Bahnschrift", sans-serif;
+    font-size: 110px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #E50914;
+    line-height: 1;
+    transform: translateY(-2px);
+  }
+
+  /* Prime Video */
+  .brand-prime {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 6px;
+  }
+  .prime-words {
+    font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+    font-size: 74px;
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.03em;
     display: flex;
+    gap: 12px;
+  }
+  .pw-prime { color: #FFFFFF; }
+  .pw-video { color: #00A8E1; }
+  .prime-smile { width: 196px; height: 28px; margin-top: 2px; margin-left: 2px; }
+
+  /* Disney+ */
+  .brand-disney {
+    display: inline-flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    font-size: 25px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    color: #eef2f8;
+    position: relative;
+    padding-top: 10px;
+  }
+  .disney-arc {
+    width: 240px;
+    height: 36px;
+    margin-bottom: -14px;
+  }
+  .disney-word {
+    font-family: "Montserrat", "Segoe UI", sans-serif;
+    font-size: 76px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
     line-height: 1;
-    padding-bottom: 2px;
-    white-space: nowrap;
+  }
+  .disney-p {
+    color: #38BDF8;
+    font-weight: 900;
+    margin-left: 2px;
+  }
+
+  /* Apple TV+ */
+  .mark-apple { width: 64px; height: 78px; transform: translateY(-4px); }
+  .brand-appletv {
+    font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+    font-size: 92px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #FFFFFF;
+    line-height: 1;
+    transform: translateY(-2px);
+  }
+
+  /* Max */
+  .brand-max {
+    font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+    font-size: 102px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: #FFFFFF;
+    line-height: 1;
+    transform: translateY(-4px);
+    padding: 0 8px;
+  }
+  .max-a { position: relative; display: inline-block; }
+  .max-dot {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #3B82F6;
+    left: 50%;
+    top: 63%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 10px #60A5FA;
+  }
+
+  /* Hulu */
+  .brand-hulu {
+    font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+    font-size: 98px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #1CE783;
+    line-height: 1;
+    transform: translateY(-4px);
+    padding: 0 6px;
+  }
+
+  /* Paramount+ */
+  .mark-paramount { width: 88px; height: 74px; }
+  .brand-paramount {
+    font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+    font-size: 70px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+    line-height: 1;
+  }
+  .p-plus { color: #38BDF8; font-weight: 900; margin-left: 2px; }
+
+  /* Peacock */
+  .mark-peacock { width: 46px; height: 84px; }
+  .brand-peacock {
+    font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+    font-size: 78px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: #FFFFFF;
+    line-height: 1;
+    transform: translateY(-3px);
+  }
+
+  /* Crunchyroll */
+  .mark-cr { width: 78px; height: 78px; }
+  .brand-cr {
+    font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+    font-size: 74px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: #FFFFFF;
+    line-height: 1;
+    transform: translateY(-2px);
+  }
+
+  /* YouTube */
+  .mark-yt { width: 96px; height: 68px; }
+  .brand-yt {
+    font-family: "Barlow Condensed", "Bahnschrift", sans-serif;
+    font-size: 102px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #FFFFFF;
+    line-height: 1;
+    transform: translateY(-2px);
+  }
+
+  /* MUBI */
+  .mark-mubi { width: 74px; height: 74px; }
+  .brand-mubi {
+    font-family: "Montserrat", "Segoe UI", sans-serif;
+    font-size: 82px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    color: #FFFFFF;
+    line-height: 1;
+  }
+
+  /* Showtime */
+  .brand-sho {
+    display: inline-flex;
+    align-items: center;
+    font-family: "Montserrat", "Segoe UI", sans-serif;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .sho-circ {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    background: #E11D48;
+    color: #FFFFFF;
+    font-size: 40px;
+    letter-spacing: -0.02em;
+    margin-right: 8px;
+  }
+  .sho-rest {
+    font-size: 62px;
+    letter-spacing: 0.03em;
+    color: #FFFFFF;
+  }
+
+  /* Starz */
+  .brand-starz {
+    font-family: "Montserrat", "Segoe UI", sans-serif;
+    font-size: 84px;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    color: #F8FAFC;
+    line-height: 1;
+  }
+  .mark-starz { width: 38px; height: 38px; margin-left: -10px; transform: translateY(-22px); }
+
+  /* BBC 3-block logo */
+  .brand-bbc {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 4px;
+  }
+  .bbc-tile {
+    width: 82px;
+    height: 82px;
+    background: #FFFFFF;
+    color: #0B0E14;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Montserrat", "Segoe UI", sans-serif;
+    font-size: 62px;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  /* BluTV */
+  .brand-blutv {
+    font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+    font-size: 96px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    transform: translateY(-3px);
+  }
+  .blu-c { color: #00AEEF; }
+  .blu-w { color: #FFFFFF; }
+
+  /* Exxen */
+  .brand-exxen {
+    font-family: "Montserrat", "Segoe UI", sans-serif;
+    font-size: 86px;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    color: #FFFFFF;
+    line-height: 1;
+  }
+  .exx-y { color: #FACC15; }
+
+  /* GAİN */
+  .brand-gain {
+    font-family: "Montserrat", "Segoe UI", sans-serif;
+    font-size: 88px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    color: #FFFFFF;
+    line-height: 1;
+  }
+  .gain-i { color: #F43F5E; }
+
+  /* TOD */
+  .brand-tod {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: "Montserrat", "Segoe UI", sans-serif;
+    font-size: 92px;
+    font-weight: 900;
+    color: #FFFFFF;
+    line-height: 1;
+    padding: 0 6px;
+  }
+  .tod-o {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    border: 15px solid #A855F7;
+    box-shadow: 0 0 16px rgba(168, 85, 247, 0.7);
+    display: inline-block;
+  }
+
+  /* tabii */
+  .brand-tabii {
+    font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+    font-size: 96px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #FFFFFF;
+    line-height: 1;
+    transform: translateY(-3px);
+  }
+  .tabii-ii { color: #00D68F; }
+
+  /* TV+ */
+  .brand-tvplus {
+    font-family: "Montserrat", "Segoe UI", sans-serif;
+    font-size: 94px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+    line-height: 1;
+    padding: 0 6px;
+  }
+  .tvp-plus {
+    color: #FACC15;
+    margin-left: 4px;
+    text-shadow: 0 0 14px rgba(0, 149, 255, 0.8);
   }
 </style>
 </head>
@@ -459,11 +871,13 @@ async function main() {
     throw new Error("SPECS does not match badges/bigbull-badges.json filter IDs/order.");
   }
 
+  const logoUri = "data:image/png;base64," + fs.readFileSync(LOGO_PNG).toString("base64");
+
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "bigbull-badges-"));
   const htmlPath = path.join(tmpDir, "badges.html");
   const profileDir = path.join(tmpDir, "profile");
   fs.mkdirSync(profileDir, { recursive: true });
-  fs.writeFileSync(htmlPath, buildHtml(), "utf8");
+  fs.writeFileSync(htmlPath, buildHtml(logoUri), "utf8");
 
   const browserPath = findBrowser();
   const { proc, wsUrl } = await launchBrowser(browserPath, profileDir);
@@ -476,8 +890,8 @@ async function main() {
       color: { r: 0, g: 0, b: 0, a: 0 },
     });
     await cdp.call("Emulation.setDeviceMetricsOverride", {
-      width: 1200,
-      height: 900,
+      width: 1800,
+      height: 1200,
       deviceScaleFactor: 1,
       mobile: false,
     });
@@ -491,14 +905,12 @@ async function main() {
       returnByValue: true,
       expression: `(async () => {
         await document.fonts.ready;
+        const imgs = [...document.querySelectorAll('img')];
+        await Promise.all(imgs.map((img) => img.complete ? Promise.resolve() : new Promise((r) => { img.onload = r; img.onerror = r; })));
         await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        const loadedFonts = [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family + ':' + f.weight);
         const wraps = [...document.querySelectorAll('.badge-wrap')];
-        for (const el of wraps) {
-          const rect = el.getBoundingClientRect();
-          el.style.width = Math.ceil(rect.width) + 'px';
-        }
-        await new Promise((r) => requestAnimationFrame(r));
-        return wraps.map((el) => {
+        const boxes = wraps.map((el) => {
           const rect = el.getBoundingClientRect();
           return {
             id: el.dataset.id,
@@ -508,13 +920,16 @@ async function main() {
             height: ${TARGET_HEIGHT},
           };
         });
+        return { loadedFonts: [...new Set(loadedFonts)], boxes };
       })()`,
     });
 
-    const boxes = evalRes.result.value;
+    const { loadedFonts, boxes } = evalRes.result.value;
+    console.log("Loaded fonts:", loadedFonts.join(", ") || "(local fallback)");
     fs.mkdirSync(ICONS_DIR, { recursive: true });
 
     const widths = [];
+    let totalBytes = 0;
     for (const box of boxes) {
       const shot = await cdp.call("Page.captureScreenshot", {
         format: "png",
@@ -531,6 +946,7 @@ async function main() {
       const buf = Buffer.from(shot.data, "base64");
       fs.writeFileSync(path.join(ICONS_DIR, `${box.id}.png`), buf);
       widths.push(box.width);
+      totalBytes += buf.length;
     }
 
     for (const flt of badgePack.filters) {
@@ -540,7 +956,7 @@ async function main() {
     fs.writeFileSync(BADGES_JSON, JSON.stringify(badgePack, null, 2) + "\n", "utf8");
 
     console.log(
-      `Generated ${boxes.length} badges at height=${TARGET_HEIGHT}px (width ${Math.min(...widths)}..${Math.max(...widths)}px)`
+      `Generated ${boxes.length} badges at height=${TARGET_HEIGHT}px (width ${Math.min(...widths)}..${Math.max(...widths)}px, avg ${(totalBytes / boxes.length / 1024).toFixed(1)} KB)`
     );
   } finally {
     try { cdp.close(); } catch {}
