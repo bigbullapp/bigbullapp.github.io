@@ -1,10 +1,10 @@
 {
-  "version": "1.10.44",
+  "version": "1.10.45",
   "stats": {
     "cloudstream": 139,
     "passive": 2,
     "nuvioTotal": 140,
-    "nuvioActive": 137,
+    "nuvioActive": 136,
     "liveRows": 7,
     "liveChannels": 182
   },
@@ -1233,7 +1233,7 @@
       "icon": "assets/icons/izle7.png",
       "cloudstream": true,
       "passive": false,
-      "nuvio": true,
+      "nuvio": false,
       "nuvioAddon": false,
       "vpnNote": false
     },
