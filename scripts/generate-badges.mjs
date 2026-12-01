@@ -75,7 +75,7 @@ const ICONS = {
   "gain-bars": `<rect x="4" y="6" width="3.6" height="12" rx="1.8" fill="currentColor"/><rect x="10.2" y="4" width="3.6" height="16" rx="1.8" fill="currentColor"/><rect x="16.4" y="7" width="3.6" height="10" rx="1.8" fill="currentColor"/>`,
 };
 
-const SPECS = [
+export const SPECS = [
   { id: "8k-uhd", label: "8K UHD", icon: "crown-filled", accent: "#e845c9" },
   { id: "4k-uhd", label: "4K UHD", icon: "crown-outline", accent: "#eab308" },
   { id: "2k-qhd", label: "2K QHD", icon: "diamond", accent: "#14b8a6" },
@@ -551,7 +551,9 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}

@@ -148,7 +148,7 @@
         "asya",
         "dizi"
       ],
-      "icon": "assets/brand-mark.webp",
+      "icon": "assets/icons/asyafilmizle.png",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -252,7 +252,7 @@
       "tags": [
         "film"
       ],
-      "icon": "assets/brand-mark.webp",
+      "icon": "assets/icons/buzfilmizle3.png",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -354,7 +354,7 @@
         "dizi",
         "film"
       ],
-      "icon": "assets/brand-mark.webp",
+      "icon": "assets/icons/ddizibox.png",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -526,7 +526,7 @@
       "tags": [
         "anime"
       ],
-      "icon": "assets/brand-mark.webp",
+      "icon": "assets/icons/dizicehennemi.png",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -541,7 +541,7 @@
         "asya",
         "dizi"
       ],
-      "icon": "assets/brand-mark.webp",
+      "icon": "assets/icons/dizidad.png",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -773,7 +773,7 @@
       "tags": [
         "dizi"
       ],
-      "icon": "assets/brand-mark.webp",
+      "icon": "assets/icons/diziroll.png",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -817,7 +817,7 @@
       "tags": [
         "anime"
       ],
-      "icon": "assets/brand-mark.webp",
+      "icon": "assets/icons/diziwatch.png",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -874,7 +874,7 @@
       "tags": [
         "dizi"
       ],
-      "icon": "assets/brand-mark.webp",
+      "icon": "assets/icons/dramadunyam.png",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -888,7 +888,7 @@
       "tags": [
         "dizi"
       ],
-      "icon": "assets/brand-mark.webp",
+      "icon": "assets/icons/dramavakti.png",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -903,7 +903,7 @@
         "dizi",
         "film"
       ],
-      "icon": "assets/brand-mark.webp",
+      "icon": "assets/icons/filmburada.png",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -918,7 +918,7 @@
         "dizi",
         "film"
       ],
-      "icon": "assets/brand-mark.webp",
+      "icon": "assets/icons/filmcibaba.png",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -932,7 +932,7 @@
       "tags": [
         "film"
       ],
-      "icon": "assets/brand-mark.webp",
+      "icon": "assets/icons/filmdozu.png",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -975,7 +975,7 @@
       "tags": [
         "film"
       ],
-      "icon": "assets/brand-mark.webp",
+      "icon": "assets/icons/filmifullizle.png",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -1003,7 +1003,7 @@
       "tags": [
         "film"
       ],
-      "icon": "assets/brand-mark.webp",
+      "icon": "assets/icons/filmizlehell.png",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -1059,7 +1059,7 @@
       "tags": [
         "belgesel"
       ],
-      "icon": "assets/brand-mark.webp",
+      "icon": "assets/icons/filmmirasim.png",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -1201,7 +1201,7 @@
         "asya",
         "dizi"
       ],
-      "icon": "assets/brand-mark.webp",
+      "icon": "assets/icons/hdkore.png",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -1303,7 +1303,7 @@
         "dizi",
         "film"
       ],
-      "icon": "assets/brand-mark.webp",
+      "icon": "assets/icons/kralfilmizle.png",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -1332,7 +1332,7 @@
         "dizi",
         "film"
       ],
-      "icon": "assets/brand-mark.webp",
+      "icon": "assets/icons/liderfilm.png",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -1360,7 +1360,7 @@
       "tags": [
         "dizi"
       ],
-      "icon": "assets/brand-mark.webp",
+      "icon": "assets/icons/minidiziizle.png",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -1461,7 +1461,7 @@
       "tags": [
         "film"
       ],
-      "icon": "assets/brand-mark.webp",
+      "icon": "assets/icons/onlinefilmizle.png",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -1534,7 +1534,7 @@
       "tags": [
         "anime"
       ],
-      "icon": "assets/brand-mark.webp",
+      "icon": "assets/icons/seicode.png",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -1592,7 +1592,7 @@
       "tags": [
         "dizi"
       ],
-      "icon": "assets/brand-mark.webp",
+      "icon": "assets/icons/shortizle.png",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -1636,7 +1636,7 @@
         "dizi",
         "film"
       ],
-      "icon": "assets/brand-mark.webp",
+      "icon": "assets/icons/sinemaizle.png",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -1723,7 +1723,7 @@
         "dizi",
         "film"
       ],
-      "icon": "assets/brand-mark.webp",
+      "icon": "assets/icons/streamimdb.png",
       "cloudstream": true,
       "passive": false,
       "nuvio": false,
@@ -1809,7 +1809,7 @@
       "tags": [
         "cizgi"
       ],
-      "icon": "assets/brand-mark.webp",
+      "icon": "assets/icons/turkcecizgifilmarsivi.png",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -2013,7 +2013,7 @@
         "dizi",
         "film"
       ],
-      "icon": "assets/brand-mark.webp",
+      "icon": "assets/icons/youtubedizifilm.png",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -2028,7 +2028,7 @@
         "dizi",
         "film"
       ],
-      "icon": "assets/brand-mark.webp",
+      "icon": "assets/icons/zdizi.png",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -2042,7 +2042,7 @@
       "tags": [
         "film"
       ],
-      "icon": "assets/brand-mark.webp",
+      "icon": "assets/icons/zipfilmizle.png",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,

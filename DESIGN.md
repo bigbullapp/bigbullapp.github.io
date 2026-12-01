@@ -6,12 +6,12 @@ Design Read: Reading this as: Turkish streaming plugin repository for Cloudstrea
 
 ## Yon (Direction)
 
-- **Product:** Cloudstream ve Nuvio istemcileri için 142 modül, 140 Nuvio eklentisi ve 189 canlı TV kanalını tek kurulum adresinde sunan Türkçe sağlayıcı deposu.
+- **Product:** Cloudstream ve Nuvio istemcileri için 140 modül, 138 Nuvio eklentisi ve 182 canlı TV kanalını tek kurulum adresinde sunan Türkçe sağlayıcı deposu.
 - **Character:** editoryal, optik, davetkar
 - **World:** BigBullApp'in ikonik kulaklıklı karakterinin geniş ekran altın halesi üzerinde süzülen yalın optik cam paneller (Liquid Glass).
 - **Moments:**
   1. Hero arkasını kaplayan dev BigBullApp illüstrasyonu üzerinde yüzen Liquid Glass üst bar ve Kurulum konsolu.
-  2. Cam kenarlıklı (specular rim-light) çerçevelere oturan 142 sağlayıcıyı kapsayan 3 sütunlu dizin ve yenilenmiş Liquid Glass alt bilgi paneli.
+  2. Cam kenarlıklı (specular rim-light) çerçevelere oturan 141 sağlayıcıyı kapsayan 3 sütunlu dizin ve yenilenmiş Liquid Glass alt bilgi paneli.
 - **Signature:** İkonik BigBullApp altın (`#F4B942`) vurgusu, optik cam kenar yansıması ve dokunsal `tabular-nums` indeks sayıları.
 
 ## Renk Sistemi
@@ -32,6 +32,7 @@ Design Read: Reading this as: Turkish streaming plugin repository for Cloudstrea
 - `--dark-status-ok`: `#34D399`
 - `--dark-status-live`: `#F4B942`
 - `--dark-status-off`: `#8FA3CF`
+- `--dark-status-err`: `#F87171`
 
 ### Acik Tema (`data-theme="light"`)
 
@@ -50,6 +51,7 @@ Design Read: Reading this as: Turkish streaming plugin repository for Cloudstrea
 - `--light-status-ok`: `#0F7A4D`
 - `--light-status-live`: `#9A5B00`
 - `--light-status-off`: `#505E82`
+- `--light-status-err`: `#B91C1C`
 
 ## Typography
 

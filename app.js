@@ -319,6 +319,10 @@
   function markCopyFailed(button) {
     var labelSpan = button.querySelector(".copy-label");
     var origLabel = getOriginalCopyLabel(button, labelSpan);
+    var existingIcon = button.querySelector("svg");
+    if (existingIcon && button.classList.contains("is-copied")) {
+      button.replaceChild(createSvgIcon("copy"), existingIcon);
+    }
     if (labelSpan) {
       labelSpan.textContent = "Kopyalanamadı";
     }
@@ -381,7 +385,12 @@
     if (jsonCopyCache[url]) {
       return Promise.resolve(jsonCopyCache[url]);
     }
-    return window.fetch(url, { headers: { Accept: "application/json" } }).then(function (res) {
+    var fetchFn = typeof window.fetch === "function" ? window.fetch : fetch;
+    var fetchInit = { headers: { Accept: "application/json" } };
+    if (typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function") {
+      fetchInit.signal = AbortSignal.timeout(10000);
+    }
+    return fetchFn(url, fetchInit).then(function (res) {
       if (!res || !res.ok) {
         throw new Error("HTTP " + (res ? res.status : 0));
       }
@@ -395,33 +404,58 @@
 
   function copyRemoteJson(url, button) {
     var okMsg = "Koleksiyon JSON içeriği panoya kopyalandı.";
+    if (button._jsonFetching || button.disabled || button.getAttribute("aria-busy") === "true") {
+      return;
+    }
     if (jsonCopyCache[url]) {
       copyText(jsonCopyCache[url], button, okMsg);
       return;
     }
+
+    button._jsonFetching = true;
+    button.disabled = true;
+    button.setAttribute("aria-busy", "true");
+
+    function clearBusy() {
+      button._jsonFetching = false;
+      button.disabled = false;
+      if (typeof button.removeAttribute === "function") {
+        button.removeAttribute("aria-busy");
+      } else {
+        button.setAttribute("aria-busy", "false");
+      }
+    }
+
+    var fetchPromise = fetchJsonText(url);
+
     if (
       navigator.clipboard &&
       typeof navigator.clipboard.write === "function" &&
       typeof window.ClipboardItem === "function" &&
       typeof window.Blob === "function"
     ) {
-      var blobPromise = fetchJsonText(url).then(function (text) {
+      var blobPromise = fetchPromise.then(function (text) {
         return new window.Blob([text], { type: "text/plain" });
       });
       navigator.clipboard.write([new window.ClipboardItem({ "text/plain": blobPromise })]).then(function () {
+        clearBusy();
         markCopied(button, url, okMsg);
       }).catch(function () {
-        fetchJsonText(url).then(function (text) {
+        fetchPromise.then(function (text) {
+          clearBusy();
           copyText(text, button, okMsg);
         }).catch(function () {
+          clearBusy();
           markCopyFailed(button);
         });
       });
       return;
     }
-    fetchJsonText(url).then(function (text) {
+    fetchPromise.then(function (text) {
+      clearBusy();
       copyText(text, button, okMsg);
     }).catch(function () {
+      clearBusy();
       markCopyFailed(button);
     });
   }
@@ -640,14 +674,26 @@
     });
   }
 
+  function countActiveNuvio(providers) {
+    return providers.filter(function (p) {
+      return Boolean((p.nuvio || p.nuvioAddon) && !p.passive);
+    }).length;
+  }
+
+  function setBarFillWidth(el, ratioPct) {
+    if (!el) {
+      return;
+    }
+    var val = ratioPct.toFixed(1);
+    el.setAttribute("width", val);
+  }
+
   function renderStatsChart() {
     var total = state.providers.length;
     var passiveCount = state.providers.filter(function (p) { return Boolean(p.passive); }).length;
     var activeCount = total - passiveCount;
     var csActiveCount = state.providers.filter(function (p) { return Boolean(p.cloudstream && !p.passive); }).length;
-    var nuvioActiveCount = state.providers.filter(function (p) {
-      return Boolean((p.nuvio || p.nuvioAddon) && !p.passive);
-    }).length;
+    var nuvioActiveCount = countActiveNuvio(state.providers);
 
     var pct = total ? Math.round((activeCount / total) * 100) : 0;
     var circumference = 2 * Math.PI * 46;
@@ -683,25 +729,22 @@
     if (refs.chartPassive) {
       refs.chartPassive.textContent = String(passiveCount);
     }
+    if (refs.statNuvio) {
+      refs.statNuvio.textContent = String(nuvioActiveCount);
+    }
 
     if (refs.barCsVal) {
       refs.barCsVal.textContent = csActiveCount + " / " + total;
     }
-    if (refs.barCsFill) {
-      refs.barCsFill.style.inlineSize = (total ? (csActiveCount / total) * 100 : 0).toFixed(1) + "%";
-    }
+    setBarFillWidth(refs.barCsFill, total ? (csActiveCount / total) * 100 : 0);
     if (refs.barNuvioVal) {
       refs.barNuvioVal.textContent = nuvioActiveCount + " / " + total;
     }
-    if (refs.barNuvioFill) {
-      refs.barNuvioFill.style.inlineSize = (total ? (nuvioActiveCount / total) * 100 : 0).toFixed(1) + "%";
-    }
+    setBarFillWidth(refs.barNuvioFill, total ? (nuvioActiveCount / total) * 100 : 0);
     if (refs.barPassiveVal) {
       refs.barPassiveVal.textContent = passiveCount + " / " + total;
     }
-    if (refs.barPassiveFill) {
-      refs.barPassiveFill.style.inlineSize = (total ? (passiveCount / total) * 100 : 0).toFixed(1) + "%";
-    }
+    setBarFillWidth(refs.barPassiveFill, total ? (passiveCount / total) * 100 : 0);
     if (refs.statsChartCaption) {
       refs.statsChartCaption.textContent =
         "Toplam " + total + " sağlayıcıdan " + activeCount + " tanesi aktif, " + passiveCount + " tanesi pasif.";
@@ -1040,6 +1083,10 @@
     if (refs.installCtaDismiss && refs.installCtaBanner) {
       refs.installCtaDismiss.addEventListener("click", function () {
         refs.installCtaBanner.hidden = true;
+        var installHeading = document.getElementById("install-heading");
+        if (installHeading && typeof installHeading.focus === "function") {
+          installHeading.focus({ preventScroll: true });
+        }
       });
     }
 

@@ -5,7 +5,8 @@ import path from "node:path";
 import test from "node:test";
 import vm from "node:vm";
 import { compileBadgePattern } from "../badges/compile-badge-regex.mjs";
-import { computeHtmlSync, syncHtml } from "../scripts/sync-html.mjs";
+import { SPECS as BADGE_SPECS } from "../scripts/generate-badges.mjs";
+import { computeHtmlSync, computeSitemapSync, syncHtml } from "../scripts/sync-html.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const PNG_MAGIC = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
@@ -46,16 +47,24 @@ test("providers.json counts, schema, and icons are valid and consistent", () => 
 
   assert.equal(data.stats.cloudstream, csCount);
   assert.equal(data.stats.passive, passiveCount);
+  assert.equal(data.stats.nuvioActive, nuvioCount, `nuvioActive (${data.stats.nuvioActive}) must equal provider-level active Nuvio count (${nuvioCount})`);
   assert.ok(data.stats.nuvioTotal >= nuvioCount, `nuvioTotal (${data.stats.nuvioTotal}) < active provider nuvioCount (${nuvioCount})`);
-  assert.ok(data.stats.nuvioActive >= nuvioCount && data.stats.nuvioActive <= data.stats.nuvioTotal, `nuvioActive (${data.stats.nuvioActive}) out of range [${nuvioCount}, ${data.stats.nuvioTotal}]`);
+  if (typeof data.stats.nuvioPlugins === "number") {
+    assert.ok(data.stats.nuvioPlugins >= 0 && data.stats.nuvioPlugins <= data.stats.nuvioTotal);
+  }
   assert.ok(Number.isInteger(data.stats.liveChannels) && data.stats.liveChannels >= 160, `liveChannels (${data.stats.liveChannels}) out of range`);
 
   const safeIconRe = /^assets\/(?:icons\/[a-z0-9._-]+\.(?:png|webp)|brand-mark\.webp)$/i;
+  const referencedIcons = new Set();
   for (const p of data.providers) {
     assert.equal(typeof p.name, "string");
     assert.ok(p.name.trim().length > 0);
     assert.match(p.icon, safeIconRe, `Unsafe icon path for ${p.name}: ${p.icon}`);
     assert.equal(fs.existsSync(path.join(ROOT, p.icon)), true, `Missing icon file: ${p.icon}`);
+    referencedIcons.add(p.icon);
+  }
+  for (const file of fs.readdirSync(path.join(ROOT, "assets", "icons"))) {
+    assert.equal(referencedIcons.has(`assets/icons/${file}`), true, `Orphaned icon in assets/icons/: ${file}`);
   }
 });
 
@@ -106,10 +115,20 @@ test("index.html matches providers.json counts, security headers, SEO, and a11y"
   assert.ok(heroTag);
   assert.equal(/(?:^|\s)src=/.test(heroTag[0]), false, "#hero-bg-img must not hardcode src before theme script");
 
-  // Accessibility: no aria-live on .providers-stage; role=status/alert on state boxes
+  // Accessibility: landmark focus, heading hierarchy, no aria-live on .providers-stage; role=status/alert on state boxes
+  assert.match(html, /<main id="icerik" tabindex="-1">/);
+  assert.match(html, /<h2 id="install-heading" tabindex="-1">Kurulum<\/h2>/);
+  assert.match(html, /<div class="footer-nav-col">\s*<h2>Dizin<\/h2>/);
+  assert.match(html, /<div class="footer-nav-col">\s*<h2>Topluluk<\/h2>/);
+  assert.equal(/<div class="footer-nav-col">\s*<h3>/.test(html), false, "Footer columns must use h2, not skipped h3");
   assert.match(html, /<div class="providers-stage">/);
   assert.match(html, /id="state-empty"[^>]*role="status"/);
   assert.match(html, /id="state-error"[^>]*role="alert"/);
+  // CSP-safe initial paint SVG donut & bars
+  assert.match(html, /id="donut-active-arc"[^>]*stroke-dasharray="/);
+  assert.match(html, /id="bar-cs-fill"[^>]*width="/);
+  assert.match(html, /id="bar-nuvio-fill"[^>]*width="/);
+  assert.match(html, /id="bar-passive-fill"[^>]*width="/);
 
   // robots.txt & sitemap.xml
   const robots = readUtf8("robots.txt");
@@ -147,6 +166,11 @@ test("badges/bigbull-badges.json regexes compile in JS RegExp and handle Turkish
   assert.equal(byId.get("tr-sub").test("Çoklu Altyazı 1080p"), false);
   assert.equal(byId.get("tr-turkish").test("TR Altyazı 1080p"), true);
   assert.equal(byId.get("tr-turkish").test("Türkçe Dublaj"), true);
+
+  // Badge spec parity: scripts/generate-badges.mjs SPECS matches badges/bigbull-badges.json 1:1
+  const specIds = BADGE_SPECS.map((s) => s.id);
+  const packIds = badges.filters.map((f) => f.id);
+  assert.deepEqual(specIds, packIds, "generate-badges.mjs SPECS IDs must match bigbull-badges.json filter IDs 1:1");
 });
 
 test("all PNG assets are valid, 88x88 icons are normalized, and tv-logos has no duplicates", () => {
@@ -189,10 +213,15 @@ test("styles.css removes dead CSS/backdrop-filter and fixes layout/font rules", 
   assert.match(css, /\.provider-card\s*\{[^}]*grid-template-rows:\s*1fr auto;/);
   const cardBlock = /\.provider-card\s*\{[\s\S]*?\}/.exec(css)[0];
   assert.equal(cardBlock.includes("backdrop-filter"), false);
+  assert.match(css, /\.copy-btn\.is-copy-failed\s*\{[^}]*border-color:\s*var\(--status-err\);/);
+  assert.match(css, /\.clear-btn\s*\{[^}]*min-block-size:\s*44px;/);
+  assert.match(css, /\.footer-nav-col h2\s*\{/);
+  assert.equal(css.includes(".footer-nav-col h3"), false);
+  assert.match(css, /\.footer-nav-col a\s*\{[^}]*min-block-size:\s*44px;/);
   assert.ok(css.includes("prefers-reduced-motion: reduce"));
 });
 
-function createDomEnv(searchQuery, providersPayload) {
+function createDomEnv(searchQuery, providersPayload, options = {}) {
   const elements = new Map();
   const listeners = new Map();
 
@@ -203,6 +232,7 @@ function createDomEnv(searchQuery, providersPayload) {
       id,
       tagName: tagName.toUpperCase(),
       hidden: false,
+      disabled: false,
       textContent: "",
       value: "",
       tabIndex: 0,
@@ -223,6 +253,7 @@ function createDomEnv(searchQuery, providersPayload) {
       },
       setAttribute(k, v) { attrs.set(k, String(v)); if (k === "class") el.className = String(v); },
       getAttribute(k) { return attrs.has(k) ? attrs.get(k) : null; },
+      removeAttribute(k) { attrs.delete(k); },
       addEventListener(type, fn) {
         if (!listeners.has(el)) listeners.set(el, {});
         (listeners.get(el)[type] ||= []).push(fn);
@@ -246,23 +277,33 @@ function createDomEnv(searchQuery, providersPayload) {
       },
       replaceChild(newChild, oldChild) {
         const idx = el.children.indexOf(oldChild);
-        if (idx !== -1) el.children[idx] = newChild;
+        if (idx !== -1) {
+          newChild.parentNode = el;
+          el.children[idx] = newChild;
+        }
       },
       removeChild(child) {
         const idx = el.children.indexOf(child);
         if (idx !== -1) el.children.splice(idx, 1);
       },
       querySelector(sel) {
-        if (sel === ".copy-label") return null;
-        if (sel === "svg") return null;
+        if (sel === ".copy-label") {
+          return el.children.find((c) => c.className.split(/\s+/).includes("copy-label")) || null;
+        }
+        if (sel === "svg") {
+          return el.children.find((c) => c.tagName === "SVG") || null;
+        }
         return null;
       },
       querySelectorAll(sel) {
         if (sel === '[role="tab"]') return [elements.get("tab-cs"), elements.get("tab-nuvio")];
-        if (sel === ".cat-pill") return [];
+        if (sel === ".cat-pill") return el.children.filter((c) => c.classList.contains("cat-pill"));
         return [];
       },
-      closest() { return null; },
+      closest(sel) {
+        if (sel === ".cat-pill" && el.classList.contains("cat-pill")) return el;
+        return null;
+      },
       focus() { el.focused = true; documentRef.activeElement = el; },
       select() {},
       scrollIntoView() {}
@@ -285,7 +326,7 @@ function createDomEnv(searchQuery, providersPayload) {
     "chart-active", "chart-passive", "bar-cs-val", "bar-cs-fill",
     "bar-nuvio-val", "bar-nuvio-fill", "bar-passive-val", "bar-passive-fill",
     "stats-chart-caption", "panel-cs", "panel-nuvio", "tab-cs", "tab-nuvio",
-    "install-cta-banner", "install-cta-text", "install-cta-link", "install-cta-dismiss",
+    "install-heading", "install-cta-banner", "install-cta-text", "install-cta-link", "install-cta-dismiss",
     "copy-announcer", "provider-search", "clear-search-btn", "platform-select",
     "category-filters", "provider-count", "state-loading", "state-empty",
     "state-error", "reset-filters-btn", "retry-load-btn", "provider-grid",
@@ -296,10 +337,45 @@ function createDomEnv(searchQuery, providersPayload) {
   elements.get("tab-cs").setAttribute("aria-controls", "panel-cs");
   elements.get("tab-nuvio").setAttribute("aria-controls", "panel-nuvio");
   elements.get("install-cta-banner").hidden = true;
+  elements.get("platform-select").value = "all";
+
+  const catBar = elements.get("category-filters");
+  const catPills = new Map();
+  for (const catId of ["all", "dizi", "film", "anime", "asya", "cizgi", "tv", "belgesel", "canli"]) {
+    const pill = makeEl("", "button");
+    pill.classList.add("cat-pill");
+    pill.setAttribute("data-cat", catId);
+    pill.setAttribute("aria-pressed", String(catId === "all"));
+    catBar.appendChild(pill);
+    catPills.set(catId, pill);
+  }
+
+  const copyButtons = [];
+  if (options.jsonCopyUrl) {
+    const btn = makeEl("json-copy-btn", "button");
+    btn.classList.add("copy-btn");
+    btn.setAttribute("data-copy-json", options.jsonCopyUrl);
+    const svg = makeEl("", "svg");
+    svg.setAttribute("data-icon", "copy");
+    const lbl = makeEl("", "span");
+    lbl.setAttribute("class", "copy-label");
+    lbl.textContent = "JSON (Mobil)";
+    btn.appendChild(svg);
+    btn.appendChild(lbl);
+    copyButtons.push(btn);
+  }
+
   const themeColorMeta = makeEl("", "meta");
+  const heroBgImg = elements.get("hero-bg-img");
+  heroBgImg.setAttribute("data-dark-src", "assets/bg-mascot-dark.webp");
+  heroBgImg.setAttribute("data-light-src", "assets/bg-mascot-light.webp");
+  heroBgImg.setAttribute("data-dark-srcset", "assets/bg-mascot-dark-800.webp 680w");
+  heroBgImg.setAttribute("data-light-srcset", "assets/bg-mascot-light-800.webp 680w");
+  const storage = new Map([["bb-theme", "dark"]]);
 
   let hrefAssigned = null;
   let fetchArgs = null;
+  const fetchCalls = [];
   const docListeners = {};
 
   const documentRef = {
@@ -313,13 +389,28 @@ function createDomEnv(searchQuery, providersPayload) {
     },
     querySelectorAll(sel) {
       if (sel === '[role="tab"]') return [elements.get("tab-cs"), elements.get("tab-nuvio")];
+      if (sel === ".copy-btn") return copyButtons;
       return [];
     },
     createElement(tag) { return makeEl("", tag); },
     createElementNS(_ns, tag) { return makeEl("", tag); },
     createDocumentFragment() { return { _isFrag: true, children: [], appendChild(c) { this.children.push(c); } }; },
     body: makeEl("body", "body"),
+    execCommand: options.execCommand || (() => false),
     addEventListener(t, fn) { (docListeners[t] ||= []).push(fn); }
+  };
+
+  const fetchImpl = async (url, init) => {
+    fetchArgs = { url, init };
+    fetchCalls.push({ url, init });
+    if (options.customFetch && url !== "data/providers.json") {
+      return options.customFetch(url, init);
+    }
+    return {
+      ok: true,
+      status: 200,
+      json: async () => providersPayload
+    };
   };
 
   const windowRef = {
@@ -333,23 +424,23 @@ function createDomEnv(searchQuery, providersPayload) {
     matchMedia: () => ({ matches: false, addEventListener() {} }),
     setTimeout: (fn, ms) => setTimeout(fn, ms),
     clearTimeout: (id) => clearTimeout(id),
+    fetch: fetchImpl,
+    Blob: options.Blob || globalThis.Blob,
+    ClipboardItem: options.ClipboardItem,
     addEventListener() { throw new Error("Must not wait for window load"); }
   };
 
   const sandbox = {
     window: windowRef,
     document: documentRef,
-    navigator: {},
-    localStorage: { getItem: () => "dark", setItem() {} },
-    URLSearchParams,
-    fetch: async (url, init) => {
-      fetchArgs = { url, init };
-      return {
-        ok: true,
-        status: 200,
-        json: async () => providersPayload
-      };
+    navigator: options.navigator || {},
+    localStorage: {
+      getItem: (k) => (storage.has(k) ? storage.get(k) : null),
+      setItem: (k, v) => { storage.set(k, String(v)); }
     },
+    URLSearchParams,
+    AbortSignal: globalThis.AbortSignal,
+    fetch: fetchImpl,
     setTimeout,
     clearTimeout
   };
@@ -358,7 +449,11 @@ function createDomEnv(searchQuery, providersPayload) {
   vm.runInNewContext(readUtf8("app.js"), sandbox);
   return {
     elements,
+    catPills,
     documentRef,
+    themeColorMeta,
+    storage,
+    fetchCalls,
     getHrefAssigned: () => hrefAssigned,
     getFetchArgs: () => fetchArgs
   };
@@ -383,6 +478,11 @@ test("app.js blocks ?install=toString prototype hijack and shows CTA banner for 
   assert.equal(validEnv.getFetchArgs().url, "data/providers.json");
   assert.equal(validEnv.getFetchArgs().init, undefined);
 
+  // Dismissing install CTA banner returns focus to #install-heading
+  validEnv.elements.get("install-cta-dismiss").dispatch("click");
+  assert.equal(validEnv.elements.get("install-cta-banner").hidden, true);
+  assert.equal(validEnv.documentRef.activeElement, validEnv.elements.get("install-heading"));
+
   // E2 custom domain consistency: no stale *.applio.workers.dev URLs
   for (const rel of ["index.html", "app.js"]) {
     assert.equal(readUtf8(rel).includes("applio.workers.dev"), false, `${rel} must use bigbullapp.com custom domains`);
@@ -392,38 +492,48 @@ test("app.js blocks ?install=toString prototype hijack and shows CTA banner for 
   assert.equal(readUtf8("index.html").includes("/live/manifest.json"), false);
 });
 
-test("scripts/sync-html.mjs keeps index.html in sync and updates stale counts/versions", () => {
+test("scripts/sync-html.mjs keeps index.html in sync, updates SVG metrics CSP-safely, and updates sitemap lastmod", () => {
   const status = syncHtml({ checkOnly: true });
   assert.equal(status.changed, false);
 
   const html = readUtf8("index.html");
   const mockData = {
     version: "9.9.9",
-    stats: { cloudstream: 200, passive: 1, nuvioTotal: 195, nuvioActive: 195, liveChannels: 321 },
+    stats: { cloudstream: 199, passive: 1, nuvioTotal: 196, nuvioPlugins: 196, nuvioActive: 195, liveChannels: 321 },
     providers: Array.from({ length: 200 }, (_, i) => ({
       name: `P${i}`,
       category: "dizi",
       tags: ["dizi"],
-      cloudstream: true,
+      cloudstream: i > 0,
       passive: i === 0,
-      nuvio: i < 195,
+      nuvio: i > 0 && i <= 195,
       nuvioAddon: false
     }))
   };
   const synced = computeHtmlSync(html, mockData);
   assert.ok(synced.includes('id="repo-version">v9.9.9<'));
   assert.ok(synced.includes('id="footer-version">v9.9.9<'));
-  assert.ok(synced.includes("200 modül, 195 eklenti ve 321 canlı TV kanalı."));
-  assert.ok(synced.includes('id="stat-cs">200<'));
+  assert.ok(synced.includes("199 modül, 195 eklenti ve 321 canlı TV kanalı."));
+  assert.ok(synced.includes('id="stat-cs">199<'));
   assert.ok(synced.includes('id="stat-nuvio">195<'));
   assert.ok(synced.includes('id="stat-channels">321<'));
   assert.ok(synced.includes('id="bar-nuvio-val">195 / 200<'));
   assert.ok(synced.includes('data-cat="all" aria-pressed="true">Tümü (200)<'));
   assert.ok(synced.includes('data-cat="dizi" aria-pressed="false">Dizi (200)<'));
+  assert.match(synced, /id="bar-cs-fill"[^>]*width="99\.5"/);
+  assert.match(synced, /id="bar-nuvio-fill"[^>]*width="97\.5"/);
+  assert.match(synced, /id="bar-passive-fill"[^>]*width="0\.5"/);
+  assert.match(synced, /id="donut-active-arc"[^>]*stroke-dasharray="287\.58 289\.03"/);
+  assert.equal(/\sstyle="/i.test(synced), false, "Synced HTML must remain CSP-safe with zero inline styles");
+
+  const updatedSitemap = computeSitemapSync(readUtf8("sitemap.xml"), "2026-12-31");
+  assert.ok(updatedSitemap.includes("<lastmod>2026-12-31</lastmod>"));
 });
 
-test("app.js sanitizes icons, computes 138/141 Nuvio, debounces search, appends on Show All, and preserves focus", async () => {
+test("app.js sanitizes icons, computes provider-level Nuvio count, debounces search, appends on Show All, and preserves focus", async () => {
   const baseData = JSON.parse(readUtf8("data/providers.json"));
+  const expectedTotal = baseData.providers.length;
+  const expectedNuvioActive = baseData.providers.filter((p) => (p.nuvio || p.nuvioAddon) && !p.passive).length;
   const testData = {
     version: baseData.version,
     stats: baseData.stats,
@@ -443,7 +553,8 @@ test("app.js sanitizes icons, computes 138/141 Nuvio, debounces search, appends 
 
   const fullEnv = createDomEnv("", baseData);
   await new Promise((r) => setTimeout(r, 20));
-  assert.equal(fullEnv.elements.get("bar-nuvio-val").textContent, "138 / 141");
+  assert.equal(fullEnv.elements.get("bar-nuvio-val").textContent, `${expectedNuvioActive} / ${expectedTotal}`);
+  assert.equal(fullEnv.elements.get("stat-nuvio").textContent, String(expectedNuvioActive));
 
   const sentinelNode = grid.children[0];
   env.elements.get("show-all-btn").dispatch("click");
@@ -459,5 +570,137 @@ test("app.js sanitizes icons, computes 138/141 Nuvio, debounces search, appends 
   assert.equal(fullEnv.elements.get("clear-search-btn").hidden, false);
   await new Promise((r) => setTimeout(r, 180));
   assert.ok(fullEnv.elements.get("provider-grid").children.length >= 1);
-  assert.notEqual(fullEnv.elements.get("provider-count").textContent, "142 sağlayıcı");
+  assert.notEqual(fullEnv.elements.get("provider-count").textContent, `${expectedTotal} sağlayıcı`);
+});
+
+test("app.js supports category/platform filtering and resetFilters", async () => {
+  const baseData = JSON.parse(readUtf8("data/providers.json"));
+  const env = createDomEnv("", baseData);
+  await new Promise((r) => setTimeout(r, 20));
+
+  const expectedAnime = baseData.providers.filter((p) => p.tags.includes("anime") || p.category === "anime").length;
+  const animePill = env.catPills.get("anime");
+  env.elements.get("category-filters").dispatch("click", { target: animePill });
+  assert.equal(animePill.getAttribute("aria-pressed"), "true");
+  assert.equal(env.catPills.get("all").getAttribute("aria-pressed"), "false");
+  assert.equal(env.elements.get("provider-count").textContent, `${expectedAnime} sağlayıcı`);
+
+  // Combine with platform filter ("nuvio")
+  const expectedAnimeNuvio = baseData.providers.filter(
+    (p) => (p.tags.includes("anime") || p.category === "anime") && (p.nuvio || p.nuvioAddon)
+  ).length;
+  const platformSelect = env.elements.get("platform-select");
+  platformSelect.value = "nuvio";
+  platformSelect.dispatch("change");
+  assert.equal(env.elements.get("provider-count").textContent, `${expectedAnimeNuvio} sağlayıcı`);
+
+  // Trigger empty state with impossible search, then click resetFilters
+  const searchInput = env.elements.get("provider-search");
+  searchInput.value = "zzzz-nonexistent-provider-xyz";
+  searchInput.dispatch("input");
+  await new Promise((r) => setTimeout(r, 180));
+  assert.equal(env.elements.get("state-empty").hidden, false);
+  assert.equal(env.elements.get("provider-count").textContent, "0 sağlayıcı");
+
+  env.elements.get("reset-filters-btn").dispatch("click");
+  assert.equal(searchInput.value, "");
+  assert.equal(platformSelect.value, "all");
+  assert.equal(env.catPills.get("all").getAttribute("aria-pressed"), "true");
+  assert.equal(animePill.getAttribute("aria-pressed"), "false");
+  assert.equal(env.elements.get("clear-search-btn").hidden, true);
+  assert.equal(env.elements.get("state-empty").hidden, true);
+  assert.equal(env.elements.get("provider-count").textContent, `${baseData.providers.length} sağlayıcı`);
+});
+
+test("app.js copyRemoteJson fetches only once on error, guards in-flight clicks, passes AbortSignal, and restores SVG on failure", async () => {
+  const baseData = JSON.parse(readUtf8("data/providers.json"));
+  const jsonUrl = "https://katalog.bigbullapp.com/collections.json";
+
+  let rejectFetch;
+  let remoteFetchCount = 0;
+  let remoteFetchInit = null;
+
+  class MockClipboardItem {
+    constructor(items) {
+      this.items = items;
+    }
+  }
+
+  const env = createDomEnv("", baseData, {
+    jsonCopyUrl: jsonUrl,
+    ClipboardItem: MockClipboardItem,
+    navigator: {
+      clipboard: {
+        write: async (items) => {
+          await items[0].items["text/plain"];
+        }
+      }
+    },
+    customFetch: (_url, init) => {
+      remoteFetchCount += 1;
+      remoteFetchInit = init;
+      return new Promise((_resolve, reject) => {
+        rejectFetch = reject;
+      });
+    }
+  });
+  await new Promise((r) => setTimeout(r, 20));
+
+  const btn = env.elements.get("json-copy-btn");
+  // Simulate button previously in .is-copied state (showing check SVG)
+  btn.classList.add("is-copied");
+  const initialSvg = btn.querySelector("svg");
+
+  // First click starts fetch and sets aria-busy + disabled
+  btn.dispatch("click");
+  assert.equal(remoteFetchCount, 1);
+  assert.equal(btn.getAttribute("aria-busy"), "true");
+  assert.equal(btn.disabled, true);
+  assert.ok(remoteFetchInit && remoteFetchInit.signal, "fetchJsonText must pass AbortSignal.timeout(10000)");
+
+  // Second click while in-flight must be ignored
+  btn.dispatch("click");
+  assert.equal(remoteFetchCount, 1, "In-flight guard must prevent concurrent duplicate fetches");
+
+  // Fail the fetch: must NOT fetch a second time, must clear busy/disabled, add is-copy-failed, and restore copy SVG
+  rejectFetch(new Error("Network down"));
+  await new Promise((r) => setTimeout(r, 30));
+
+  assert.equal(remoteFetchCount, 1, "Failed fetchJsonText must NOT be retried a second time in .catch()");
+  assert.equal(btn.getAttribute("aria-busy"), null);
+  assert.equal(btn.disabled, false);
+  assert.equal(btn.classList.contains("is-copied"), false);
+  assert.equal(btn.classList.contains("is-copy-failed"), true);
+  assert.notEqual(btn.querySelector("svg"), initialSvg, "markCopyFailed must replace check SVG with copy SVG");
+  assert.equal(btn.querySelector(".copy-label").textContent, "Kopyalanamadı");
+});
+
+test("app.js toggles dark/light theme, updates theme-color, hero image, ARIA state, and localStorage", async () => {
+  const baseData = JSON.parse(readUtf8("data/providers.json"));
+  const env = createDomEnv("", baseData);
+  await new Promise((r) => setTimeout(r, 20));
+
+  const root = env.documentRef.documentElement;
+  const toggle = env.elements.get("theme-toggle");
+  const heroImg = env.elements.get("hero-bg-img");
+
+  assert.equal(root.getAttribute("data-theme"), "dark");
+  assert.equal(env.themeColorMeta.getAttribute("content"), "#070B18");
+  assert.equal(heroImg.getAttribute("src"), "assets/bg-mascot-dark.webp");
+  assert.equal(toggle.getAttribute("aria-pressed"), "false");
+
+  toggle.dispatch("click");
+  assert.equal(root.getAttribute("data-theme"), "light");
+  assert.equal(env.themeColorMeta.getAttribute("content"), "#EEF2FA");
+  assert.equal(heroImg.getAttribute("src"), "assets/bg-mascot-light.webp");
+  assert.equal(heroImg.getAttribute("srcset"), "assets/bg-mascot-light-800.webp 680w");
+  assert.equal(toggle.getAttribute("aria-pressed"), "true");
+  assert.equal(env.storage.get("bb-theme"), "light");
+
+  toggle.dispatch("click");
+  assert.equal(root.getAttribute("data-theme"), "dark");
+  assert.equal(env.themeColorMeta.getAttribute("content"), "#070B18");
+  assert.equal(heroImg.getAttribute("src"), "assets/bg-mascot-dark.webp");
+  assert.equal(toggle.getAttribute("aria-pressed"), "false");
+  assert.equal(env.storage.get("bb-theme"), "dark");
 });
