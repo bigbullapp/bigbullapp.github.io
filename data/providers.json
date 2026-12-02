@@ -1,11 +1,11 @@
 {
-  "version": "1.10.54",
+  "version": "1.10.55",
   "stats": {
-    "cloudstream": 139,
+    "cloudstream": 140,
     "passive": 2,
-    "nuvioTotal": 140,
-    "nuvioActive": 137,
-    "nuvioPlugins": 137,
+    "nuvioTotal": 141,
+    "nuvioActive": 138,
+    "nuvioPlugins": 138,
     "liveRows": 7,
     "liveChannels": 182
   },
@@ -427,6 +427,21 @@
         "film"
       ],
       "icon": "assets/icons/dizibaba.png",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "DiziBak",
+      "type": "Asya dizi",
+      "category": "asya",
+      "tags": [
+        "asya",
+        "dizi"
+      ],
+      "icon": "assets/brand-mark.webp",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
