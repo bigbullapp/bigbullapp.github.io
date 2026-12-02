@@ -1,13 +1,13 @@
 {
-  "version": "1.10.57",
+  "version": "1.10.58",
   "stats": {
-    "cloudstream": 140,
-    "passive": 2,
-    "nuvioTotal": 141,
-    "nuvioActive": 138,
-    "nuvioPlugins": 138,
+    "cloudstream": 141,
+    "passive": 0,
+    "nuvioTotal": 140,
+    "nuvioActive": 139,
+    "nuvioPlugins": 140,
     "liveRows": 7,
-    "liveChannels": 182
+    "liveChannels": 245
   },
   "providers": [
     {
@@ -232,6 +232,21 @@
       "vpnNote": false
     },
     {
+      "name": "BigBullPremium",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
       "name": "BirAsyaDizi",
       "type": "Dizi",
       "category": "asya",
@@ -377,20 +392,6 @@
       "vpnNote": false
     },
     {
-      "name": "Deokwave",
-      "type": "Anime",
-      "category": "anime",
-      "tags": [
-        "anime"
-      ],
-      "icon": "assets/icons/deokwave.png",
-      "cloudstream": false,
-      "passive": true,
-      "nuvio": false,
-      "nuvioAddon": false,
-      "vpnNote": false
-    },
-    {
       "name": "DiziAbi",
       "type": "Film",
       "category": "film",
@@ -503,20 +504,6 @@
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
-      "nuvioAddon": false,
-      "vpnNote": false
-    },
-    {
-      "name": "DiziBoxTv",
-      "type": "Dizi",
-      "category": "dizi",
-      "tags": [
-        "dizi"
-      ],
-      "icon": "assets/icons/diziboxtv.png",
-      "cloudstream": false,
-      "passive": true,
-      "nuvio": false,
       "nuvioAddon": false,
       "vpnNote": false
     },
@@ -1094,7 +1081,7 @@
       "passive": false,
       "nuvio": true,
       "nuvioAddon": false,
-      "vpnNote": true
+      "vpnNote": false
     },
     {
       "name": "FullHDFilm",
