@@ -1,11 +1,11 @@
 {
-  "version": "1.10.59",
+  "version": "1.10.61",
   "stats": {
     "cloudstream": 141,
     "passive": 0,
     "nuvioTotal": 140,
-    "nuvioActive": 139,
-    "nuvioPlugins": 140,
+    "nuvioActive": 138,
+    "nuvioPlugins": 139,
     "liveRows": 7,
     "liveChannels": 245
   },
@@ -2034,7 +2034,7 @@
       "icon": "assets/icons/zdizi.png",
       "cloudstream": true,
       "passive": false,
-      "nuvio": true,
+      "nuvio": false,
       "nuvioAddon": false,
       "vpnNote": false
     },
