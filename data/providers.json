@@ -1,11 +1,11 @@
 {
-  "version": "1.10.79",
+  "version": "1.10.80",
   "stats": {
-    "cloudstream": 136,
+    "cloudstream": 137,
     "passive": 5,
-    "nuvioTotal": 140,
-    "nuvioActive": 134,
-    "nuvioPlugins": 135,
+    "nuvioTotal": 141,
+    "nuvioActive": 135,
+    "nuvioPlugins": 136,
     "liveRows": 7,
     "liveChannels": 245
   },
@@ -991,6 +991,20 @@
       "category": "film",
       "tags": [
         "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "FilmizleCH",
+      "type": "Anime",
+      "category": "anime",
+      "tags": [
+        "anime"
       ],
       "icon": "assets/brand-mark.webp",
       "cloudstream": true,
