@@ -1,11 +1,11 @@
 {
-  "version": "1.10.82",
+  "version": "1.10.83",
   "stats": {
     "cloudstream": 137,
     "passive": 5,
     "nuvioTotal": 141,
     "nuvioActive": 135,
-    "nuvioPlugins": 136,
+    "nuvioPlugins": 137,
     "liveRows": 7,
     "liveChannels": 245
   },
@@ -313,7 +313,7 @@
       "icon": "assets/icons/cizgimax.png",
       "cloudstream": false,
       "passive": true,
-      "nuvio": false,
+      "nuvio": true,
       "nuvioAddon": false,
       "vpnNote": false
     },
