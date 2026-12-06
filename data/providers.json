@@ -1,11 +1,11 @@
 {
-  "version": "1.10.88",
+  "version": "1.10.89",
   "stats": {
-    "cloudstream": 138,
+    "cloudstream": 139,
     "passive": 5,
-    "nuvioTotal": 141,
-    "nuvioActive": 135,
-    "nuvioPlugins": 137,
+    "nuvioTotal": 142,
+    "nuvioActive": 136,
+    "nuvioPlugins": 138,
     "liveRows": 7,
     "liveChannels": 245
   },
@@ -60,6 +60,20 @@
         "anime"
       ],
       "icon": "assets/icons/animetr.png",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "Animexe",
+      "type": "Anime",
+      "category": "anime",
+      "tags": [
+        "anime"
+      ],
+      "icon": "assets/icons/animexe.png",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
