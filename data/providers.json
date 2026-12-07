@@ -1,11 +1,11 @@
 {
-  "version": "1.10.94",
+  "version": "1.10.95",
   "stats": {
-    "cloudstream": 139,
-    "passive": 5,
+    "cloudstream": 138,
+    "passive": 6,
     "nuvioTotal": 142,
-    "nuvioActive": 136,
-    "nuvioPlugins": 138,
+    "nuvioActive": 135,
+    "nuvioPlugins": 137,
     "liveRows": 7,
     "liveChannels": 245
   },
@@ -1247,9 +1247,9 @@
         "dizi"
       ],
       "icon": "assets/icons/hdkore.png",
-      "cloudstream": true,
-      "passive": false,
-      "nuvio": true,
+      "cloudstream": false,
+      "passive": true,
+      "nuvio": false,
       "nuvioAddon": false,
       "vpnNote": false
     },
