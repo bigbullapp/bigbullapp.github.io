@@ -23,6 +23,9 @@
     query: "",
     category: "all",
     platform: "all",
+    status: "all",
+    sort: "name-asc",
+    view: "cards",
     visibleCount: PAGE_SIZE,
     renderedFilterKey: "",
     renderedCount: 0
@@ -42,12 +45,24 @@
     statCs: document.getElementById("stat-cs"),
     statNuvio: document.getElementById("stat-nuvio"),
     statChannels: document.getElementById("stat-channels"),
+    statsDonutWrap: document.getElementById("stats-donut-wrap"),
     donutActiveArc: document.getElementById("donut-active-arc"),
     donutPassiveArc: document.getElementById("donut-passive-arc"),
+    donutNuvioArc: document.getElementById("donut-nuvio-arc"),
     chartActivePct: document.getElementById("chart-active-pct"),
     chartTotal: document.getElementById("chart-total"),
     chartActive: document.getElementById("chart-active"),
     chartPassive: document.getElementById("chart-passive"),
+    chartChannels: document.getElementById("chart-channels"),
+    statsScopeBadge: document.getElementById("stats-scope-badge"),
+    statsCategorySummary: document.getElementById("stats-category-summary"),
+    statsUpdated: document.getElementById("stats-updated"),
+    barCsRow: document.getElementById("bar-cs-row"),
+    barNuvioRow: document.getElementById("bar-nuvio-row"),
+    barPassiveRow: document.getElementById("bar-passive-row"),
+    barCsPct: document.getElementById("bar-cs-pct"),
+    barNuvioPct: document.getElementById("bar-nuvio-pct"),
+    barPassivePct: document.getElementById("bar-passive-pct"),
     barCsVal: document.getElementById("bar-cs-val"),
     barCsFill: document.getElementById("bar-cs-fill"),
     barNuvioVal: document.getElementById("bar-nuvio-val"),
@@ -55,6 +70,9 @@
     barPassiveVal: document.getElementById("bar-passive-val"),
     barPassiveFill: document.getElementById("bar-passive-fill"),
     statsChartCaption: document.getElementById("stats-chart-caption"),
+    kpiFilterButtons: Array.prototype.slice.call(document.querySelectorAll("[data-status-filter]")),
+    viewButtons: Array.prototype.slice.call(document.querySelectorAll("[data-view]")),
+    tableSortButtons: Array.prototype.slice.call(document.querySelectorAll("[data-sort-col]")),
     tabButtons: Array.prototype.slice.call(document.querySelectorAll('[role="tab"]')),
     tabPanels: {
       "panel-cs": document.getElementById("panel-cs"),
@@ -68,8 +86,15 @@
     copyAnnouncer: document.getElementById("copy-announcer"),
     searchInput: document.getElementById("provider-search"),
     clearSearchBtn: document.getElementById("clear-search-btn"),
+    filterPopoverBtn: document.getElementById("filter-popover-btn"),
+    filterPopover: document.getElementById("filter-popover"),
+    filterActiveBadge: document.getElementById("filter-active-badge"),
+    popoverResetBtn: document.getElementById("popover-reset-btn"),
     platformSelect: document.getElementById("platform-select"),
+    statusSelect: document.getElementById("status-select"),
+    sortSelect: document.getElementById("sort-select"),
     categoryBar: document.getElementById("category-filters"),
+    activeFilterChips: document.getElementById("active-filter-chips"),
     providerCount: document.getElementById("provider-count"),
     stateLoading: document.getElementById("state-loading"),
     stateEmpty: document.getElementById("state-empty"),
@@ -77,9 +102,12 @@
     resetFiltersBtn: document.getElementById("reset-filters-btn"),
     retryLoadBtn: document.getElementById("retry-load-btn"),
     providerGrid: document.getElementById("provider-grid"),
+    providerTableWrap: document.getElementById("provider-table-wrap"),
+    providerTableBody: document.getElementById("provider-table-body"),
     loadMoreBar: document.getElementById("load-more-bar"),
     loadMoreBtn: document.getElementById("load-more-btn"),
-    showAllBtn: document.getElementById("show-all-btn")
+    showAllBtn: document.getElementById("show-all-btn"),
+    scrollTopBtn: document.getElementById("scroll-top-btn")
   };
 
   function prefersReducedMotion() {
@@ -552,6 +580,20 @@
     return img;
   }
 
+  function getClientStatuses(provider) {
+    var csInfo = !provider.cloudstream
+      ? { state: "off", label: "Yok" }
+      : (provider.passive ? { state: "off", label: "Pasif" } : { state: "ok", label: "Aktif" });
+
+    var nvInfo = (!provider.nuvio && !provider.nuvioAddon)
+      ? { state: "off", label: "Yok" }
+      : (provider.passive
+        ? { state: "off", label: "Pasif" }
+        : (provider.nuvio ? { state: "ok", label: "Aktif" } : { state: "live", label: "Canlı Addon" }));
+
+    return { cs: csInfo, nuvio: nvInfo };
+  }
+
   function buildStatusItem(clientName, info) {
     var wrap = document.createElement("div");
     wrap.className = "status-item";
@@ -561,15 +603,19 @@
     dot.className = "status-dot";
     dot.setAttribute("aria-hidden", "true");
 
-    var clientSpan = document.createElement("span");
-    clientSpan.className = "status-label";
-    clientSpan.textContent = clientName;
+    if (clientName) {
+      var clientSpan = document.createElement("span");
+      clientSpan.className = "status-label";
+      clientSpan.textContent = clientName;
+      wrap.appendChild(dot);
+      wrap.appendChild(clientSpan);
+    } else {
+      wrap.appendChild(dot);
+    }
 
     var stateSpan = document.createElement("span");
     stateSpan.textContent = info.label;
 
-    wrap.appendChild(dot);
-    wrap.appendChild(clientSpan);
     wrap.appendChild(stateSpan);
     return wrap;
   }
@@ -609,21 +655,51 @@
 
     var statuses = document.createElement("div");
     statuses.className = "card-statuses";
+    var statusInfo = getClientStatuses(provider);
 
-    var csInfo = !provider.cloudstream
-      ? { state: "off", label: "Yok" }
-      : (provider.passive ? { state: "off", label: "Pasif" } : { state: "ok", label: "Aktif" });
-
-    var nvInfo = provider.nuvio
-      ? { state: "ok", label: "Aktif" }
-      : (provider.nuvioAddon ? { state: "live", label: "Canlı Addon" } : { state: "off", label: "Yok" });
-
-    statuses.appendChild(buildStatusItem("Cloudstream", csInfo));
-    statuses.appendChild(buildStatusItem("Nuvio", nvInfo));
+    statuses.appendChild(buildStatusItem("Cloudstream", statusInfo.cs));
+    statuses.appendChild(buildStatusItem("Nuvio", statusInfo.nuvio));
 
     li.appendChild(head);
     li.appendChild(statuses);
     return li;
+  }
+
+  function buildTableRow(provider) {
+    var tr = document.createElement("tr");
+    var statusInfo = getClientStatuses(provider);
+
+    var nameTd = document.createElement("td");
+    var nameWrap = document.createElement("div");
+    nameWrap.className = "table-provider-cell";
+    nameWrap.appendChild(createLogoElement(provider));
+    var nameSpan = document.createElement("span");
+    nameSpan.className = "table-provider-name";
+    nameSpan.textContent = provider.name;
+    nameWrap.appendChild(nameSpan);
+    if (provider.vpnNote) {
+      var vpn = document.createElement("span");
+      vpn.className = "vpn-note";
+      vpn.textContent = "VPN";
+      nameWrap.appendChild(vpn);
+    }
+    nameTd.appendChild(nameWrap);
+
+    var typeTd = document.createElement("td");
+    typeTd.className = "table-type-cell";
+    typeTd.textContent = provider.type;
+
+    var csTd = document.createElement("td");
+    csTd.appendChild(buildStatusItem("", statusInfo.cs));
+
+    var nvTd = document.createElement("td");
+    nvTd.appendChild(buildStatusItem("", statusInfo.nuvio));
+
+    tr.appendChild(nameTd);
+    tr.appendChild(typeTd);
+    tr.appendChild(csTd);
+    tr.appendChild(nvTd);
+    return tr;
   }
 
   function matchesFilters(provider, normalizedQuery) {
@@ -641,6 +717,18 @@
       return false;
     }
 
+    if (state.status === "active" && provider.passive) {
+      return false;
+    }
+
+    if (state.status === "passive" && !provider.passive) {
+      return false;
+    }
+
+    if (state.status === "vpn" && !provider.vpnNote) {
+      return false;
+    }
+
     if (normalizedQuery) {
       var haystack = provider._searchText || (provider.name + " " + provider.type).toLocaleLowerCase("tr-TR");
       if (haystack.indexOf(normalizedQuery) === -1) {
@@ -649,6 +737,31 @@
     }
 
     return true;
+  }
+
+  function sortProviders(list) {
+    var copy = list.slice();
+    var mode = state.sort || "name-asc";
+    copy.sort(function (a, b) {
+      if (mode === "name-desc") {
+        return b.name.localeCompare(a.name, "tr-TR");
+      }
+      if (mode === "status-active") {
+        var diffA = Number(a.passive) - Number(b.passive);
+        return diffA !== 0 ? diffA : a.name.localeCompare(b.name, "tr-TR");
+      }
+      if (mode === "status-passive") {
+        var diffP = Number(b.passive) - Number(a.passive);
+        return diffP !== 0 ? diffP : a.name.localeCompare(b.name, "tr-TR");
+      }
+      if (mode === "platforms-desc") {
+        var countA = (a.cloudstream && !a.passive ? 1 : 0) + ((a.nuvio || a.nuvioAddon) && !a.passive ? 1 : 0);
+        var countB = (b.cloudstream && !b.passive ? 1 : 0) + ((b.nuvio || b.nuvioAddon) && !b.passive ? 1 : 0);
+        return countB !== countA ? countB - countA : a.name.localeCompare(b.name, "tr-TR");
+      }
+      return a.name.localeCompare(b.name, "tr-TR");
+    });
+    return copy;
   }
 
   function updateCategoryCounts() {
@@ -688,14 +801,40 @@
     el.setAttribute("width", val);
   }
 
-  function renderStatsChart() {
-    var total = state.providers.length;
-    var passiveCount = state.providers.filter(function (p) { return Boolean(p.passive); }).length;
+  function formatCategorySummary(list) {
+    if (!list.length) {
+      return "Eşleşen kategori yok";
+    }
+    var counts = CATEGORIES.filter(function (c) { return c.id !== "all"; }).map(function (cat) {
+      var count = list.filter(function (p) {
+        return p.tags.indexOf(cat.id) !== -1 || p.category === cat.id;
+      }).length;
+      return { label: cat.label, count: count };
+    }).filter(function (item) {
+      return item.count > 0;
+    }).sort(function (a, b) {
+      return b.count - a.count;
+    });
+    if (!counts.length) {
+      return "";
+    }
+    return "Dağılım: " + counts.slice(0, 4).map(function (item) {
+      return item.label + " (" + item.count + ")";
+    }).join(" · ");
+  }
+
+  function renderStatsChart(sourceList, isFiltered) {
+    var list = Array.isArray(sourceList) ? sourceList : state.providers;
+    var total = list.length;
+    var passiveCount = list.filter(function (p) { return Boolean(p.passive); }).length;
     var activeCount = total - passiveCount;
-    var csActiveCount = state.providers.filter(function (p) { return Boolean(p.cloudstream && !p.passive); }).length;
-    var nuvioActiveCount = countActiveNuvio(state.providers);
+    var csActiveCount = list.filter(function (p) { return Boolean(p.cloudstream && !p.passive); }).length;
+    var nuvioActiveCount = countActiveNuvio(list);
 
     var pct = total ? Math.round((activeCount / total) * 100) : 0;
+    var csPct = total ? ((csActiveCount / total) * 100) : 0;
+    var nuvioPct = total ? ((nuvioActiveCount / total) * 100) : 0;
+    var passivePct = total ? ((passiveCount / total) * 100) : 0;
     var circumference = 2 * Math.PI * 46;
     var activeLen = total ? (activeCount / total) * circumference : 0;
     var passiveLen = total ? (passiveCount / total) * circumference : 0;
@@ -717,6 +856,14 @@
       }
     }
 
+    if (refs.donutNuvioArc) {
+      var circumferenceInner = 2 * Math.PI * 34;
+      var nuvioLen = total ? (nuvioActiveCount / total) * circumferenceInner : 0;
+      refs.donutNuvioArc.classList.toggle("is-hidden", nuvioActiveCount <= 0);
+      refs.donutNuvioArc.setAttribute("stroke-dasharray", nuvioLen.toFixed(2) + " " + circumferenceInner.toFixed(2));
+      refs.donutNuvioArc.setAttribute("stroke-dashoffset", "0");
+    }
+
     if (refs.chartActivePct) {
       refs.chartActivePct.textContent = "%" + String(pct);
     }
@@ -729,34 +876,202 @@
     if (refs.chartPassive) {
       refs.chartPassive.textContent = String(passiveCount);
     }
-    if (refs.statNuvio) {
-      refs.statNuvio.textContent = String(nuvioActiveCount);
-    }
 
+    if (refs.barCsPct) {
+      refs.barCsPct.textContent = "%" + csPct.toFixed(1);
+    }
     if (refs.barCsVal) {
       refs.barCsVal.textContent = csActiveCount + " / " + total;
     }
-    setBarFillWidth(refs.barCsFill, total ? (csActiveCount / total) * 100 : 0);
+    setBarFillWidth(refs.barCsFill, csPct);
+    if (refs.barNuvioPct) {
+      refs.barNuvioPct.textContent = "%" + nuvioPct.toFixed(1);
+    }
     if (refs.barNuvioVal) {
       refs.barNuvioVal.textContent = nuvioActiveCount + " / " + total;
     }
-    setBarFillWidth(refs.barNuvioFill, total ? (nuvioActiveCount / total) * 100 : 0);
+    setBarFillWidth(refs.barNuvioFill, nuvioPct);
+    if (refs.barPassivePct) {
+      refs.barPassivePct.textContent = "%" + passivePct.toFixed(1);
+    }
     if (refs.barPassiveVal) {
       refs.barPassiveVal.textContent = passiveCount + " / " + total;
     }
-    setBarFillWidth(refs.barPassiveFill, total ? (passiveCount / total) * 100 : 0);
+    setBarFillWidth(refs.barPassiveFill, passivePct);
+
+    if (refs.statsDonutWrap) {
+      refs.statsDonutWrap.setAttribute(
+        "data-tooltip",
+        "Aktif: %" + pct + " (" + activeCount + " / " + total + ") · Pasif: " + passiveCount
+      );
+    }
+    if (refs.barCsRow) {
+      refs.barCsRow.setAttribute(
+        "data-tooltip",
+        "Cloudstream Aktif: %" + csPct.toFixed(1) + " (" + csActiveCount + " / " + total + ")"
+      );
+    }
+    if (refs.barNuvioRow) {
+      refs.barNuvioRow.setAttribute(
+        "data-tooltip",
+        "Nuvio Plugin Aktif: %" + nuvioPct.toFixed(1) + " (" + nuvioActiveCount + " / " + total + ")"
+      );
+    }
+    if (refs.barPassiveRow) {
+      refs.barPassiveRow.setAttribute(
+        "data-tooltip",
+        "Pasif / Bakımda: %" + passivePct.toFixed(1) + " (" + passiveCount + " / " + total + ")"
+      );
+    }
+    if (refs.statsScopeBadge) {
+      refs.statsScopeBadge.hidden = !isFiltered;
+    }
+    if (refs.statsCategorySummary) {
+      refs.statsCategorySummary.textContent = formatCategorySummary(list);
+    }
     if (refs.statsChartCaption) {
       refs.statsChartCaption.textContent =
         "Toplam " + total + " sağlayıcıdan " + activeCount + " tanesi aktif, " + passiveCount + " tanesi pasif.";
     }
   }
 
+  function renderActiveFilterChips() {
+    if (!refs.activeFilterChips) {
+      return;
+    }
+    var chips = [];
+    if (state.category !== "all") {
+      var catDef = CATEGORIES.find(function (c) { return c.id === state.category; });
+      chips.push({ key: "category", label: catDef ? catDef.label : state.category });
+    }
+    if (state.platform !== "all") {
+      chips.push({ key: "platform", label: state.platform === "cloudstream" ? "Cloudstream" : "Nuvio" });
+    }
+    if (state.status !== "all") {
+      var statusLabel = state.status === "active" ? "Aktif" : (state.status === "passive" ? "Pasif" : "VPN");
+      chips.push({ key: "status", label: statusLabel });
+    }
+    if (state.sort !== "name-asc") {
+      var sortLabels = {
+        "name-desc": "Z–A",
+        "status-active": "Önce Aktifler",
+        "status-passive": "Önce Pasifler",
+        "platforms-desc": "Platform kapsamı"
+      };
+      chips.push({ key: "sort", label: sortLabels[state.sort] || state.sort });
+    }
+
+    refs.activeFilterChips.textContent = "";
+    refs.activeFilterChips.hidden = chips.length === 0;
+    if (!chips.length) {
+      return;
+    }
+
+    var frag = document.createDocumentFragment();
+    chips.forEach(function (item) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "active-chip-btn";
+      btn.setAttribute("aria-label", item.label + " filtresini kaldır");
+      var textSpan = document.createElement("span");
+      textSpan.textContent = item.label;
+      var closeSpan = document.createElement("span");
+      closeSpan.className = "active-chip-x";
+      closeSpan.setAttribute("aria-hidden", "true");
+      closeSpan.textContent = "×";
+      btn.appendChild(textSpan);
+      btn.appendChild(closeSpan);
+      btn.addEventListener("click", function () {
+        runTransition(function () {
+          if (item.key === "category") {
+            state.category = "all";
+            if (refs.categoryBar) {
+              var catBtns = refs.categoryBar.querySelectorAll(".cat-pill");
+              Array.prototype.forEach.call(catBtns, function (el) {
+                el.setAttribute("aria-pressed", String(el.getAttribute("data-cat") === "all"));
+              });
+            }
+          } else if (item.key === "platform") {
+            state.platform = "all";
+            if (refs.platformSelect) refs.platformSelect.value = "all";
+          } else if (item.key === "status") {
+            state.status = "all";
+            syncStatusControls();
+          } else if (item.key === "sort") {
+            state.sort = "name-asc";
+            if (refs.sortSelect) refs.sortSelect.value = "name-asc";
+          }
+          state.visibleCount = PAGE_SIZE;
+          renderProviders();
+        });
+      });
+      frag.appendChild(btn);
+    });
+    refs.activeFilterChips.appendChild(frag);
+  }
+
+  function updateFilterBadge() {
+    if (refs.filterActiveBadge) {
+      var count = (state.category !== "all" ? 1 : 0) +
+        (state.platform !== "all" ? 1 : 0) +
+        (state.status !== "all" ? 1 : 0) +
+        (state.sort !== "name-asc" ? 1 : 0);
+      refs.filterActiveBadge.hidden = count === 0;
+      refs.filterActiveBadge.textContent = String(count);
+    }
+    renderActiveFilterChips();
+  }
+
+  function setFilterPopover(open) {
+    if (!refs.filterPopoverBtn || !refs.filterPopover) {
+      return;
+    }
+    refs.filterPopoverBtn.setAttribute("aria-expanded", String(open));
+    refs.filterPopover.hidden = !open;
+  }
+
+  function initFilterPopover() {
+    if (!refs.filterPopoverBtn || !refs.filterPopover) {
+      return;
+    }
+    refs.filterPopoverBtn.addEventListener("click", function () {
+      var isOpen = refs.filterPopoverBtn.getAttribute("aria-expanded") === "true";
+      setFilterPopover(!isOpen);
+    });
+    document.addEventListener("click", function (event) {
+      if (!refs.filterPopover.hidden && event.target && typeof event.target.closest === "function" && !event.target.closest(".filter-popover-anchor")) {
+        setFilterPopover(false);
+      }
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !refs.filterPopover.hidden) {
+        setFilterPopover(false);
+        refs.filterPopoverBtn.focus();
+      }
+    });
+    if (refs.popoverResetBtn) {
+      refs.popoverResetBtn.addEventListener("click", function () {
+        runTransition(resetFilters);
+        setFilterPopover(false);
+      });
+    }
+  }
+
   function renderProviders(options) {
     var focusNewSlice = Boolean(options && options.focusNewSlice);
+    updateFilterBadge();
     var normalizedQuery = state.query ? state.query.toLocaleLowerCase("tr-TR") : "";
-    var filtered = state.providers.filter(function (provider) {
+    var isFiltered = Boolean(
+      state.category !== "all" ||
+      state.platform !== "all" ||
+      state.status !== "all" ||
+      normalizedQuery
+    );
+    var filtered = sortProviders(state.providers.filter(function (provider) {
       return matchesFilters(provider, normalizedQuery);
-    });
+    }));
+
+    renderStatsChart(filtered, isFiltered);
 
     refs.stateLoading.hidden = true;
     refs.stateError.hidden = true;
@@ -769,6 +1084,12 @@
       }
       refs.providerGrid.hidden = true;
       refs.providerGrid.textContent = "";
+      if (refs.providerTableWrap) {
+        refs.providerTableWrap.hidden = true;
+      }
+      if (refs.providerTableBody) {
+        refs.providerTableBody.textContent = "";
+      }
       refs.stateEmpty.hidden = false;
       if (refs.loadMoreBar) {
         refs.loadMoreBar.hidden = true;
@@ -778,43 +1099,65 @@
 
     var visible = filtered.slice(0, state.visibleCount);
     var remaining = filtered.length - visible.length;
-    var filterKey = state.category + "\0" + state.platform + "\0" + state.query;
-    var canAppend = (
-      filterKey === state.renderedFilterKey &&
-      !refs.providerGrid.hidden &&
-      state.renderedCount > 0 &&
-      visible.length >= state.renderedCount
-    );
+    var filterKey = [state.category, state.platform, state.status, state.sort, state.view, state.query].join("\0");
 
     if (refs.providerCount) {
       refs.providerCount.textContent = filtered.length + " sağlayıcı";
     }
 
     refs.stateEmpty.hidden = true;
-    refs.providerGrid.hidden = false;
 
     var firstNewCard = null;
-    var startIdx = canAppend ? state.renderedCount : 0;
+    if (state.view === "table" && refs.providerTableWrap && refs.providerTableBody) {
+      refs.providerGrid.hidden = true;
+      refs.providerGrid.textContent = "";
+      refs.providerTableWrap.hidden = false;
 
-    if (startIdx < visible.length) {
-      var frag = document.createDocumentFragment();
-      for (var i = startIdx; i < visible.length; i++) {
-        var card = buildCard(visible[i]);
-        if (!firstNewCard) {
-          firstNewCard = card;
-        }
-        frag.appendChild(card);
+      var tableFrag = document.createDocumentFragment();
+      for (var t = 0; t < visible.length; t++) {
+        tableFrag.appendChild(buildTableRow(visible[t]));
       }
-      if (!canAppend) {
+      refs.providerTableBody.textContent = "";
+      refs.providerTableBody.appendChild(tableFrag);
+      state.renderedFilterKey = filterKey;
+      state.renderedCount = visible.length;
+    } else {
+      if (refs.providerTableWrap) {
+        refs.providerTableWrap.hidden = true;
+      }
+      if (refs.providerTableBody) {
+        refs.providerTableBody.textContent = "";
+      }
+      refs.providerGrid.hidden = false;
+
+      var canAppend = (
+        filterKey === state.renderedFilterKey &&
+        !refs.providerGrid.hidden &&
+        state.renderedCount > 0 &&
+        visible.length >= state.renderedCount
+      );
+      var startIdx = canAppend ? state.renderedCount : 0;
+
+      if (startIdx < visible.length) {
+        var frag = document.createDocumentFragment();
+        for (var i = startIdx; i < visible.length; i++) {
+          var card = buildCard(visible[i]);
+          if (!firstNewCard) {
+            firstNewCard = card;
+          }
+          frag.appendChild(card);
+        }
+        if (!canAppend) {
+          refs.providerGrid.textContent = "";
+        }
+        refs.providerGrid.appendChild(frag);
+      } else if (!canAppend) {
         refs.providerGrid.textContent = "";
       }
-      refs.providerGrid.appendChild(frag);
-    } else if (!canAppend) {
-      refs.providerGrid.textContent = "";
-    }
 
-    state.renderedFilterKey = filterKey;
-    state.renderedCount = visible.length;
+      state.renderedFilterKey = filterKey;
+      state.renderedCount = visible.length;
+    }
 
     var barWillHide = remaining <= 0;
     if (refs.loadMoreBar) {
@@ -850,11 +1193,23 @@
     }
   }
 
+  function syncStatusControls() {
+    if (refs.statusSelect) {
+      refs.statusSelect.value = state.status;
+    }
+    refs.kpiFilterButtons.forEach(function (btn) {
+      var target = btn.getAttribute("data-status-filter");
+      btn.setAttribute("aria-pressed", String(target === state.status));
+    });
+  }
+
   function resetFilters() {
     clearSearchTimer();
     state.query = "";
     state.category = "all";
     state.platform = "all";
+    state.status = "all";
+    state.sort = "name-asc";
     state.visibleCount = PAGE_SIZE;
 
     if (refs.searchInput) {
@@ -863,6 +1218,10 @@
     if (refs.platformSelect) {
       refs.platformSelect.value = "all";
     }
+    if (refs.sortSelect) {
+      refs.sortSelect.value = "name-asc";
+    }
+    syncStatusControls();
     updateClearButton();
 
     if (refs.categoryBar) {
@@ -945,6 +1304,78 @@
       });
     }
 
+    if (refs.statusSelect) {
+      refs.statusSelect.addEventListener("change", function () {
+        var nextStatus = refs.statusSelect.value || "all";
+        runTransition(function () {
+          state.status = nextStatus;
+          state.visibleCount = PAGE_SIZE;
+          syncStatusControls();
+          renderProviders();
+        });
+      });
+    }
+
+    if (refs.sortSelect) {
+      refs.sortSelect.addEventListener("change", function () {
+        var nextSort = refs.sortSelect.value || "name-asc";
+        runTransition(function () {
+          state.sort = nextSort;
+          state.visibleCount = PAGE_SIZE;
+          renderProviders();
+        });
+      });
+    }
+
+    refs.kpiFilterButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var filterVal = btn.getAttribute("data-status-filter") || "all";
+        var nextStatus = (filterVal !== "all" && state.status === filterVal) ? "all" : filterVal;
+        runTransition(function () {
+          state.status = nextStatus;
+          state.visibleCount = PAGE_SIZE;
+          syncStatusControls();
+          renderProviders();
+        });
+      });
+    });
+
+    refs.viewButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var nextView = btn.getAttribute("data-view") === "table" ? "table" : "cards";
+        if (state.view === nextView) {
+          return;
+        }
+        runTransition(function () {
+          state.view = nextView;
+          refs.viewButtons.forEach(function (el) {
+            el.setAttribute("aria-pressed", String(el === btn));
+          });
+          renderProviders();
+        });
+      });
+    });
+
+    refs.tableSortButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var col = btn.getAttribute("data-sort-col");
+        var nextSort = state.sort;
+        if (col === "name") {
+          nextSort = state.sort === "name-asc" ? "name-desc" : "name-asc";
+        } else if (col === "cloudstream" || col === "nuvio") {
+          nextSort = state.sort === "platforms-desc" ? "status-passive" : "platforms-desc";
+        }
+        runTransition(function () {
+          state.sort = nextSort;
+          if (refs.sortSelect) {
+            refs.sortSelect.value = nextSort;
+          }
+          state.visibleCount = PAGE_SIZE;
+          renderProviders();
+        });
+      });
+    });
+
     if (refs.categoryBar) {
       refs.categoryBar.addEventListener("click", function (event) {
         var btn = event.target.closest(".cat-pill");
@@ -1000,6 +1431,9 @@
       if (refs.footerVersion) {
         refs.footerVersion.textContent = "v" + data.version;
       }
+      if (refs.statsUpdated) {
+        refs.statsUpdated.textContent = "Sürüm v" + data.version;
+      }
     }
     if (!data.stats) {
       return;
@@ -1010,8 +1444,13 @@
     if (typeof data.stats.nuvioActive === "number" && refs.statNuvio) {
       refs.statNuvio.textContent = String(data.stats.nuvioActive);
     }
-    if (typeof data.stats.liveChannels === "number" && refs.statChannels) {
-      refs.statChannels.textContent = String(data.stats.liveChannels);
+    if (typeof data.stats.liveChannels === "number") {
+      if (refs.statChannels) {
+        refs.statChannels.textContent = String(data.stats.liveChannels);
+      }
+      if (refs.chartChannels) {
+        refs.chartChannels.textContent = String(data.stats.liveChannels);
+      }
     }
   }
 
@@ -1022,6 +1461,9 @@
     refs.stateEmpty.hidden = true;
     refs.stateError.hidden = true;
     refs.providerGrid.hidden = true;
+    if (refs.providerTableWrap) {
+      refs.providerTableWrap.hidden = true;
+    }
     if (refs.loadMoreBar) {
       refs.loadMoreBar.hidden = true;
     }
@@ -1037,7 +1479,9 @@
         var rawList = data && Array.isArray(data.providers) ? data.providers : [];
         state.providers = rawList.map(normalizeProvider).filter(Boolean);
         applyStats(data || {});
-        renderStatsChart();
+        if (refs.statNuvio) {
+          refs.statNuvio.textContent = String(countActiveNuvio(state.providers));
+        }
         updateCategoryCounts();
         renderProviders();
       })
@@ -1125,11 +1569,129 @@
     }
   }
 
+  function initLiquidGlass() {
+    if (
+      typeof window.liquidGlass !== "function" ||
+      prefersReducedMotion() ||
+      !window.matchMedia ||
+      !window.matchMedia("(pointer: fine)").matches
+    ) {
+      return;
+    }
+
+    var GLASS_SELECTOR = ".header-glass, .install-glass, .stats-chart-glass, .search-bar-glass, .filter-icon-btn, .filter-popover, .mobile-drawer, .footer-glass, .scroll-top-btn, .provider-card, .btn-glass, .kpi-tile";
+    var REFRACT_SELECTOR = ".header-glass, .install-glass, .stats-chart-glass, .search-bar-glass, .filter-icon-btn, .filter-popover, .mobile-drawer, .footer-glass, .scroll-top-btn, .btn-glass";
+
+    var activeHit = null;
+    var activeGlass = null;
+    var activeGlassEl = null;
+
+    function getGlassOpts(el) {
+      if (el.classList.contains("btn-glass") || el.classList.contains("filter-icon-btn") || el.classList.contains("scroll-top-btn")) {
+        return { scale: -52, chroma: 4, border: 0.16, mapBlur: 6, blur: 3, saturate: 1.85, fallbackBlur: 16 };
+      }
+      if (el.classList.contains("header-glass") || el.classList.contains("search-bar-glass")) {
+        return { scale: -68, chroma: 4, border: 0.14, mapBlur: 8, blur: 4, saturate: 1.85, fallbackBlur: 18 };
+      }
+      return { scale: -84, chroma: 5, border: 0.07, mapBlur: 12, blur: 4, saturate: 1.8, fallbackBlur: 20 };
+    }
+
+    function destroyActiveGlass() {
+      if (activeGlass && typeof activeGlass.destroy === "function") {
+        activeGlass.destroy();
+      }
+      activeGlass = null;
+      activeGlassEl = null;
+    }
+
+    function clearHover() {
+      if (activeHit) {
+        activeHit.classList.remove("is-glass-hover");
+        activeHit = null;
+      }
+      destroyActiveGlass();
+    }
+
+    document.addEventListener("pointermove", function (e) {
+      if (e.pointerType === "touch") {
+        return;
+      }
+      var hit = e.target && typeof e.target.closest === "function" ? e.target.closest(GLASS_SELECTOR) : null;
+      if (hit !== activeHit) {
+        if (activeHit) {
+          activeHit.classList.remove("is-glass-hover");
+        }
+        activeHit = hit;
+        if (activeHit) {
+          activeHit.classList.add("is-glass-hover");
+        }
+
+        var nextGlassEl = activeHit && activeHit.matches(REFRACT_SELECTOR) ? activeHit : null;
+        if (nextGlassEl !== activeGlassEl) {
+          destroyActiveGlass();
+          if (nextGlassEl) {
+            activeGlassEl = nextGlassEl;
+            activeGlass = window.liquidGlass(nextGlassEl, getGlassOpts(nextGlassEl));
+          }
+        }
+      }
+    });
+
+    if (document.documentElement && typeof document.documentElement.addEventListener === "function") {
+      document.documentElement.addEventListener("pointerleave", clearHover);
+    }
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        clearHover();
+      }
+    });
+  }
+
+  function initScrollTop() {
+    var btn = refs.scrollTopBtn;
+    if (!btn) {
+      return;
+    }
+
+    var visible = false;
+
+    function setVisible(show) {
+      if (show === visible) {
+        return;
+      }
+      visible = show;
+      btn.classList.toggle("is-visible", show);
+      btn.setAttribute("aria-hidden", String(!show));
+      btn.tabIndex = show ? 0 : -1;
+    }
+
+    function updateByScroll() {
+      var y = window.scrollY || (document.documentElement ? document.documentElement.scrollTop : 0) || 0;
+      setVisible(y > 320);
+    }
+
+    document.addEventListener("scroll", updateByScroll, { passive: true });
+    updateByScroll();
+
+    btn.addEventListener("click", function () {
+      if (typeof window.scrollTo === "function") {
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+      }
+      var main = document.getElementById("icerik");
+      if (main && typeof main.focus === "function") {
+        main.focus({ preventScroll: true });
+      }
+    });
+  }
+
   initTheme();
   initMobileMenu();
   initTabs();
   initCopyButtons();
+  initFilterPopover();
   initControls();
   initAutoInstall();
+  initScrollTop();
+  initLiquidGlass();
   loadProviders();
 })();

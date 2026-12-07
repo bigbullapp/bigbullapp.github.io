@@ -88,6 +88,7 @@ test("index.html matches providers.json counts, security headers, SEO, and a11y"
   assert.ok(cspMatch, "Missing Content-Security-Policy meta tag");
   const csp = cspMatch[1];
   assert.ok(csp.includes("connect-src 'self' https://katalog.bigbullapp.com"), "CSP must allow katalog.bigbullapp.com for mobile JSON copy");
+  assert.ok(csp.includes("img-src 'self' data:"), "CSP must allow data: URIs for liquid-glass.js SVG displacement maps");
   assert.equal(csp.includes("'unsafe-inline'"), false, "CSP must not use unsafe-inline");
   assert.match(html, /<meta\s+name="referrer"\s+content="strict-origin-when-cross-origin">/i);
   assert.equal(/\sstyle="/i.test(html), false, "index.html must not contain inline style attributes");
@@ -120,6 +121,8 @@ test("index.html matches providers.json counts, security headers, SEO, and a11y"
   assert.match(html, /<h2 id="install-heading" tabindex="-1">Kurulum<\/h2>/);
   assert.match(html, /<div class="footer-nav-col">\s*<h2>Dizin<\/h2>/);
   assert.match(html, /<div class="footer-nav-col">\s*<h2>Topluluk<\/h2>/);
+  assert.match(html, /href="https:\/\/t\.me\/bigbull_app"[^>]*>Sorun Bildir<\/a>/);
+  assert.match(html, /id="scroll-top-btn"[^>]*aria-label="Yukarı çık"/);
   assert.equal(/<div class="footer-nav-col">\s*<h3>/.test(html), false, "Footer columns must use h2, not skipped h3");
   assert.match(html, /<div class="providers-stage">/);
   assert.match(html, /id="state-empty"[^>]*role="status"/);
@@ -322,22 +325,50 @@ function createDomEnv(searchQuery, providersPayload, options = {}) {
   for (const id of [
     "theme-toggle", "hero-bg-img", "mobile-menu-btn", "mobile-nav",
     "repo-version", "footer-version", "stat-cs", "stat-nuvio", "stat-channels",
-    "donut-active-arc", "donut-passive-arc", "chart-active-pct", "chart-total",
-    "chart-active", "chart-passive", "bar-cs-val", "bar-cs-fill",
+    "stats-donut-wrap", "donut-active-arc", "donut-passive-arc", "donut-nuvio-arc", "chart-active-pct", "chart-total",
+    "chart-active", "chart-passive", "chart-channels", "stats-scope-badge", "stats-category-summary", "stats-updated",
+    "bar-cs-row", "bar-nuvio-row", "bar-passive-row", "bar-cs-pct", "bar-nuvio-pct", "bar-passive-pct", "bar-cs-val", "bar-cs-fill",
     "bar-nuvio-val", "bar-nuvio-fill", "bar-passive-val", "bar-passive-fill",
     "stats-chart-caption", "panel-cs", "panel-nuvio", "tab-cs", "tab-nuvio",
     "install-heading", "install-cta-banner", "install-cta-text", "install-cta-link", "install-cta-dismiss",
-    "copy-announcer", "provider-search", "clear-search-btn", "platform-select",
-    "category-filters", "provider-count", "state-loading", "state-empty",
+    "copy-announcer", "provider-search", "clear-search-btn", "filter-popover-btn", "filter-popover", "filter-active-badge", "popover-reset-btn",
+    "platform-select", "status-select", "sort-select",
+    "view-cards-btn", "view-table-btn", "provider-table-wrap", "provider-table-body",
+    "category-filters", "active-filter-chips", "provider-count", "state-loading", "state-empty",
     "state-error", "reset-filters-btn", "retry-load-btn", "provider-grid",
-    "load-more-bar", "load-more-btn", "show-all-btn", "kurulum"
+    "load-more-bar", "load-more-btn", "show-all-btn", "kurulum", "icerik", "scroll-top-btn"
   ]) {
     makeEl(id);
   }
   elements.get("tab-cs").setAttribute("aria-controls", "panel-cs");
   elements.get("tab-nuvio").setAttribute("aria-controls", "panel-nuvio");
   elements.get("install-cta-banner").hidden = true;
+  elements.get("filter-popover").hidden = true;
+  elements.get("filter-popover-btn").setAttribute("aria-expanded", "false");
+  elements.get("filter-active-badge").hidden = true;
   elements.get("platform-select").value = "all";
+  elements.get("status-select").value = "all";
+  elements.get("sort-select").value = "name-asc";
+
+  const viewCardsBtn = elements.get("view-cards-btn");
+  viewCardsBtn.setAttribute("data-view", "cards");
+  viewCardsBtn.setAttribute("aria-pressed", "true");
+  const viewTableBtn = elements.get("view-table-btn");
+  viewTableBtn.setAttribute("data-view", "table");
+  viewTableBtn.setAttribute("aria-pressed", "false");
+
+  const kpiFilterButtons = ["all", "active", "passive"].map((statusKey) => {
+    const btn = makeEl(`kpi-filter-${statusKey}`, "button");
+    btn.setAttribute("data-status-filter", statusKey);
+    btn.setAttribute("aria-pressed", String(statusKey === "all"));
+    return btn;
+  });
+
+  const tableSortButtons = ["name", "cloudstream", "nuvio"].map((col) => {
+    const btn = makeEl(`table-sort-${col}`, "button");
+    btn.setAttribute("data-sort-col", col);
+    return btn;
+  });
 
   const catBar = elements.get("category-filters");
   const catPills = new Map();
@@ -389,6 +420,9 @@ function createDomEnv(searchQuery, providersPayload, options = {}) {
     },
     querySelectorAll(sel) {
       if (sel === '[role="tab"]') return [elements.get("tab-cs"), elements.get("tab-nuvio")];
+      if (sel === "[data-status-filter]") return kpiFilterButtons;
+      if (sel === "[data-view]") return [viewCardsBtn, viewTableBtn];
+      if (sel === "[data-sort-col]") return tableSortButtons;
       if (sel === ".copy-btn") return copyButtons;
       return [];
     },
@@ -413,7 +447,10 @@ function createDomEnv(searchQuery, providersPayload, options = {}) {
     };
   };
 
+  let scrolledTo = null;
   const windowRef = {
+    scrollY: 0,
+    scrollTo(opts) { scrolledTo = opts; },
     location: {
       search: searchQuery,
       pathname: "/",
@@ -451,9 +488,12 @@ function createDomEnv(searchQuery, providersPayload, options = {}) {
     elements,
     catPills,
     documentRef,
+    windowRef,
+    docListeners,
     themeColorMeta,
     storage,
     fetchCalls,
+    getScrolledTo: () => scrolledTo,
     getHrefAssigned: () => hrefAssigned,
     getFetchArgs: () => fetchArgs
   };
@@ -548,8 +588,11 @@ test("app.js sanitizes icons, computes provider-level Nuvio count, debounces sea
 
   const grid = env.elements.get("provider-grid");
   assert.equal(grid.children.length, 18);
-  const firstCardImg = grid.children[0].children[0].children[0];
-  assert.equal(firstCardImg.src, "assets/brand-mark.webp");
+  const unknownCard = grid.children.find((c) =>
+    c.children[0].children[1].children[0].children[0].textContent === "Bilinmeyen Sağlayıcı"
+  );
+  assert.ok(unknownCard, "Normalized unknown provider card must render in initial slice");
+  assert.equal(unknownCard.children[0].children[0].src, "assets/brand-mark.webp");
 
   const fullEnv = createDomEnv("", baseData);
   await new Promise((r) => setTimeout(r, 20));
@@ -703,4 +746,109 @@ test("app.js toggles dark/light theme, updates theme-color, hero image, ARIA sta
   assert.equal(heroImg.getAttribute("src"), "assets/bg-mascot-dark.webp");
   assert.equal(toggle.getAttribute("aria-pressed"), "false");
   assert.equal(env.storage.get("bb-theme"), "dark");
+});
+
+test("app.js fixes passive Nuvio card badge (Cizgimax), syncs chart/KPIs with filters, and supports sorting & table view", async () => {
+  const baseData = JSON.parse(readUtf8("data/providers.json"));
+  const env = createDomEnv("", baseData);
+  await new Promise((r) => setTimeout(r, 20));
+
+  const expectedNuvioActive = baseData.providers.filter((p) => (p.nuvio || p.nuvioAddon) && !p.passive).length;
+  const expectedPassive = baseData.providers.filter((p) => p.passive).length;
+  const expectedVpn = baseData.providers.filter((p) => p.vpnNote).length;
+
+  // Click passive KPI chip -> filters to passive providers, updates chart dynamically, keeps Hero #stat-nuvio global
+  const passiveChip = env.elements.get("kpi-filter-passive");
+  passiveChip.dispatch("click");
+  assert.equal(passiveChip.getAttribute("aria-pressed"), "true");
+  assert.equal(env.elements.get("status-select").value, "passive");
+  assert.equal(env.elements.get("stats-scope-badge").hidden, false);
+  assert.equal(env.elements.get("chart-total").textContent, String(expectedPassive));
+  assert.equal(env.elements.get("chart-active").textContent, "0");
+  assert.equal(env.elements.get("chart-passive").textContent, String(expectedPassive));
+  assert.equal(env.elements.get("stat-nuvio").textContent, String(expectedNuvioActive));
+
+  // Verify Cizgimax (passive: true, nuvio: true) displays Nuvio Pasif (data-state="off"), not Aktif
+  const grid = env.elements.get("provider-grid");
+  const cizgimaxCard = grid.children.find((card) =>
+    card.children[0].children[1].children[0].children[0].textContent === "Cizgimax"
+  );
+  assert.ok(cizgimaxCard, "Cizgimax must appear in passive filter");
+  const nvStatusItem = cizgimaxCard.children[1].children[1];
+  assert.equal(nvStatusItem.getAttribute("data-state"), "off");
+  assert.equal(nvStatusItem.children[2].textContent, "Pasif");
+
+  // Switch to table view and verify 4 columns (no Not column) and Cizgimax row shows Pasif + inline VPN
+  env.elements.get("view-table-btn").dispatch("click");
+  assert.equal(env.elements.get("provider-grid").hidden, true);
+  assert.equal(env.elements.get("provider-table-wrap").hidden, false);
+  const tbody = env.elements.get("provider-table-body");
+  assert.equal(tbody.children.length, expectedPassive);
+  const cizgimaxRow = tbody.children.find((tr) =>
+    tr.children[0].children[0].children[1].textContent === "Cizgimax"
+  );
+  assert.ok(cizgimaxRow);
+  assert.equal(cizgimaxRow.children.length, 4, "Table must have 4 columns (no Not column)");
+  assert.equal(cizgimaxRow.children[3].children[0].getAttribute("data-state"), "off");
+  assert.equal(cizgimaxRow.children[3].children[0].children[1].textContent, "Pasif");
+
+  // Filter popover toggle & active badge count
+  const popBtn = env.elements.get("filter-popover-btn");
+  const pop = env.elements.get("filter-popover");
+  const badge = env.elements.get("filter-active-badge");
+  assert.equal(pop.hidden, true);
+  popBtn.dispatch("click");
+  assert.equal(pop.hidden, false);
+  assert.equal(popBtn.getAttribute("aria-expanded"), "true");
+
+  // Selecting a category inside #filter-popover (while passive status is active) updates #filter-active-badge to 2 and renders #active-filter-chips
+  const animePill = env.catPills.get("anime");
+  env.elements.get("category-filters").dispatch("click", { target: animePill });
+  assert.equal(animePill.getAttribute("aria-pressed"), "true");
+  assert.equal(badge.hidden, false);
+  assert.equal(badge.textContent, "2");
+  assert.equal(env.elements.get("active-filter-chips").hidden, false);
+  assert.equal(env.elements.get("active-filter-chips").children.length, 2);
+
+  // Switch to VPN filter via #status-select (now 2 active popover filters)
+  const statusSelect = env.elements.get("status-select");
+  statusSelect.value = "vpn";
+  statusSelect.dispatch("change");
+  assert.equal(passiveChip.getAttribute("aria-pressed"), "false");
+  assert.equal(badge.hidden, false);
+  assert.equal(badge.textContent, "2");
+  assert.equal(env.elements.get("active-filter-chips").children.length, 2);
+
+  // Reset filters restores global counts & hides badge/chips
+  env.elements.get("reset-filters-btn").dispatch("click");
+  assert.equal(statusSelect.value, "all");
+  assert.equal(badge.hidden, true);
+  assert.equal(env.elements.get("active-filter-chips").hidden, true);
+  assert.equal(env.elements.get("stats-scope-badge").hidden, true);
+  assert.equal(env.elements.get("chart-total").textContent, String(baseData.providers.length));
+
+  // liquid-glass.js exists in repo root
+  assert.equal(fs.existsSync(path.join(ROOT, "liquid-glass.js")), true);
+
+  // Sorting Z-A puts Z first in table
+  const sortSelect = env.elements.get("sort-select");
+  sortSelect.value = "name-desc";
+  sortSelect.dispatch("change");
+  const firstRowName = env.elements.get("provider-table-body").children[0].children[0].children[0].children[1].textContent;
+  assert.ok(firstRowName.startsWith("Z") || firstRowName.startsWith("Y"), `Expected Z/Y first in Z-A sort, got ${firstRowName}`);
+
+  // Floating scroll-to-top button toggles on scroll and returns to top on click
+  const scrollBtn = env.elements.get("scroll-top-btn");
+  assert.equal(scrollBtn.classList.contains("is-visible"), false);
+  env.windowRef.scrollY = 480;
+  for (const fn of env.docListeners.scroll || []) fn();
+  assert.equal(scrollBtn.classList.contains("is-visible"), true);
+  assert.equal(scrollBtn.getAttribute("aria-hidden"), "false");
+  assert.equal(scrollBtn.tabIndex, 0);
+  scrollBtn.dispatch("click");
+  assert.equal(env.getScrolledTo().top, 0);
+  assert.equal(env.getScrolledTo().behavior, "smooth");
+  env.windowRef.scrollY = 0;
+  for (const fn of env.docListeners.scroll || []) fn();
+  assert.equal(scrollBtn.classList.contains("is-visible"), false);
 });

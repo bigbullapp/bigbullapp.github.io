@@ -114,6 +114,12 @@ export function computeHtmlSync(html, data) {
   out = replaceTagTextById(out, "stat-cs", String(csCount));
   out = replaceTagTextById(out, "stat-nuvio", String(nuvioActive));
   out = replaceTagTextById(out, "stat-channels", String(liveChannels));
+  if (out.includes('id="chart-channels"')) {
+    out = replaceTagTextById(out, "chart-channels", String(liveChannels));
+  }
+  if (out.includes('id="stats-updated"')) {
+    out = replaceTagTextById(out, "stats-updated", `Sürüm v${version}`);
+  }
   out = replaceTagTextById(out, "provider-count", `${total} sağlayıcı`);
   out = replaceTagTextById(out, "chart-active-pct", `%${pct}`);
   out = replaceTagTextById(out, "chart-total", String(total));
@@ -145,6 +151,21 @@ export function computeHtmlSync(html, data) {
   out = setTagAttrById(out, "bar-cs-fill", "width", (total ? (csActive / total) * 100 : 0).toFixed(1));
   out = setTagAttrById(out, "bar-nuvio-fill", "width", (total ? (nuvioActive / total) * 100 : 0).toFixed(1));
   out = setTagAttrById(out, "bar-passive-fill", "width", (total ? (passive / total) * 100 : 0).toFixed(1));
+  if (out.includes('id="donut-nuvio-arc"')) {
+    const innerCirc = 2 * Math.PI * 34;
+    const nuvioLen = total ? (nuvioActive / total) * innerCirc : 0;
+    out = setTagClassById(out, "donut-nuvio-arc", "is-hidden", nuvioActive <= 0);
+    out = setTagAttrById(out, "donut-nuvio-arc", "stroke-dasharray", `${nuvioLen.toFixed(2)} ${innerCirc.toFixed(2)}`);
+  }
+  if (out.includes('id="bar-cs-pct"')) {
+    out = replaceTagTextById(out, "bar-cs-pct", `%${(total ? (csActive / total) * 100 : 0).toFixed(1)}`);
+  }
+  if (out.includes('id="bar-nuvio-pct"')) {
+    out = replaceTagTextById(out, "bar-nuvio-pct", `%${(total ? (nuvioActive / total) * 100 : 0).toFixed(1)}`);
+  }
+  if (out.includes('id="bar-passive-pct"')) {
+    out = replaceTagTextById(out, "bar-passive-pct", `%${(total ? (passive / total) * 100 : 0).toFixed(1)}`);
+  }
 
   // Category filter pill counts
   for (const [catId, label] of Object.entries(CATEGORY_LABELS)) {
