@@ -748,8 +748,20 @@ test("app.js toggles dark/light theme, updates theme-color, hero image, ARIA sta
   assert.equal(env.storage.get("bb-theme"), "dark");
 });
 
-test("app.js fixes passive Nuvio card badge (Cizgimax), syncs chart/KPIs with filters, and supports sorting & table view", async () => {
+test("app.js fixes passive Nuvio card badge, syncs chart/KPIs with filters, and supports sorting & table view", async () => {
   const baseData = JSON.parse(readUtf8("data/providers.json"));
+  const fixtureName = "PassiveNuvioFixture";
+  baseData.providers.push({
+    ...baseData.providers[0],
+    id: "passive-nuvio-fixture",
+    name: fixtureName,
+    passive: true,
+    nuvio: true,
+    nuvioAddon: false,
+    cloudstream: true,
+    vpnNote: "",
+    categories: ["anime"],
+  });
   const env = createDomEnv("", baseData);
   await new Promise((r) => setTimeout(r, 20));
 
@@ -768,29 +780,29 @@ test("app.js fixes passive Nuvio card badge (Cizgimax), syncs chart/KPIs with fi
   assert.equal(env.elements.get("chart-passive").textContent, String(expectedPassive));
   assert.equal(env.elements.get("stat-nuvio").textContent, String(expectedNuvioActive));
 
-  // Verify Cizgimax (passive: true, nuvio: true) displays Nuvio Pasif (data-state="off"), not Aktif
+  // Verify a passive provider with nuvio: true displays Nuvio Pasif (data-state="off"), not Aktif
   const grid = env.elements.get("provider-grid");
-  const cizgimaxCard = grid.children.find((card) =>
-    card.children[0].children[1].children[0].children[0].textContent === "Cizgimax"
+  const passiveNuvioCard = grid.children.find((card) =>
+    card.children[0].children[1].children[0].children[0].textContent === fixtureName
   );
-  assert.ok(cizgimaxCard, "Cizgimax must appear in passive filter");
-  const nvStatusItem = cizgimaxCard.children[1].children[1];
+  assert.ok(passiveNuvioCard, "Passive+Nuvio fixture must appear in passive filter");
+  const nvStatusItem = passiveNuvioCard.children[1].children[1];
   assert.equal(nvStatusItem.getAttribute("data-state"), "off");
   assert.equal(nvStatusItem.children[2].textContent, "Pasif");
 
-  // Switch to table view and verify 4 columns (no Not column) and Cizgimax row shows Pasif + inline VPN
+  // Switch to table view and verify 4 columns (no Not column) and passive+Nuvio row shows Pasif
   env.elements.get("view-table-btn").dispatch("click");
   assert.equal(env.elements.get("provider-grid").hidden, true);
   assert.equal(env.elements.get("provider-table-wrap").hidden, false);
   const tbody = env.elements.get("provider-table-body");
   assert.equal(tbody.children.length, expectedPassive);
-  const cizgimaxRow = tbody.children.find((tr) =>
-    tr.children[0].children[0].children[1].textContent === "Cizgimax"
+  const passiveNuvioRow = tbody.children.find((tr) =>
+    tr.children[0].children[0].children[1].textContent === fixtureName
   );
-  assert.ok(cizgimaxRow);
-  assert.equal(cizgimaxRow.children.length, 4, "Table must have 4 columns (no Not column)");
-  assert.equal(cizgimaxRow.children[3].children[0].getAttribute("data-state"), "off");
-  assert.equal(cizgimaxRow.children[3].children[0].children[1].textContent, "Pasif");
+  assert.ok(passiveNuvioRow);
+  assert.equal(passiveNuvioRow.children.length, 4, "Table must have 4 columns (no Not column)");
+  assert.equal(passiveNuvioRow.children[3].children[0].getAttribute("data-state"), "off");
+  assert.equal(passiveNuvioRow.children[3].children[0].children[1].textContent, "Pasif");
 
   // Filter popover toggle & active badge count
   const popBtn = env.elements.get("filter-popover-btn");
