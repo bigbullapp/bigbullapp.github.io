@@ -1,11 +1,11 @@
 {
-  "version": "1.10.99",
+  "version": "1.10.100",
   "stats": {
-    "cloudstream": 138,
-    "passive": 6,
+    "cloudstream": 137,
+    "passive": 7,
     "nuvioTotal": 142,
-    "nuvioActive": 135,
-    "nuvioPlugins": 137,
+    "nuvioActive": 134,
+    "nuvioPlugins": 136,
     "liveRows": 7,
     "liveChannels": 245
   },
@@ -1580,9 +1580,9 @@
         "anime"
       ],
       "icon": "assets/icons/seicode.png",
-      "cloudstream": true,
-      "passive": false,
-      "nuvio": true,
+      "cloudstream": false,
+      "passive": true,
+      "nuvio": false,
       "nuvioAddon": false,
       "vpnNote": false
     },
