@@ -1,9 +1,9 @@
 {
-  "version": "1.10.101",
+  "version": "1.10.102",
   "stats": {
     "cloudstream": 138,
-    "passive": 6,
-    "nuvioTotal": 142,
+    "passive": 7,
+    "nuvioTotal": 143,
     "nuvioActive": 135,
     "nuvioPlugins": 136,
     "liveRows": 7,
@@ -1218,9 +1218,9 @@
         "film"
       ],
       "icon": "assets/icons/hdfilmizle.png",
-      "cloudstream": true,
-      "passive": false,
-      "nuvio": true,
+      "cloudstream": false,
+      "passive": true,
+      "nuvio": false,
       "nuvioAddon": false,
       "vpnNote": false
     },
@@ -1507,6 +1507,20 @@
         "film"
       ],
       "icon": "assets/icons/onlinefilmizle.png",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "OpenAnime",
+      "type": "Anime",
+      "category": "anime",
+      "tags": [
+        "anime"
+      ],
+      "icon": "assets/icons/openanime.png",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,

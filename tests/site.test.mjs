@@ -142,7 +142,7 @@ test("index.html matches providers.json counts, security headers, SEO, and a11y"
 
 test("badges/bigbull-badges.json regexes compile in JS RegExp and handle Turkish & tvplus guards", () => {
   const badges = JSON.parse(readUtf8("badges/bigbull-badges.json"));
-  assert.equal(badges.filters.length, 78);
+  assert.equal(badges.filters.length, 110);
 
   const byId = new Map();
   for (const f of badges.filters) {
@@ -169,6 +169,23 @@ test("badges/bigbull-badges.json regexes compile in JS RegExp and handle Turkish
   assert.equal(byId.get("tr-sub").test("Çoklu Altyazı 1080p"), false);
   assert.equal(byId.get("tr-turkish").test("TR Altyazı 1080p"), true);
   assert.equal(byId.get("tr-turkish").test("Türkçe Dublaj"), true);
+  assert.equal(byId.get("tr-turkish").test("🇹🇷 1080p WEB-DL"), true);
+
+  // International language & Debrid positive + false-positive guards
+  assert.equal(byId.get("lang-en").test("🇬🇧 English 2160p"), true);
+  assert.equal(byId.get("lang-de").test("Dark.S01E01.1080p.GER.WEB-DL"), true);
+  assert.equal(byId.get("lang-de").test("La.Casa.De.Papel.S01E01.1080p"), false);
+  assert.equal(byId.get("lang-it").test("IT.2017.2160p.UHD.BluRay"), false);
+  assert.equal(byId.get("lang-it").test("Movie.2024.1080p [IT] 🇮🇹"), true);
+  assert.equal(byId.get("lang-el").test("El.Camino.2019.1080p.NF"), false);
+  assert.equal(byId.get("lang-el").test("Greek 1080p 🇬🇷"), true);
+  assert.equal(byId.get("lang-ja").test("One.Piece.1080p.JPN.WEB-DL"), true);
+  assert.equal(byId.get("lang-ko").test("Squid.Game.2160p.🇰🇷"), true);
+  assert.equal(byId.get("lang-az").test("Azərbaycan 1080p 🇦🇿"), true);
+  assert.equal(byId.get("multi-lang").test("Movie.2024.MULTi.1080p"), true);
+  assert.equal(byId.get("multi-lang").test("Multi Audio 1080p"), false);
+  assert.equal(byId.get("real-debrid").test("[RD+] Torrentio 4K"), true);
+  assert.equal(byId.get("torbox").test("[TB+] Comet 1080p"), true);
 
   // Badge spec parity: scripts/generate-badges.mjs SPECS matches badges/bigbull-badges.json 1:1
   const specIds = BADGE_SPECS.map((s) => s.id);
