@@ -1,11 +1,11 @@
 {
-  "version": "1.10.109",
+  "version": "1.10.110",
   "stats": {
     "cloudstream": 138,
     "passive": 7,
     "nuvioTotal": 143,
-    "nuvioActive": 135,
-    "nuvioPlugins": 136,
+    "nuvioActive": 134,
+    "nuvioPlugins": 135,
     "liveRows": 7,
     "liveChannels": 245
   },
@@ -1495,7 +1495,7 @@
       "icon": "assets/icons/onlinedizi.png",
       "cloudstream": true,
       "passive": false,
-      "nuvio": true,
+      "nuvio": false,
       "nuvioAddon": false,
       "vpnNote": false
     },
