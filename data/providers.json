@@ -1,11 +1,11 @@
 {
-  "version": "1.10.111",
+  "version": "1.10.112",
   "stats": {
-    "cloudstream": 138,
-    "passive": 7,
+    "cloudstream": 140,
+    "passive": 5,
     "nuvioTotal": 143,
-    "nuvioActive": 134,
-    "nuvioPlugins": 135,
+    "nuvioActive": 136,
+    "nuvioPlugins": 137,
     "liveRows": 7,
     "liveChannels": 245
   },
@@ -906,9 +906,9 @@
         "dizi"
       ],
       "icon": "assets/icons/dramavakti.png",
-      "cloudstream": false,
-      "passive": true,
-      "nuvio": false,
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
       "nuvioAddon": false,
       "vpnNote": false
     },
@@ -1594,9 +1594,9 @@
         "anime"
       ],
       "icon": "assets/icons/seicode.png",
-      "cloudstream": false,
-      "passive": true,
-      "nuvio": false,
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
       "nuvioAddon": false,
       "vpnNote": false
     },
