@@ -1,5 +1,5 @@
 {
-  "version": "1.10.118",
+  "version": "1.10.119",
   "stats": {
     "cloudstream": 140,
     "passive": 5,
@@ -1495,7 +1495,7 @@
       "icon": "assets/icons/onlinedizi.png",
       "cloudstream": true,
       "passive": false,
-      "nuvio": false,
+      "nuvio": true,
       "nuvioAddon": false,
       "vpnNote": false
     },
@@ -1537,7 +1537,7 @@
       "icon": "assets/icons/p720pizle.png",
       "cloudstream": true,
       "passive": false,
-      "nuvio": true,
+      "nuvio": false,
       "nuvioAddon": false,
       "vpnNote": false
     },
