@@ -77,6 +77,16 @@ test.describe("BigBullApp live smoke & accessibility", () => {
     };
 
     await checkNoOverflow();
+
+    // Guide cards must stack vertically on mobile (1 column, never side-by-side)
+    const stacked = await page.evaluate(() => {
+      const cards = [...document.querySelectorAll(".guide-glass")].map((el) =>
+        el.getBoundingClientRect()
+      );
+      return cards.length === 2 && cards[1].top >= cards[0].bottom - 1;
+    });
+    expect(stacked).toBe(true);
+
     await page.click("#theme-toggle");
     await checkNoOverflow();
     await page.click("#tab-nuvio");

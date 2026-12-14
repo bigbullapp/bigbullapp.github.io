@@ -137,7 +137,7 @@ export function bootstrapApp() {
     });
 
     if (window.matchMedia) {
-      const wideQuery = window.matchMedia("(min-width: 1181px)");
+      const wideQuery = window.matchMedia("(min-width: 1241px)");
       const closeOnWide = (mq) => {
         if (mq.matches && !refs.mobileNav.hidden) setMobileMenu(false);
       };
