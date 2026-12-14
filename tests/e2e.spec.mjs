@@ -46,6 +46,12 @@ test.describe("BigBullApp live smoke & accessibility", () => {
 
     await page.click("#theme-toggle");
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    // Wait for button color/background transitions (180ms) to settle before measuring contrast
+    await expect(page.locator("#show-all-btn")).toHaveCSS("color", "rgb(52, 65, 102)");
+    await expect(page.locator("#panel-nuvio .direct-add-btn")).toHaveCSS(
+      "background-color",
+      "rgb(29, 53, 128)"
+    );
     const lightAxe = await new AxeBuilder({ page }).analyze();
     expect(lightAxe.violations).toEqual([]);
 
