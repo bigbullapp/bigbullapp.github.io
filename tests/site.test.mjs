@@ -4,15 +4,47 @@ import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import vm from "node:vm";
+import zlib from "node:zlib";
 import { compileBadgePattern } from "../badges/compile-badge-regex.mjs";
 import { SPECS as BADGE_SPECS } from "../scripts/generate-badges.mjs";
-import { computeHtmlSync, computeSitemapSync, syncHtml } from "../scripts/sync-html.mjs";
+import { computeDesignSync, computeHtmlSync, computeSitemapSync, syncCspScriptHashes, syncHtml } from "../scripts/sync-html.mjs";
+import { resolveInstallTarget } from "../src/js/constants.js";
+import { computeProviderSummary, safeIconPath } from "../src/js/stats.js";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const PNG_MAGIC = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 
 function readUtf8(rel) {
   return fs.readFileSync(path.join(ROOT, rel), "utf8");
+}
+
+function getBuiltDistFile(prefix, ext) {
+  const distDir = path.join(ROOT, "dist");
+  const match = fs.readdirSync(distDir).find((f) => f.startsWith(`${prefix}.`) && f.endsWith(ext));
+  assert.ok(match, `Missing built asset dist/${prefix}.*${ext} — run npm run build`);
+  return path.join("dist", match);
+}
+
+function readWebpInfo(filePath) {
+  const buf = fs.readFileSync(filePath);
+  assert.ok(buf.length >= 30, `WebP too small: ${filePath}`);
+  assert.equal(buf.subarray(0, 4).toString("ascii"), "RIFF", `Invalid RIFF header: ${filePath}`);
+  assert.equal(buf.subarray(8, 12).toString("ascii"), "WEBP", `Invalid WEBP signature: ${filePath}`);
+  const chunk = buf.subarray(12, 16).toString("ascii");
+  let width = 0;
+  let height = 0;
+  if (chunk === "VP8X") {
+    width = 1 + (buf[24] | (buf[25] << 8) | (buf[26] << 16));
+    height = 1 + (buf[27] | (buf[28] << 8) | (buf[29] << 16));
+  } else if (chunk === "VP8L") {
+    const bits = buf.readUInt32LE(21);
+    width = (bits & 0x3fff) + 1;
+    height = ((bits >> 14) & 0x3fff) + 1;
+  } else if (chunk === "VP8 ") {
+    width = buf.readUInt16LE(26) & 0x3fff;
+    height = buf.readUInt16LE(28) & 0x3fff;
+  }
+  return { width, height, bytes: buf.length };
 }
 
 function readPngInfo(filePath) {
@@ -30,7 +62,7 @@ function readPngInfo(filePath) {
 
 test("data/stats.json is removed and unreferenced", () => {
   assert.equal(fs.existsSync(path.join(ROOT, "data", "stats.json")), false);
-  for (const rel of ["index.html", "app.js", "styles.css", "README.md", "DESIGN.md"]) {
+  for (const rel of ["index.html", "src/js/main.js", "src/styles.css", "README.md", "DESIGN.md"]) {
     assert.equal(readUtf8(rel).includes("stats.json"), false, `${rel} must not reference stats.json`);
   }
 });
@@ -40,7 +72,6 @@ test("providers.json counts, schema, and icons are valid and consistent", () => 
   assert.equal(typeof data.version, "string");
   assert.ok(Array.isArray(data.providers) && data.providers.length > 0);
 
-  const total = data.providers.length;
   const csCount = data.providers.filter((p) => p.cloudstream).length;
   const passiveCount = data.providers.filter((p) => p.passive).length;
   const nuvioCount = data.providers.filter((p) => (p.nuvio || p.nuvioAddon) && !p.passive).length;
@@ -60,11 +91,45 @@ test("providers.json counts, schema, and icons are valid and consistent", () => 
     assert.equal(typeof p.name, "string");
     assert.ok(p.name.trim().length > 0);
     assert.match(p.icon, safeIconRe, `Unsafe icon path for ${p.name}: ${p.icon}`);
-    assert.equal(fs.existsSync(path.join(ROOT, p.icon)), true, `Missing icon file: ${p.icon}`);
-    referencedIcons.add(p.icon);
+    const resolvedIcon =
+      p.icon.endsWith(".png") && fs.existsSync(path.join(ROOT, p.icon.replace(/\.png$/i, ".webp")))
+        ? p.icon.replace(/\.png$/i, ".webp")
+        : p.icon;
+    assert.equal(fs.existsSync(path.join(ROOT, resolvedIcon)), true, `Missing icon file: ${p.icon}`);
+    referencedIcons.add(resolvedIcon);
   }
   for (const file of fs.readdirSync(path.join(ROOT, "assets", "icons"))) {
     assert.equal(referencedIcons.has(`assets/icons/${file}`), true, `Orphaned icon in assets/icons/: ${file}`);
+  }
+
+  // Validate against data/providers.schema.json contract
+  const schema = JSON.parse(readUtf8("data/providers.schema.json"));
+  const allowedTop = new Set(Object.keys(schema.properties));
+  for (const key of Object.keys(data)) {
+    assert.ok(allowedTop.has(key), `Unexpected top-level key in providers.json: ${key}`);
+  }
+  assert.match(data.version, new RegExp(schema.properties.version.pattern));
+  const allowedStats = new Set(Object.keys(schema.properties.stats.properties));
+  for (const key of Object.keys(data.stats)) {
+    assert.ok(allowedStats.has(key), `Unexpected stats key: ${key}`);
+    assert.ok(Number.isInteger(data.stats[key]) && data.stats[key] >= 0, `Invalid stats.${key}`);
+  }
+  const itemProps = schema.properties.providers.items.properties;
+  const allowedItemKeys = new Set(Object.keys(itemProps));
+  const allowedCats = new Set(itemProps.category.enum);
+  for (const p of data.providers) {
+    for (const req of schema.properties.providers.items.required) {
+      assert.ok(Object.hasOwn(p, req), `Provider ${p.name} missing required key: ${req}`);
+    }
+    for (const key of Object.keys(p)) {
+      assert.ok(allowedItemKeys.has(key), `Provider ${p.name} has unexpected key: ${key}`);
+    }
+    assert.ok(allowedCats.has(p.category), `Provider ${p.name} has invalid category: ${p.category}`);
+    assert.ok(Array.isArray(p.tags) && p.tags.length >= 1, `Provider ${p.name} must have >=1 tag`);
+    assert.equal(new Set(p.tags).size, p.tags.length, `Provider ${p.name} has duplicate tags`);
+    for (const t of p.tags) {
+      assert.ok(allowedCats.has(t), `Provider ${p.name} has invalid tag: ${t}`);
+    }
   }
 });
 
@@ -101,12 +166,44 @@ test("index.html matches providers.json counts, security headers, SEO, and a11y"
     assert.ok(csp.includes(`'${hash}'`), `CSP missing hash '${hash}' for inline script`);
   }
 
-  // SEO & preloads
+  // SEO, manifest, JSON-LD, tooltips, noscript & preloads
   assert.match(html, /<link\s+rel="canonical"\s+href="https:\/\/bigbullapp\.github\.io\/">/i);
-  assert.match(html, /<meta\s+property="og:image"\s+content="https:\/\/bigbullapp\.github\.io\/assets\/logo\.png">/i);
-  assert.match(html, /<meta\s+name="twitter:card"\s+content="summary">/i);
+  assert.match(html, /<meta\s+property="og:image"\s+content="https:\/\/bigbullapp\.github\.io\/assets\/og-card\.jpg">/i);
+  assert.match(html, /<meta\s+property="og:image:width"\s+content="1200">/i);
+  assert.match(html, /<meta\s+property="og:image:height"\s+content="630">/i);
+  assert.match(html, /<meta\s+name="twitter:card"\s+content="summary_large_image">/i);
   assert.match(html, /<meta\s+name="theme-color"\s+content="#070B18">/i);
+  assert.match(html, /<link\s+rel="manifest"\s+href="manifest\.webmanifest">/i);
   assert.match(html, /<link\s+rel="preload"\s+href="data\/providers\.json"\s+as="fetch"\s+crossorigin>/i);
+
+  // Static tooltips, category summary & noscript parity
+  const total = data.providers.length;
+  const active = total - data.stats.passive;
+  const pct = Math.round((active / total) * 100);
+  const csActive = data.providers.filter((p) => p.cloudstream && !p.passive).length;
+  assert.ok(html.includes(`data-tooltip="Aktif: %${pct} (${active} / ${total}) · Pasif: ${data.stats.passive}"`));
+  assert.ok(html.includes(`data-tooltip="Cloudstream Aktif: %${((csActive / total) * 100).toFixed(1)} (${csActive} / ${total})"`));
+  assert.ok(html.includes(`data-tooltip="Nuvio Plugin Aktif: %${((data.stats.nuvioActive / total) * 100).toFixed(1)} (${data.stats.nuvioActive} / ${total})"`));
+  assert.ok(html.includes(`data-tooltip="Pasif / Bakımda: %${((data.stats.passive / total) * 100).toFixed(1)} (${data.stats.passive} / ${total})"`));
+  assert.match(html, /id="stats-category-summary">Dağılım: [^<]+<\/span>/);
+  assert.match(html, /<noscript id="providers-noscript">[\s\S]*AniArsiv[\s\S]*<\/noscript>/);
+
+  // JSON-LD structured data
+  const ldMatch = /<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/i.exec(html);
+  assert.ok(ldMatch, "Missing JSON-LD structured data script");
+  const ld = JSON.parse(ldMatch[1]);
+  assert.ok(Array.isArray(ld["@graph"]) && ld["@graph"].length >= 2);
+  const appNode = ld["@graph"].find((n) => n["@type"] === "SoftwareApplication");
+  assert.ok(appNode && appNode.softwareVersion === `v${data.version}`);
+
+  // Manifest, 404 page & OG card image
+  const manifest = JSON.parse(readUtf8("manifest.webmanifest"));
+  assert.equal(manifest.short_name, "BigBullApp");
+  assert.equal(fs.existsSync(path.join(ROOT, "404.html")), true);
+  const ogBuf = fs.readFileSync(path.join(ROOT, "assets", "og-card.jpg"));
+  assert.equal(ogBuf[0], 0xff);
+  assert.equal(ogBuf[1], 0xd8);
+  assert.ok(ogBuf.length < 250_000, `assets/og-card.jpg should stay <250KB, got ${ogBuf.length}`);
 
   // Hero 680w fix & no hardcoded dark src on #hero-bg-img (prevents light theme double fetch)
   assert.ok(html.includes("bg-mascot-dark-800.webp 680w"));
@@ -133,11 +230,52 @@ test("index.html matches providers.json counts, security headers, SEO, and a11y"
   assert.match(html, /id="bar-nuvio-fill"[^>]*width="/);
   assert.match(html, /id="bar-passive-fill"[^>]*width="/);
 
-  // robots.txt & sitemap.xml
+  // robots.txt, sitemap.xml & install guide links
   const robots = readUtf8("robots.txt");
   assert.ok(robots.includes("Sitemap: https://bigbullapp.github.io/sitemap.xml"));
   const sitemap = readUtf8("sitemap.xml");
   assert.ok(sitemap.includes("<loc>https://bigbullapp.github.io/</loc>"));
+  assert.equal(sitemap.includes("<changefreq>"), false, "sitemap.xml should omit ignored <changefreq>");
+  assert.ok(html.includes('id="rehber"'), "Missing #rehber install guide section");
+  assert.ok(html.includes("https://github.com/recloudstream/cloudstream/releases"));
+  assert.ok(html.includes("https://github.com/NuvioMedia/NuvioMobile/releases"));
+  assert.ok(html.includes("https://github.com/NuvioMedia/NuvioTV/releases"));
+});
+
+test("performance budgets stay within limits", () => {
+  const gzipSize = (rel) => zlib.gzipSync(fs.readFileSync(path.join(ROOT, rel))).length;
+  const builtApp = getBuiltDistFile("app", ".js");
+  const builtCss = getBuiltDistFile("styles", ".css");
+  const builtGlass = getBuiltDistFile("liquid-glass", ".js");
+  assert.ok(gzipSize(builtApp) < 14_000, `${builtApp} gzip budget exceeded: ${gzipSize(builtApp)}`);
+  assert.ok(gzipSize(builtCss) < 14_000, `${builtCss} gzip budget exceeded: ${gzipSize(builtCss)}`);
+  assert.ok(gzipSize(builtGlass) < 3_500, `${builtGlass} gzip budget exceeded: ${gzipSize(builtGlass)}`);
+  assert.ok(gzipSize("index.html") < 16_000, `index.html gzip budget exceeded: ${gzipSize("index.html")}`);
+  const iconsBytes = fs.readdirSync(path.join(ROOT, "assets", "icons"))
+    .reduce((sum, f) => sum + fs.statSync(path.join(ROOT, "assets", "icons", f)).size, 0);
+  assert.ok(iconsBytes < 450_000, `assets/icons/ total size budget exceeded: ${iconsBytes}`);
+});
+
+test("ES modules expose pure helpers and PNG->WebP icon safety", () => {
+  assert.equal(resolveInstallTarget("toString"), null);
+  assert.equal(resolveInstallTarget("cloudstream").tabId, "tab-cs");
+  assert.equal(safeIconPath("assets/icons/aniarsiv.png"), "assets/icons/aniarsiv.webp");
+  assert.equal(safeIconPath("assets/icons/aniarsiv.webp"), "assets/icons/aniarsiv.webp");
+  assert.equal(safeIconPath("https://evil.com/x.png"), "assets/brand-mark.webp");
+
+  const summary = computeProviderSummary([
+    { cloudstream: true, passive: false, nuvio: true, nuvioAddon: false },
+    { cloudstream: true, passive: true, nuvio: true, nuvioAddon: false }
+  ]);
+  assert.equal(summary.total, 2);
+  assert.equal(summary.activeCount, 1);
+  assert.equal(summary.passiveCount, 1);
+  assert.equal(summary.csActiveCount, 1);
+  assert.equal(summary.nuvioActiveCount, 1);
+
+  const cspSynced = syncCspScriptHashes('<meta http-equiv="Content-Security-Policy" content="script-src \'self\' \'sha256-old\'"><script>1+1</script>');
+  assert.equal(cspSynced.includes("sha256-old"), false);
+  assert.match(cspSynced, /script-src 'self' 'sha256-[A-Za-z0-9+/=]+'/);
 });
 
 test("badges/bigbull-badges.json regexes compile in JS RegExp and handle Turkish & tvplus guards", () => {
@@ -193,10 +331,11 @@ test("badges/bigbull-badges.json regexes compile in JS RegExp and handle Turkish
   assert.deepEqual(specIds, packIds, "generate-badges.mjs SPECS IDs must match bigbull-badges.json filter IDs 1:1");
 });
 
-test("all PNG assets are valid, 88x88 icons are normalized, and tv-logos has no duplicates", () => {
+test("all image assets are valid, 88x88 WebP/PNG icons are normalized, and tv-logos has no duplicates", () => {
   const iconsDir = path.join(ROOT, "assets", "icons");
   for (const file of fs.readdirSync(iconsDir)) {
-    const info = readPngInfo(path.join(iconsDir, file));
+    const full = path.join(iconsDir, file);
+    const info = file.endsWith(".webp") ? readWebpInfo(full) : readPngInfo(full);
     assert.equal(info.width, 88, `${file} width expected 88, got ${info.width}`);
     assert.equal(info.height, 88, `${file} height expected 88, got ${info.height}`);
   }
@@ -218,8 +357,8 @@ test("all PNG assets are valid, 88x88 icons are normalized, and tv-logos has no 
   assert.ok(logoInfo.bytes < 60_000, `assets/logo.png should be optimized (<60KB), got ${logoInfo.bytes}`);
 });
 
-test("styles.css removes dead CSS/backdrop-filter and fixes layout/font rules", () => {
-  const css = readUtf8("styles.css");
+test("src/styles.css removes dead CSS/backdrop-filter and fixes layout/font rules", () => {
+  const css = readUtf8("src/styles.css");
   assert.equal(css.includes("@keyframes hero-rise"), false);
   assert.equal(css.includes("@keyframes panel-rise"), false);
   assert.equal(css.includes("light-dark("), false);
@@ -500,7 +639,7 @@ function createDomEnv(searchQuery, providersPayload, options = {}) {
   };
   sandbox.window.document = documentRef;
 
-  vm.runInNewContext(readUtf8("app.js"), sandbox);
+  vm.runInNewContext(readUtf8(getBuiltDistFile("app", ".js")), sandbox);
   return {
     elements,
     catPills,
@@ -541,7 +680,7 @@ test("app.js blocks ?install=toString prototype hijack and shows CTA banner for 
   assert.equal(validEnv.documentRef.activeElement, validEnv.elements.get("install-heading"));
 
   // E2 custom domain consistency: no stale *.applio.workers.dev URLs
-  for (const rel of ["index.html", "app.js"]) {
+  for (const rel of ["index.html", "src/js/constants.js", "src/js/main.js"]) {
     assert.equal(readUtf8(rel).includes("applio.workers.dev"), false, `${rel} must use bigbullapp.com custom domains`);
   }
   assert.ok(readUtf8("index.html").includes("https://repo.bigbullapp.com/repo.json"));
@@ -581,7 +720,18 @@ test("scripts/sync-html.mjs keeps index.html in sync, updates SVG metrics CSP-sa
   assert.match(synced, /id="bar-nuvio-fill"[^>]*width="97\.5"/);
   assert.match(synced, /id="bar-passive-fill"[^>]*width="0\.5"/);
   assert.match(synced, /id="donut-active-arc"[^>]*stroke-dasharray="287\.58 289\.03"/);
+  assert.ok(synced.includes('data-tooltip="Aktif: %100 (199 / 200) · Pasif: 1"'));
+  assert.ok(synced.includes('data-tooltip="Cloudstream Aktif: %99.5 (199 / 200)"'));
+  assert.ok(synced.includes('data-tooltip="Nuvio Plugin Aktif: %97.5 (195 / 200)"'));
+  assert.ok(synced.includes('data-tooltip="Pasif / Bakımda: %0.5 (1 / 200)"'));
+  assert.ok(synced.includes('"softwareVersion": "v9.9.9"'));
+  assert.ok(synced.includes("<li><strong>P0</strong> (Pasif)</li>"));
   assert.equal(/\sstyle="/i.test(synced), false, "Synced HTML must remain CSP-safe with zero inline styles");
+
+  const syncedDesign = computeDesignSync(readUtf8("DESIGN.md"), mockData);
+  assert.ok(syncedDesign.includes("199 Cloudstream modülü, 195 aktif Nuvio eklentisi ve 321 canlı TV kanalını"));
+  assert.ok(syncedDesign.includes("toplam 200 sağlayıcı"));
+  assert.ok(syncedDesign.includes("oturan 200 sağlayıcıyı kapsayan"));
 
   const updatedSitemap = computeSitemapSync(readUtf8("sitemap.xml"), "2026-12-31");
   assert.ok(updatedSitemap.includes("<lastmod>2026-12-31</lastmod>"));
@@ -784,7 +934,6 @@ test("app.js fixes passive Nuvio card badge, syncs chart/KPIs with filters, and 
 
   const expectedNuvioActive = baseData.providers.filter((p) => (p.nuvio || p.nuvioAddon) && !p.passive).length;
   const expectedPassive = baseData.providers.filter((p) => p.passive).length;
-  const expectedVpn = baseData.providers.filter((p) => p.vpnNote).length;
 
   // Click passive KPI chip -> filters to passive providers, updates chart dynamically, keeps Hero #stat-nuvio global
   const passiveChip = env.elements.get("kpi-filter-passive");
@@ -856,8 +1005,9 @@ test("app.js fixes passive Nuvio card badge, syncs chart/KPIs with filters, and 
   assert.equal(env.elements.get("stats-scope-badge").hidden, true);
   assert.equal(env.elements.get("chart-total").textContent, String(baseData.providers.length));
 
-  // liquid-glass.js exists in repo root
-  assert.equal(fs.existsSync(path.join(ROOT, "liquid-glass.js")), true);
+  // Built liquid-glass asset and source exist
+  assert.equal(fs.existsSync(path.join(ROOT, "src", "liquid-glass.js")), true);
+  assert.ok(getBuiltDistFile("liquid-glass", ".js"));
 
   // Sorting Z-A puts Z first in table
   const sortSelect = env.elements.get("sort-select");

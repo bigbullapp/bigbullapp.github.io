@@ -1,0 +1,24 @@
+{
+  "name": "BigBullApp — Cloudstream ve Nuvio Deposu",
+  "short_name": "BigBullApp",
+  "description": "Cloudstream ve Nuvio için Türkçe dizi, film, anime ve canlı TV eklenti deposu.",
+  "lang": "tr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#070B18",
+  "theme_color": "#070B18",
+  "icons": [
+    {
+      "src": "favicon.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

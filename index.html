@@ -17,21 +17,50 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://bigbullapp.github.io/">
   <meta name="google-site-verification" content="CHAptkdSs4WXwTvjNNzk1SYsEXrb6_4yTmcnWSDmroE">
-  <meta property="og:image" content="https://bigbullapp.github.io/assets/logo.png">
-  <meta property="og:image:width" content="512">
-  <meta property="og:image:height" content="512">
-  <meta property="og:image:alt" content="BigBullApp logosu">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://bigbullapp.github.io/assets/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="BigBullApp Türkçe Cloudstream ve Nuvio sağlayıcı deposu önizleme kartı">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@BIGBULLapp">
   <meta name="twitter:title" content="BigBullApp | Türkçe Cloudstream ve Nuvio Sağlayıcı Deposu">
   <meta name="twitter:description" content="Cloudstream ve Nuvio için tek depo. Kısa kodu kopyalayıp ekleyin, sağlayıcıların aktiflik durumunu görün.">
-  <meta name="twitter:image" content="https://bigbullapp.github.io/assets/logo.png">
+  <meta name="twitter:image" content="https://bigbullapp.github.io/assets/og-card.jpg">
   <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="preload" href="data/providers.json" as="fetch" crossorigin>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "BigBullApp",
+        "url": "https://bigbullapp.github.io/",
+        "inLanguage": "tr",
+        "description": "Cloudstream ve Nuvio için Türkçe dizi, film, anime ve canlı TV eklenti deposu."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "BigBullApp Sağlayıcı Deposu",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Android, Android TV, iOS, macOS, Windows",
+        "softwareVersion": "v1.11.3",
+        "url": "https://bigbullapp.github.io/",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "TRY"
+        }
+      }
+    ]
+  }
+  </script>
   <script>(function(){var t="dark";try{var s=localStorage.getItem("bb-theme");if(s==="light"||s==="dark")t=s;}catch(e){}document.documentElement.setAttribute("data-theme",t);var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content",t==="light"?"#EEF2FA":"#070B18");var l=document.createElement("link");l.rel="preload";l.as="image";l.fetchPriority="high";l.href="assets/bg-mascot-"+t+".webp";l.imageSrcset="assets/bg-mascot-"+t+"-800.webp 680w, assets/bg-mascot-"+t+".webp 1600w";l.imageSizes="100vw";document.head.appendChild(l);})();</script>
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="liquid-glass.js"></script>
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="dist/styles.22674b11.css">
+  <script defer src="dist/liquid-glass.bb797850.js"></script>
+  <script defer src="dist/app.818d3954.js"></script>
 </head>
 <body>
   <a class="skip-link visually-hidden" href="#icerik">Ana içeriğe geç</a>
@@ -51,6 +80,12 @@
               <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"></path>
             </svg>
             <span>Kurulum</span>
+          </a>
+          <a href="#rehber">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+            </svg>
+            <span>Rehber</span>
           </a>
           <a href="#saglayicilar">
             <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
@@ -112,6 +147,7 @@
 
       <nav id="mobile-nav" class="mobile-drawer" aria-label="Mobil menü" hidden>
         <a href="#kurulum">Kurulum</a>
+        <a href="#rehber">Nasıl Kurulur?</a>
         <a href="#saglayicilar">Sağlayıcılar</a>
         <a href="https://bigbullapp.com" target="_blank" rel="noopener noreferrer">bigbullapp.com</a>
         <a href="https://t.me/bigbull_app" target="_blank" rel="noopener noreferrer">Telegram</a>
@@ -124,6 +160,7 @@
   <main id="icerik" tabindex="-1">
     <section class="hero-section" aria-labelledby="hero-heading">
       <div class="hero-backdrop">
+        <!-- [html-validate-disable-next element-required-attributes] -->
         <img
           id="hero-bg-img"
           class="hero-bg-img"
@@ -203,13 +240,13 @@
             </div>
           </div>
 
-          <div id="install-cta-banner" class="install-cta-banner" role="region" aria-labelledby="install-cta-text" hidden>
+          <section id="install-cta-banner" class="install-cta-banner" aria-label="Kurulum bildirimi" hidden>
             <p id="install-cta-text" class="install-cta-text"></p>
             <div class="install-cta-actions">
               <a id="install-cta-link" class="direct-add-btn" href="#kurulum">Uygulamada Aç</a>
               <button type="button" id="install-cta-dismiss" class="btn-subtle">Kapat</button>
             </div>
-          </div>
+          </section>
 
           <div id="panel-cs" class="install-panel" role="tabpanel" aria-labelledby="tab-cs">
             <div class="install-list">
@@ -355,6 +392,76 @@
       </div>
     </section>
 
+    <section id="rehber" class="guide-section" aria-labelledby="guide-heading">
+      <div class="shell">
+        <div class="guide-head">
+          <h2 id="guide-heading" tabindex="-1">Nasıl Kurulur?</h2>
+          <p class="guide-lead">
+            Cloudstream veya Nuvio henüz cihazınızda yoksa resmi GitHub sürümlerinden indirip aşağıdaki adımlarla BigBullApp deposunu dakikalar içinde ekleyebilirsiniz.
+          </p>
+        </div>
+
+        <div class="guide-grid">
+          <article class="guide-glass" aria-labelledby="guide-cs-title">
+            <div class="guide-card-head">
+              <h3 id="guide-cs-title">Cloudstream Kurulumu</h3>
+              <span class="guide-platform-badge">Android · Android TV</span>
+            </div>
+            <ol class="guide-steps">
+              <li>Resmi GitHub Releases sayfasından güncel <strong>Cloudstream</strong> APK dosyasını (önerilen: <em>pre-release</em>) indirip kurun.</li>
+              <li>Uygulamada <strong>Ayarlar → Eklentiler → Depo Ekle</strong> menüsünü açın veya yukarıdaki <strong>Cloudstream'e Ekle</strong> düğmesine dokunun.</li>
+              <li>Kısa kod alanına <code>!bigbull</code> (VPN kullanıyorsanız <code>bigbullapp</code>) ya da depo adresine <code>https://repo.bigbullapp.com/repo.json</code> yazıp onaylayın.</li>
+              <li>Eklenen <strong>BigBullApp</strong> deposunu açarak istediğiniz Türkçe dizi, film, anime ve canlı TV eklentilerini indirin.</li>
+            </ol>
+            <div class="guide-links">
+              <a class="btn-glass" href="https://github.com/recloudstream/cloudstream/releases" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
+                  <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"></path>
+                </svg>
+                <span>Cloudstream İndir (Releases)</span>
+              </a>
+              <a class="btn-subtle" href="https://github.com/recloudstream/cloudstream" target="_blank" rel="noopener noreferrer">
+                <span>GitHub Deposu</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="guide-glass" aria-labelledby="guide-nuvio-title">
+            <div class="guide-card-head">
+              <h3 id="guide-nuvio-title">Nuvio Kurulumu</h3>
+              <span class="guide-platform-badge">Mobil · TV · Masaüstü</span>
+            </div>
+            <ol class="guide-steps">
+              <li>Cihazınıza uygun resmi sürümü GitHub üzerinden indirin: telefon/masaüstü için <strong>NuvioMobile</strong>, Android TV için <strong>NuvioTV</strong>.</li>
+              <li>Uygulama içinde <strong>Eklentiler (Plugins)</strong> bölümüne gidip <code>https://repo.bigbullapp.com/nuvio/manifest.json</code> adresini ekleyin.</li>
+              <li>Türkçe katalog ve listeler için yukarıdaki <strong>Nuvio'ya Ekle</strong> düğmesini kullanın veya <code>https://katalog.bigbullapp.com/manifest.json</code> adresini Addons kısmına yapıştırın.</li>
+              <li>İsteğe bağlı olarak <strong>Koleksiyonlar</strong> (mobilde <em>JSON</em>, TV'de <em>URL</em>) ve <strong>Badges</strong> paketini ayarlardan içe aktarın.</li>
+            </ol>
+            <div class="guide-links">
+              <a class="btn-glass" href="https://github.com/NuvioMedia/NuvioMobile/releases" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
+                  <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"></path>
+                </svg>
+                <span>NuvioMobile İndir</span>
+              </a>
+              <a class="btn-glass" href="https://github.com/NuvioMedia/NuvioTV/releases" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
+                  <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"></path>
+                </svg>
+                <span>NuvioTV İndir</span>
+              </a>
+              <a class="btn-subtle" href="https://github.com/NuvioMedia/NuvioMobile" target="_blank" rel="noopener noreferrer">
+                <span>GitHub (Mobile)</span>
+              </a>
+              <a class="btn-subtle" href="https://github.com/NuvioMedia/NuvioTV" target="_blank" rel="noopener noreferrer">
+                <span>GitHub (TV)</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="saglayicilar" class="providers-section" aria-labelledby="providers-heading">
       <div class="shell">
         <div class="providers-head">
@@ -370,7 +477,7 @@
             <span id="stats-updated" class="stats-updated-pill">Sürüm v1.11.3</span>
           </div>
 
-          <div id="stats-donut-wrap" class="stats-chart-donut" tabindex="0" data-tooltip="Aktif: %97 (139 / 144) · Pasif: 5">
+          <div id="stats-donut-wrap" class="stats-chart-donut" tabindex="0" data-tooltip="Aktif: %97 (141 / 145) · Pasif: 4">
             <div class="donut-halo" aria-hidden="true"></div>
             <svg class="donut-svg" viewBox="0 0 120 120" width="164" height="164" role="img" aria-labelledby="donut-svg-title">
               <title id="donut-svg-title">Sağlayıcı aktiflik oranı grafiği</title>
@@ -418,26 +525,26 @@
 
           <div class="stats-kpi-grid" role="group" aria-label="Duruma göre hızlı filtre">
             <button type="button" class="kpi-tile" data-status-filter="all" aria-pressed="true">
-              <div class="kpi-tile-head">
+              <span class="kpi-tile-head">
                 <span>Toplam</span>
                 <svg class="icon kpi-icon" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14">
                   <path d="m12 2 9 4.5-9 4.5-9-4.5L12 2zM3 12l9 4.5 9-4.5M3 17.5l9 4.5 9-4.5"></path>
                 </svg>
-              </div>
+              </span>
               <strong id="chart-total">145</strong>
             </button>
             <button type="button" class="kpi-tile kpi-ok" data-status-filter="active" aria-pressed="false">
-              <div class="kpi-tile-head">
+              <span class="kpi-tile-head">
                 <span>Aktif</span>
                 <span class="kpi-live-dot" aria-hidden="true"></span>
-              </div>
+              </span>
               <strong id="chart-active">141</strong>
             </button>
             <button type="button" class="kpi-tile kpi-off" data-status-filter="passive" aria-pressed="false">
-              <div class="kpi-tile-head">
+              <span class="kpi-tile-head">
                 <span>Pasif</span>
                 <span class="kpi-off-dot" aria-hidden="true"></span>
-              </div>
+              </span>
               <strong id="chart-passive">4</strong>
             </button>
             <div class="kpi-tile kpi-live">
@@ -452,7 +559,7 @@
           </div>
 
           <ul class="stats-bars" role="list">
-            <li id="bar-cs-row" class="stats-bar-row" tabindex="0" data-tooltip="Cloudstream Aktif: %96.5 (139 / 144)">
+            <li id="bar-cs-row" class="stats-bar-row" tabindex="0" data-tooltip="Cloudstream Aktif: %97.2 (141 / 145)">
               <div class="stats-bar-meta">
                 <span>Cloudstream Aktif</span>
                 <div class="stats-bar-numbers">
@@ -462,7 +569,7 @@
               </div>
               <div class="stats-bar-track"><svg class="stats-bar-svg" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect id="bar-cs-fill" class="stats-bar-fill fill-ok" x="0" y="0" width="97.2" height="12" rx="6"></rect></svg></div>
             </li>
-            <li id="bar-nuvio-row" class="stats-bar-row" tabindex="0" data-tooltip="Nuvio Plugin Aktif: %94.4 (136 / 144)">
+            <li id="bar-nuvio-row" class="stats-bar-row" tabindex="0" data-tooltip="Nuvio Plugin Aktif: %94.5 (137 / 145)">
               <div class="stats-bar-meta">
                 <span>Nuvio Plugin Aktif</span>
                 <div class="stats-bar-numbers">
@@ -472,7 +579,7 @@
               </div>
               <div class="stats-bar-track"><svg class="stats-bar-svg" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect id="bar-nuvio-fill" class="stats-bar-fill fill-accent" x="0" y="0" width="94.5" height="12" rx="6"></rect></svg></div>
             </li>
-            <li id="bar-passive-row" class="stats-bar-row" tabindex="0" data-tooltip="Pasif / Bakımda: %3.5 (5 / 144)">
+            <li id="bar-passive-row" class="stats-bar-row" tabindex="0" data-tooltip="Pasif / Bakımda: %2.8 (4 / 145)">
               <div class="stats-bar-meta">
                 <span>Pasif / Bakımda</span>
                 <div class="stats-bar-numbers">
@@ -485,7 +592,7 @@
           </ul>
 
           <div class="stats-meta-bar">
-            <span id="stats-category-summary"></span>
+            <span id="stats-category-summary">Dağılım: Dizi (84) · Film (72) · Asya (22) · Anime (15)</span>
           </div>
           <figcaption id="stats-chart-caption" class="visually-hidden">Toplam 145 sağlayıcıdan 141 tanesi aktif, 4 tanesi pasif.</figcaption>
         </figure>
@@ -516,14 +623,14 @@
               </svg>
               <span id="filter-active-badge" class="filter-active-badge" hidden>0</span>
             </button>
-            <div id="filter-popover" class="filter-popover" role="region" aria-label="Filtre ve sıralama seçenekleri" hidden>
+            <section id="filter-popover" class="filter-popover" aria-label="Filtre ve sıralama seçenekleri" hidden>
               <div class="filter-popover-head">
                 <span class="filter-popover-title">Filtre ve Sırala</span>
                 <button type="button" id="popover-reset-btn" class="popover-reset-btn">Sıfırla</button>
               </div>
               <div class="filter-popover-body">
                 <div class="popover-section">
-                  <span class="field-label">Kategori</span>
+                  <span class="field-label">Kategori (etikete göre)</span>
                   <div id="category-filters" class="category-pills" role="group" aria-label="Kategori filtreleri">
                     <button type="button" class="cat-pill" data-cat="all" aria-pressed="true">Tümü (145)</button>
                     <button type="button" class="cat-pill" data-cat="dizi" aria-pressed="false">Dizi (84)</button>
@@ -584,7 +691,7 @@
                   </div>
                 </div>
               </div>
-            </div>
+            </section>
           </div>
         </search>
 
@@ -616,6 +723,7 @@
           <div id="state-loading" class="state-box">
             <p>Sağlayıcılar yükleniyor...</p>
           </div>
+          <noscript id="providers-noscript"><div class="providers-noscript-box"><p>JavaScript kapalı olduğu için tüm 145 sağlayıcı statik liste olarak gösteriliyor:</p><ul class="providers-noscript-list"><li><strong>AniArsiv</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>AnimeciX</strong> — Anime (Cloudstream, Nuvio)</li><li><strong>Animeler</strong> — Anime (Cloudstream, Nuvio)</li><li><strong>AnimeTR</strong> — Anime (Cloudstream, Nuvio)</li><li><strong>Animexe</strong> — Anime (Cloudstream, Nuvio)</li><li><strong>Anizm</strong> — Anime (Cloudstream, Nuvio)</li><li><strong>AsyaAnimeleri</strong> — Anime (Cloudstream, Nuvio)</li><li><strong>AsyaDizi</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>Asyadizileriizle</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>AsyaFanatikleri</strong> — Asya dizi/film (Cloudstream, Nuvio)</li><li><strong>AsyaFilmIzle</strong> — Asya dizi (Cloudstream, Nuvio)</li><li><strong>AsyaMax</strong> — Asya dizi/film (Cloudstream, Nuvio)</li><li><strong>AsyaWatch</strong> — Asya dizi/film (Cloudstream, Nuvio)</li><li><strong>ATV</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>BelgeselX</strong> — Belgesel (Cloudstream, Nuvio)</li><li><strong>BiCaps</strong> — Film (Cloudstream, Nuvio)</li><li><strong>BigBullPremium</strong> — Dizi/Film (Cloudstream, Nuvio)</li><li><strong>BirAsyaDizi</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>BuzFilmizle3</strong> — Film (Cloudstream, Nuvio)</li><li><strong>CanliDizi</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>CanliTV</strong> — Canlı TV (Cloudstream, Nuvio)</li><li><strong>Cizgimax</strong> — Çizgi (Cloudstream, Nuvio)</li><li><strong>CizgiSite</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>CizgiVeDizi</strong> — Çizgi/Anime/Dizi/Film (Cloudstream)</li><li><strong>Ddizi</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>DDiziBox</strong> — Dizi/Film (Cloudstream, Nuvio)</li><li><strong>DDizimag</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>DiziAbi</strong> — Film (Cloudstream, Nuvio)</li><li><strong>Diziasia</strong> — Asya dizi (Cloudstream, Nuvio)</li><li><strong>Dizibaba</strong> — Film (Cloudstream, Nuvio)</li><li><strong>DiziBak</strong> — Asya dizi (Cloudstream, Nuvio)</li><li><strong>DiziBal</strong> — Dizi/Film (Cloudstream, Nuvio)</li><li><strong>DiziBol</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>Dizibox</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>DiziboxIzle</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>DiziCaN</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>DiziCehennemi</strong> — Anime (Cloudstream, Nuvio)</li><li><strong>DiziDad</strong> — Asya dizi (Cloudstream, Nuvio)</li><li><strong>DiziFilmIzle</strong> — Film (Cloudstream, Nuvio)</li><li><strong>Dizifon</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>Dizigecesi</strong> — Film (Cloudstream, Nuvio)</li><li><strong>Dizigom</strong> — Film (Cloudstream, Nuvio)</li><li><strong>Diziizle</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>Dizikorea3</strong> — Dizi/Film (Cloudstream, Nuvio)</li><li><strong>DiziKutusu</strong> — Dizi (Pasif)</li><li><strong>Dizilab</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>DiziLife</strong> — Dizi/Film (Cloudstream, Nuvio)</li><li><strong>Dizilla</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>Dizimanya</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>DiziMom</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>DiziPal</strong> — Dizi/Film (Cloudstream, Nuvio)</li><li><strong>DiziPod</strong> — Dizi/Film (Cloudstream, Nuvio)</li><li><strong>Dizirella</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>DiziRoll</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>DiziSol</strong> — Film/Dizi (Cloudstream, Nuvio)</li><li><strong>Dizist</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>DiziWatch</strong> — Anime (Cloudstream, Nuvio)</li><li><strong>DiziYou</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>DMAX</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>DramaDizilerim</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>DramaDunyam</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>DramaVakti</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>FilmBurada</strong> — Dizi/Film (Cloudstream, Nuvio)</li><li><strong>FilmciBaba</strong> — Dizi/Film (Cloudstream, Nuvio)</li><li><strong>FilmDozu</strong> — Film (Cloudstream, Nuvio)</li><li><strong>FilmEkseni</strong> — Film (Cloudstream, Nuvio)</li><li><strong>Filmgecesi</strong> — Film/Dizi (Cloudstream, Nuvio)</li><li><strong>FilmiFullizle</strong> — Film (Cloudstream, Nuvio)</li><li><strong>Filmizle</strong> — Film (Cloudstream, Nuvio)</li><li><strong>FilmizleCH</strong> — Anime (Cloudstream, Nuvio)</li><li><strong>FilmizleHell</strong> — Film (Cloudstream, Nuvio)</li><li><strong>Filmizyon</strong> — Film (Cloudstream, Nuvio)</li><li><strong>FilmKovasi</strong> — Film (Cloudstream, Nuvio)</li><li><strong>FilmMakinesi</strong> — Film (Cloudstream)</li><li><strong>FilmMakinesi2</strong> — Film (Cloudstream, Nuvio)</li><li><strong>Filmmirasim</strong> — Belgesel (Cloudstream, Nuvio)</li><li><strong>FilmModu</strong> — Film (Cloudstream, Nuvio)</li><li><strong>FullHDFilm</strong> — Film (Cloudstream, Nuvio)</li><li><strong>FullHDFilmizlesene</strong> — Film (Cloudstream, Nuvio)</li><li><strong>HDFilmCehennemi</strong> — Film (Cloudstream, Nuvio)</li><li><strong>HDFilmCehennemi2</strong> — Film (Cloudstream, Nuvio)</li><li><strong>HDFilmDelisi</strong> — Film (Cloudstream, Nuvio)</li><li><strong>HDFilmDiziIzle</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>HDFilmizle</strong> — Dizi/Film (Pasif)</li><li><strong>HDFilmizleBest</strong> — Film (Cloudstream, Nuvio)</li><li><strong>Hdkore</strong> — Asya dizi (Pasif)</li><li><strong>InatTV</strong> — Canlı TV (Cloudstream, Nuvio)</li><li><strong>Izle7</strong> — Dizi/Film (Cloudstream, Nuvio)</li><li><strong>IzleFilm</strong> — Film (Cloudstream, Nuvio)</li><li><strong>JetFilmizle</strong> — Film (Cloudstream, Nuvio)</li><li><strong>KanalD</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>KoreanTurk</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>KralFilmizle</strong> — Dizi/Film (Cloudstream, Nuvio)</li><li><strong>Kultfilmler</strong> — Film (Cloudstream, Nuvio)</li><li><strong>LiderFilm</strong> — Dizi/Film (Cloudstream, Nuvio)</li><li><strong>LoveFilm</strong> — Film (Cloudstream, Nuvio)</li><li><strong>MiniDiziIzle</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>MinikaCocuk</strong> — Çocuk/Dizi (Cloudstream, Nuvio)</li><li><strong>MinikaGO</strong> — Çocuk (Cloudstream, Nuvio)</li><li><strong>NetFilmizle</strong> — Film (Cloudstream, Nuvio)</li><li><strong>NowTV</strong> — Dizi/Film (Cloudstream, Nuvio)</li><li><strong>Onepacetr</strong> — Anime (Cloudstream, Nuvio)</li><li><strong>OnlineDizi</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>OnlineFilmizle</strong> — Film (Cloudstream, Nuvio)</li><li><strong>OpenAnime</strong> — Anime (Cloudstream, Nuvio)</li><li><strong>P720pizle</strong> — Film (Cloudstream)</li><li><strong>PuhuTV</strong> — Dizi/Film (Cloudstream, Nuvio)</li><li><strong>Rectv</strong> — Film/Dizi (Cloudstream, Nuvio)</li><li><strong>RoketDizi</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>SeiCode</strong> — Anime (Cloudstream, Nuvio)</li><li><strong>SelcukFlix</strong> — Dizi/Film (Cloudstream, Nuvio)</li><li><strong>SetFilmIzle</strong> — Dizi/Film (Cloudstream, Nuvio)</li><li><strong>Sezonlukdizi</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>Shortizle</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>ShowTV</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>SinemaCX</strong> — Film (Cloudstream, Nuvio)</li><li><strong>SinemaIzle</strong> — Dizi/Film (Cloudstream, Nuvio)</li><li><strong>Sinemakolik</strong> — Film (Cloudstream, Nuvio)</li><li><strong>Sinemetrik</strong> — Film/Dizi (Cloudstream, Nuvio)</li><li><strong>Sinezy</strong> — Film (Cloudstream, Nuvio)</li><li><strong>SonAnime</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>StarTV</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>StreamImdb</strong> — Dizi/Film (Cloudstream)</li><li><strong>TLCtr</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>Toruko</strong> — Anime (Cloudstream, Nuvio)</li><li><strong>TrDiziIzle</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>TRT1</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>TurkAnimeTV</strong> — Anime (Cloudstream, Nuvio)</li><li><strong>TurkceCizgiFilmArsivi</strong> — Çizgi (Cloudstream, Nuvio)</li><li><strong>TurkceDizi</strong> — Film (Cloudstream, Nuvio)</li><li><strong>TV2</strong> — Dizi/Film (Cloudstream, Nuvio)</li><li><strong>TV8</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>TvDiziler</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>UltraFilmizle</strong> — Film (Cloudstream, Nuvio)</li><li><strong>VenusFilmizle</strong> — Film (Cloudstream, Nuvio)</li><li><strong>WebdramaTurkey2</strong> — Asya dizi/film (Cloudstream, Nuvio)</li><li><strong>WebFilmizle</strong> — Film (Cloudstream, Nuvio)</li><li><strong>Weboo</strong> — Dizi (Cloudstream, Nuvio)</li><li><strong>WebteIzle</strong> — Film (Cloudstream, Nuvio)</li><li><strong>Yabancidizi</strong> — Dizi/Film (Cloudstream, Nuvio)</li><li><strong>YerliDiziler</strong> — Yerli Dizi (Cloudstream, Nuvio)</li><li><strong>YesilCamTv</strong> — Film (Cloudstream, Nuvio)</li><li><strong>YouTubeDiziFilm</strong> — Dizi/Film (Cloudstream, Nuvio)</li><li><strong>Zdizi</strong> — Dizi/Film (Pasif)</li><li><strong>ZipFilmizle</strong> — Film (Cloudstream, Nuvio)</li></ul></div></noscript>
 
           <div id="state-empty" class="state-box" role="status" hidden>
             <p>Arama ölçütünüze uygun sağlayıcı bulunamadı.</p>
@@ -672,6 +780,7 @@
               <h2>Dizin</h2>
               <ul role="list">
                 <li><a href="#kurulum">Hızlı Kurulum</a></li>
+                <li><a href="#rehber">Nasıl Kurulur?</a></li>
                 <li><a href="#saglayicilar">Sağlayıcılar</a></li>
                 <li><a href="https://github.com/F0Rextasy/bigbullapp-cs/blob/master/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Sürüm Notları</a></li>
                 <li><a href="https://t.me/bigbull_app" target="_blank" rel="noopener noreferrer">Sorun Bildir</a></li>

@@ -1,0 +1,42 @@
+{
+  "name": "bigbullapp-site",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "description": "BigBullApp (Cloudstream + Nuvio) resmi web sayfası ve statik varlık deposu",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:check": "node scripts/build.mjs --check",
+    "sync": "node scripts/sync-html.mjs",
+    "sync:check": "node scripts/sync-html.mjs --check",
+    "lint:js": "eslint .",
+    "lint:css": "stylelint \"src/**/*.css\"",
+    "lint:html": "html-validate index.html 404.html",
+    "lint": "npm run lint:js && npm run lint:css && npm run lint:html",
+    "format": "prettier --write \"src/**/*.{js,css}\" \"scripts/**/*.mjs\" \"tests/**/*.mjs\" *.mjs *.json",
+    "format:check": "prettier --check \"src/**/*.{js,css}\" \"scripts/**/*.mjs\" \"tests/**/*.mjs\"",
+    "test": "node --test tests/site.test.mjs",
+    "test:e2e": "playwright test",
+    "check:links": "node scripts/check-links.mjs",
+    "check": "npm run build:check && npm run sync:check && npm run lint && npm test",
+    "badges": "node scripts/generate-badges.mjs",
+    "serve": "node scripts/serve.mjs 4173"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "html-validate": "^11.29.0",
+    "lightningcss": "^1.33.0",
+    "prettier": "^3.10.3",
+    "stylelint": "^17.16.0",
+    "stylelint-config-standard": "^40.0.0"
+  }
+}

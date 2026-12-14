@@ -46,7 +46,7 @@ offset = ((${ICON_SIZE} - fitted.width) // 2, (${ICON_SIZE} - fitted.height) // 
 canvas.paste(fitted, offset, fitted)
 
 out = io.BytesIO()
-canvas.save(out, format="PNG", optimize=True)
+canvas.save(out, format="WEBP", quality=90, method=6)
 sys.stdout.buffer.write(out.getvalue())
 `;
 
@@ -294,8 +294,8 @@ export async function syncIcons({
       const idx = cursor++;
       const provider = targets[idx];
       const slug = provider.name.toLowerCase();
-      const relIcon = `assets/icons/${slug}.png`;
-      const outPath = path.join(iconsDir, `${slug}.png`);
+      const relIcon = `assets/icons/${slug}.webp`;
+      const outPath = path.join(iconsDir, `${slug}.webp`);
 
       const res = await resolveProviderIcon(provider, csRoot, badHashes);
       if (res) {

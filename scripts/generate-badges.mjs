@@ -1218,10 +1218,10 @@ async function main() {
       `Generated ${boxes.length} badges at height=${TARGET_HEIGHT}px (width ${Math.min(...widths)}..${Math.max(...widths)}px, avg ${(totalBytes / boxes.length / 1024).toFixed(1)} KB)`
     );
   } finally {
-    try { cdp.close(); } catch {}
-    try { proc.kill("SIGKILL"); } catch {}
+    try { cdp.close(); } catch { /* ignore */ }
+    try { proc.kill("SIGKILL"); } catch { /* ignore */ }
     setTimeout(() => {
-      try { fs.rmSync(tmpDir, { recursive: true, force: true }); } catch {}
+      try { fs.rmSync(tmpDir, { recursive: true, force: true }); } catch { /* ignore */ }
     }, 300);
   }
 }

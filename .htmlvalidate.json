@@ -1,0 +1,17 @@
+{
+  "extends": ["html-validate:recommended"],
+  "rules": {
+    "no-trailing-whitespace": "off",
+    "attr-quotes": "error",
+    "no-inline-style": "error",
+    "prefer-native-element": "error",
+    "wcag/h30": "error",
+    "wcag/h32": "off",
+    "wcag/h37": "error",
+    "no-redundant-role": "off",
+    "void-style": "off",
+    "long-title": "off",
+    "script-type": "off",
+    "element-permitted-content": "warn"
+  }
+}

@@ -24,9 +24,25 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+          cache: "npm"
 
-      - name: Check index.html parity with providers.json
-        run: node scripts/sync-html.mjs --check
+      - name: Install dependencies
+        run: npm ci
 
-      - name: Run site validation tests
-        run: node --test tests/site.test.mjs
+      - name: Build, sync, lint, and unit tests
+        run: npm run check
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright E2E and axe-core accessibility tests
+        run: npm run test:e2e
+
+      - name: Check external links
+        run: npm run check:links
+
+      - name: Lighthouse CI audit
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          configPath: ./.lighthouserc.json
+          temporaryPublicStorage: true
