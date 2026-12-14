@@ -14,12 +14,22 @@ test.describe("BigBullApp live smoke & accessibility", () => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("/");
 
-    // Wait for provider cards to render
+    // Wait for provider cards and single tabbed #rehber guide to render
     await expect(page.locator("#provider-grid .provider-card")).toHaveCount(18);
     await expect(page.locator("#rehber")).toBeVisible();
-    await expect(page.locator('#rehber a[href*="recloudstream/cloudstream"]')).toHaveCount(2);
-    await expect(page.locator('#rehber a[href*="NuvioMedia/NuvioMobile"]')).toHaveCount(2);
-    await expect(page.locator('#rehber a[href*="NuvioMedia/NuvioTV"]')).toHaveCount(2);
+    await expect(page.locator("#guide-panel-cs")).toBeVisible();
+    await expect(page.locator("#guide-panel-nuvio")).toBeHidden();
+    await expect(page.locator('#guide-panel-cs a[href*="recloudstream/cloudstream"]')).toHaveCount(2);
+
+    // Switch #rehber tab independently to Nuvio and verify #kurulum stays untouched
+    await page.click("#guide-tab-nuvio");
+    await expect(page.locator("#guide-panel-nuvio")).toBeVisible();
+    await expect(page.locator("#guide-panel-cs")).toBeHidden();
+    await expect(page.locator("#panel-cs")).toBeVisible();
+    await expect(page.locator('#guide-panel-nuvio a[href*="NuvioMedia/NuvioMobile"]')).toHaveCount(2);
+    await expect(page.locator('#guide-panel-nuvio a[href*="NuvioMedia/NuvioTV"]')).toHaveCount(2);
+    await page.click("#guide-tab-cs");
+    await expect(page.locator("#guide-panel-cs")).toBeVisible();
 
     // Switch install tab to Nuvio
     await page.click("#tab-nuvio");
@@ -78,14 +88,18 @@ test.describe("BigBullApp live smoke & accessibility", () => {
 
     await checkNoOverflow();
 
-    // Guide cards must stack vertically on mobile (1 column, never side-by-side)
+    // Stepper cards must stack vertically on mobile (1 column) and Nuvio guide tab must work cleanly
     const stacked = await page.evaluate(() => {
-      const cards = [...document.querySelectorAll(".guide-glass")].map((el) =>
+      const cards = [...document.querySelectorAll("#guide-panel-cs .guide-step-card")].map((el) =>
         el.getBoundingClientRect()
       );
-      return cards.length === 2 && cards[1].top >= cards[0].bottom - 1;
+      return cards.length === 4 && cards[1].top >= cards[0].bottom - 1;
     });
     expect(stacked).toBe(true);
+    await page.click("#guide-tab-nuvio");
+    await expect(page.locator("#guide-panel-nuvio")).toBeVisible();
+    await checkNoOverflow();
+    await page.click("#guide-tab-cs");
 
     await page.click("#theme-toggle");
     await checkNoOverflow();

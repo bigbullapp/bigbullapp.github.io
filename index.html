@@ -58,9 +58,9 @@
   }
   </script>
   <script>(function(){var t="dark";try{var s=localStorage.getItem("bb-theme");if(s==="light"||s==="dark")t=s;}catch(e){}document.documentElement.setAttribute("data-theme",t);var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content",t==="light"?"#EEF2FA":"#070B18");var l=document.createElement("link");l.rel="preload";l.as="image";l.fetchPriority="high";l.href="assets/bg-mascot-"+t+".webp";l.imageSrcset="assets/bg-mascot-"+t+"-800.webp 680w, assets/bg-mascot-"+t+".webp 1600w";l.imageSizes="100vw";document.head.appendChild(l);})();</script>
-  <link rel="stylesheet" href="dist/styles.e1cc70e5.css">
+  <link rel="stylesheet" href="dist/styles.2c14545f.css">
   <script defer src="dist/liquid-glass.bb797850.js"></script>
-  <script defer src="dist/app.96af29bf.js"></script>
+  <script defer src="dist/app.3c444897.js"></script>
 </head>
 <body>
   <a class="skip-link visually-hidden" href="#icerik">Ana içeriğe geç</a>
@@ -394,70 +394,218 @@
 
     <section id="rehber" class="guide-section" aria-labelledby="guide-heading">
       <div class="shell">
-        <div class="guide-head">
-          <h2 id="guide-heading" tabindex="-1">Nasıl Kurulur?</h2>
-          <p class="guide-lead">
-            Cloudstream veya Nuvio henüz cihazınızda yoksa resmi GitHub sürümlerinden indirip aşağıdaki adımlarla BigBullApp deposunu dakikalar içinde ekleyebilirsiniz.
-          </p>
-        </div>
+        <div class="guide-glass">
+          <div class="guide-panel-head">
+            <div class="guide-title-group">
+              <h2 id="guide-heading" tabindex="-1">Nasıl Kurulur?</h2>
+              <p class="guide-lead">Resmi GitHub sürümünü indirip BigBullApp deposunu 4 adımda ekleyin.</p>
+            </div>
 
-        <div class="guide-grid">
-          <article class="guide-glass" aria-labelledby="guide-cs-title">
-            <div class="guide-card-head">
-              <h3 id="guide-cs-title">Cloudstream Kurulumu</h3>
-              <span class="guide-platform-badge">Android · Android TV</span>
+            <div class="tablist" role="tablist" aria-label="Kurulum rehberi istemci seçimi">
+              <button
+                type="button"
+                role="tab"
+                id="guide-tab-cs"
+                class="tab-btn"
+                aria-selected="true"
+                aria-controls="guide-panel-cs"
+                tabindex="0"
+              >Cloudstream</button>
+              <button
+                type="button"
+                role="tab"
+                id="guide-tab-nuvio"
+                class="tab-btn"
+                aria-selected="false"
+                aria-controls="guide-panel-nuvio"
+                tabindex="-1"
+              >Nuvio</button>
             </div>
-            <ol class="guide-steps">
-              <li>Resmi GitHub Releases sayfasından güncel <strong>Cloudstream</strong> APK dosyasını (önerilen: <em>pre-release</em>) indirip kurun.</li>
-              <li>Uygulamada <strong>Ayarlar → Eklentiler → Depo Ekle</strong> menüsünü açın veya yukarıdaki <strong>Cloudstream'e Ekle</strong> düğmesine dokunun.</li>
-              <li>Kısa kod alanına <code>!bigbull</code> (VPN kullanıyorsanız <code>bigbullapp</code>) ya da depo adresine <code>https://repo.bigbullapp.com/repo.json</code> yazıp onaylayın.</li>
-              <li>Eklenen <strong>BigBullApp</strong> deposunu açarak istediğiniz Türkçe dizi, film, anime ve canlı TV eklentilerini indirin.</li>
-            </ol>
-            <div class="guide-links">
-              <a class="btn-glass" href="https://github.com/recloudstream/cloudstream/releases" target="_blank" rel="noopener noreferrer">
-                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
-                  <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"></path>
-                </svg>
-                <span>Cloudstream İndir (Releases)</span>
-              </a>
-              <a class="btn-subtle" href="https://github.com/recloudstream/cloudstream" target="_blank" rel="noopener noreferrer">
-                <span>GitHub Deposu</span>
-              </a>
-            </div>
-          </article>
+          </div>
 
-          <article class="guide-glass" aria-labelledby="guide-nuvio-title">
-            <div class="guide-card-head">
-              <h3 id="guide-nuvio-title">Nuvio Kurulumu</h3>
-              <span class="guide-platform-badge">Mobil · TV · Masaüstü</span>
-            </div>
-            <ol class="guide-steps">
-              <li>Cihazınıza uygun resmi sürümü GitHub üzerinden indirin: telefon/masaüstü için <strong>NuvioMobile</strong>, Android TV için <strong>NuvioTV</strong>.</li>
-              <li>Uygulama içinde <strong>Eklentiler (Plugins)</strong> bölümüne gidip <code>https://repo.bigbullapp.com/nuvio/manifest.json</code> adresini ekleyin.</li>
-              <li>Türkçe katalog ve listeler için yukarıdaki <strong>Nuvio'ya Ekle</strong> düğmesini kullanın veya <code>https://katalog.bigbullapp.com/manifest.json</code> adresini Addons kısmına yapıştırın.</li>
-              <li>İsteğe bağlı olarak <strong>Koleksiyonlar</strong> (mobilde <em>JSON</em>, TV'de <em>URL</em>) ve <strong>Badges</strong> paketini ayarlardan içe aktarın.</li>
-            </ol>
-            <div class="guide-links">
-              <a class="btn-glass" href="https://github.com/NuvioMedia/NuvioMobile/releases" target="_blank" rel="noopener noreferrer">
+          <div id="guide-panel-cs" role="tabpanel" aria-labelledby="guide-tab-cs">
+            <div class="guide-panel-body">
+              <div class="guide-download-bar">
+                <div class="guide-dl-info">
+                  <span class="guide-dl-icon" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24" width="22" height="22">
+                      <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"></path>
+                    </svg>
+                  </span>
+                  <div class="guide-dl-meta">
+                    <div class="guide-dl-title-row">
+                      <span class="guide-dl-title">Cloudstream</span>
+                      <span class="guide-platform-badge">Android · Android TV</span>
+                    </div>
+                    <p class="guide-dl-sub">Resmi açık kaynak GitHub sürümü (<em>pre-release</em> APK önerilir)</p>
+                  </div>
+                </div>
+                <div class="guide-dl-actions">
+                  <a class="btn-primary" href="https://github.com/recloudstream/cloudstream/releases" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
+                      <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"></path>
+                    </svg>
+                    <span>APK İndir (Releases)</span>
+                  </a>
+                  <a class="btn-subtle" href="https://github.com/recloudstream/cloudstream" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
+                      <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"></path>
+                    </svg>
+                    <span>GitHub Deposu</span>
+                  </a>
+                </div>
+              </div>
+
+              <ol class="guide-stepper">
+                <li class="guide-step-card">
+                  <div class="guide-step-top">
+                    <span class="guide-step-num" aria-hidden="true">01</span>
+                    <svg class="icon guide-step-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+                      <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"></path>
+                    </svg>
+                  </div>
+                  <h3>Uygulamayı Kur</h3>
+                  <p>Yukarıdaki <strong>APK İndir</strong> bağlantısından güncel <em>pre-release</em> sürümünü indirip cihazınıza kurun.</p>
+                </li>
+                <li class="guide-step-card">
+                  <div class="guide-step-top">
+                    <span class="guide-step-num" aria-hidden="true">02</span>
+                    <svg class="icon guide-step-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+                      <circle cx="12" cy="12" r="3"></circle>
+                      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"></path>
+                    </svg>
+                  </div>
+                  <h3>Depo Ekle'yi Aç</h3>
+                  <p>Uygulamada <strong>Ayarlar → Eklentiler → Depo Ekle</strong> yolunu açın veya yukarıdan <strong>Cloudstream'e Ekle</strong>'ye dokunun.</p>
+                </li>
+                <li class="guide-step-card">
+                  <div class="guide-step-top">
+                    <span class="guide-step-num" aria-hidden="true">03</span>
+                    <svg class="icon guide-step-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+                      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                    </svg>
+                  </div>
+                  <h3>Kısa Kodu Yapıştır</h3>
+                  <p>VPN'siz <code>!bigbull</code>, VPN ile <code>bigbullapp</code> kodunu ya da depo adresini yazıp onaylayın.</p>
+                </li>
+                <li class="guide-step-card">
+                  <div class="guide-step-top">
+                    <span class="guide-step-num" aria-hidden="true">04</span>
+                    <svg class="icon guide-step-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+                      <path d="M20 6 9 17l-5-5"></path>
+                    </svg>
+                  </div>
+                  <h3>Eklentileri İndir</h3>
+                  <p>Eklenen <strong>BigBullApp</strong> deposunu açıp dilediğiniz Türkçe dizi, film, anime ve canlı TV eklentilerini kurun.</p>
+                </li>
+              </ol>
+
+              <p class="guide-tip-bar">
                 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
-                  <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"></path>
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M12 16v-4M12 8h.01"></path>
                 </svg>
-                <span>NuvioMobile İndir</span>
-              </a>
-              <a class="btn-glass" href="https://github.com/NuvioMedia/NuvioTV/releases" target="_blank" rel="noopener noreferrer">
-                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
-                  <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"></path>
-                </svg>
-                <span>NuvioTV İndir</span>
-              </a>
-              <a class="btn-subtle" href="https://github.com/NuvioMedia/NuvioMobile" target="_blank" rel="noopener noreferrer">
-                <span>GitHub (Mobile)</span>
-              </a>
-              <a class="btn-subtle" href="https://github.com/NuvioMedia/NuvioTV" target="_blank" rel="noopener noreferrer">
-                <span>GitHub (TV)</span>
-              </a>
+                <span><strong>İpucu:</strong> VPN gerektiren kaynakları aşağıdaki sağlayıcı listesinde <code>VPN</code> etiketiyle filtreleyebilirsiniz.</span>
+              </p>
             </div>
-          </article>
+          </div>
+
+          <div id="guide-panel-nuvio" role="tabpanel" aria-labelledby="guide-tab-nuvio" hidden>
+            <div class="guide-panel-body">
+              <div class="guide-download-bar">
+                <div class="guide-dl-info">
+                  <span class="guide-dl-icon" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24" width="22" height="22">
+                      <rect x="2" y="4" width="20" height="14" rx="2"></rect>
+                      <path d="M8 21h8M12 18v3"></path>
+                    </svg>
+                  </span>
+                  <div class="guide-dl-meta">
+                    <div class="guide-dl-title-row">
+                      <span class="guide-dl-title">Nuvio</span>
+                      <span class="guide-platform-badge">Mobil · TV · Masaüstü</span>
+                    </div>
+                    <p class="guide-dl-sub">Telefon/masaüstü için <strong>NuvioMobile</strong>, Android TV için <strong>NuvioTV</strong> sürümünü seçin</p>
+                  </div>
+                </div>
+                <div class="guide-dl-actions">
+                  <a class="btn-primary" href="https://github.com/NuvioMedia/NuvioMobile/releases" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
+                      <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"></path>
+                    </svg>
+                    <span>NuvioMobile İndir</span>
+                  </a>
+                  <a class="btn-glass" href="https://github.com/NuvioMedia/NuvioTV/releases" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
+                      <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"></path>
+                    </svg>
+                    <span>NuvioTV İndir</span>
+                  </a>
+                  <a class="btn-subtle" href="https://github.com/NuvioMedia/NuvioMobile" target="_blank" rel="noopener noreferrer">
+                    <span>GitHub · Mobile</span>
+                  </a>
+                  <a class="btn-subtle" href="https://github.com/NuvioMedia/NuvioTV" target="_blank" rel="noopener noreferrer">
+                    <span>GitHub · TV</span>
+                  </a>
+                </div>
+              </div>
+
+              <ol class="guide-stepper">
+                <li class="guide-step-card">
+                  <div class="guide-step-top">
+                    <span class="guide-step-num" aria-hidden="true">01</span>
+                    <svg class="icon guide-step-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+                      <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"></path>
+                    </svg>
+                  </div>
+                  <h3>Sürümü İndir</h3>
+                  <p>Cihazınıza göre resmi <strong>NuvioMobile</strong> veya <strong>NuvioTV</strong> sürümünü GitHub Releases'tan kurun.</p>
+                </li>
+                <li class="guide-step-card">
+                  <div class="guide-step-top">
+                    <span class="guide-step-num" aria-hidden="true">02</span>
+                    <svg class="icon guide-step-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+                      <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                      <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                      <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                      <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                    </svg>
+                  </div>
+                  <h3>Plugin Deposunu Ekle</h3>
+                  <p><strong>Eklentiler (Plugins)</strong> bölümüne <code>repo.bigbullapp.com/nuvio/manifest.json</code> adresini yapıştırın.</p>
+                </li>
+                <li class="guide-step-card">
+                  <div class="guide-step-top">
+                    <span class="guide-step-num" aria-hidden="true">03</span>
+                    <svg class="icon guide-step-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+                      <path d="M12 5v14M5 12h14"></path>
+                    </svg>
+                  </div>
+                  <h3>Kataloğu Bağla</h3>
+                  <p>Yukarıdaki <strong>Nuvio'ya Ekle</strong> düğmesine dokunun veya <code>katalog.bigbullapp.com/manifest.json</code> adresini Addons'a ekleyin.</p>
+                </li>
+                <li class="guide-step-card">
+                  <div class="guide-step-top">
+                    <span class="guide-step-num" aria-hidden="true">04</span>
+                    <svg class="icon guide-step-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+                      <path d="M20 6 9 17l-5-5"></path>
+                    </svg>
+                  </div>
+                  <h3>Koleksiyon &amp; Rozet</h3>
+                  <p>İsteğe bağlı olarak <strong>Koleksiyonlar</strong> ve <strong>Badges</strong> paketlerini ayarlardan içe aktarın.</p>
+                </li>
+              </ol>
+
+              <p class="guide-tip-bar">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M12 16v-4M12 8h.01"></path>
+                </svg>
+                <span><strong>İpucu:</strong> Koleksiyonları içe aktarırken mobilde <strong>JSON (Mobil)</strong>, Android TV'de <strong>URL (TV)</strong> düğmesini kullanın.</span>
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>

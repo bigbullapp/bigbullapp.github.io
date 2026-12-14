@@ -156,38 +156,58 @@ export function bootstrapApp() {
     });
   }
 
-  function selectTab(nextTab, moveFocus) {
+  function selectTabInGroup(buttons, nextTab, moveFocus) {
     const targetId = nextTab.getAttribute("aria-controls");
-    refs.tabButtons.forEach((btn) => {
+    buttons.forEach((btn) => {
       const selected = btn === nextTab;
       btn.setAttribute("aria-selected", String(selected));
       btn.setAttribute("tabindex", selected ? "0" : "-1");
-    });
-
-    Object.keys(refs.tabPanels).forEach((panelId) => {
-      const panel = refs.tabPanels[panelId];
+      const panelId = btn.getAttribute("aria-controls");
+      const panel = (panelId && (refs.tabPanels[panelId] || document.getElementById(panelId))) || null;
       if (panel) panel.hidden = panelId !== targetId;
     });
 
     if (moveFocus) nextTab.focus();
   }
 
-  function initTabs() {
-    refs.tabButtons.forEach((btn, idx) => {
-      btn.addEventListener("click", () => selectTab(btn, false));
+  function selectTab(nextTab, moveFocus) {
+    const listEl =
+      nextTab && typeof nextTab.closest === "function" ? nextTab.closest('[role="tablist"]') : null;
+    const buttons =
+      listEl && typeof listEl.querySelectorAll === "function"
+        ? Array.prototype.slice.call(listEl.querySelectorAll('[role="tab"]'))
+        : refs.tabButtons;
+    selectTabInGroup(buttons, nextTab, moveFocus);
+  }
+
+  function bindTabGroup(buttons) {
+    buttons.forEach((btn, idx) => {
+      btn.addEventListener("click", () => selectTabInGroup(buttons, btn, false));
       btn.addEventListener("keydown", (event) => {
         let nextIdx;
-        if (event.key === "ArrowRight") nextIdx = (idx + 1) % refs.tabButtons.length;
+        if (event.key === "ArrowRight") nextIdx = (idx + 1) % buttons.length;
         else if (event.key === "ArrowLeft")
-          nextIdx = (idx - 1 + refs.tabButtons.length) % refs.tabButtons.length;
+          nextIdx = (idx - 1 + buttons.length) % buttons.length;
         else if (event.key === "Home") nextIdx = 0;
-        else if (event.key === "End") nextIdx = refs.tabButtons.length - 1;
+        else if (event.key === "End") nextIdx = buttons.length - 1;
         else return;
 
         event.preventDefault();
-        selectTab(refs.tabButtons[nextIdx], true);
+        selectTabInGroup(buttons, buttons[nextIdx], true);
       });
     });
+  }
+
+  function initTabs() {
+    const tablists = Array.prototype.slice.call(document.querySelectorAll('[role="tablist"]'));
+    if (tablists.length > 0) {
+      tablists.forEach((listEl) => {
+        const buttons = Array.prototype.slice.call(listEl.querySelectorAll('[role="tab"]'));
+        if (buttons.length > 0) bindTabGroup(buttons);
+      });
+      return;
+    }
+    bindTabGroup(refs.tabButtons);
   }
 
   function syncStatusControls() {
