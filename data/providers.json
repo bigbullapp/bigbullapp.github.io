@@ -1,11 +1,11 @@
 {
-  "version": "1.11.26",
+  "version": "1.11.28",
   "stats": {
-    "cloudstream": 138,
-    "passive": 7,
+    "cloudstream": 139,
+    "passive": 6,
     "nuvioTotal": 143,
-    "nuvioActive": 134,
-    "nuvioPlugins": 135,
+    "nuvioActive": 135,
+    "nuvioPlugins": 137,
     "liveRows": 7,
     "liveChannels": 245
   },
@@ -20,7 +20,7 @@
       "icon": "assets/icons/aniarsiv.webp",
       "cloudstream": false,
       "passive": true,
-      "nuvio": false,
+      "nuvio": true,
       "nuvioAddon": false,
       "vpnNote": false
     },
@@ -2001,9 +2001,9 @@
         "dizi"
       ],
       "icon": "assets/icons/weboo.webp",
-      "cloudstream": false,
-      "passive": true,
-      "nuvio": false,
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
       "nuvioAddon": false,
       "vpnNote": false
     },
