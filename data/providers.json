@@ -1,11 +1,11 @@
 {
-  "version": "1.11.30",
+  "version": "1.11.31",
   "stats": {
     "cloudstream": 137,
     "passive": 8,
     "nuvioTotal": 143,
-    "nuvioActive": 133,
-    "nuvioPlugins": 135,
+    "nuvioActive": 132,
+    "nuvioPlugins": 134,
     "liveRows": 7,
     "liveChannels": 245
   },
@@ -76,7 +76,7 @@
       "icon": "assets/icons/animexe.webp",
       "cloudstream": true,
       "passive": false,
-      "nuvio": true,
+      "nuvio": false,
       "nuvioAddon": false,
       "vpnNote": false
     },
