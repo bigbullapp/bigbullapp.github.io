@@ -1,11 +1,11 @@
 {
-  "version": "1.11.35",
+  "version": "1.11.39",
   "stats": {
     "cloudstream": 136,
     "passive": 9,
     "nuvioTotal": 143,
     "nuvioActive": 132,
-    "nuvioPlugins": 134,
+    "nuvioPlugins": 133,
     "liveRows": 7,
     "liveChannels": 245
   },
@@ -18,8 +18,8 @@
         "dizi"
       ],
       "icon": "assets/icons/aniarsiv.webp",
-      "cloudstream": false,
-      "passive": true,
+      "cloudstream": true,
+      "passive": false,
       "nuvio": true,
       "nuvioAddon": false,
       "vpnNote": false
@@ -74,9 +74,9 @@
         "anime"
       ],
       "icon": "assets/icons/animexe.webp",
-      "cloudstream": false,
-      "passive": true,
-      "nuvio": false,
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
       "nuvioAddon": false,
       "vpnNote": false
     },
@@ -1021,9 +1021,9 @@
         "anime"
       ],
       "icon": "assets/brand-mark.webp",
-      "cloudstream": true,
-      "passive": false,
-      "nuvio": true,
+      "cloudstream": false,
+      "passive": true,
+      "nuvio": false,
       "nuvioAddon": false,
       "vpnNote": false
     },
@@ -1203,9 +1203,9 @@
         "dizi"
       ],
       "icon": "assets/icons/hdfilmdiziizle.webp",
-      "cloudstream": true,
-      "passive": false,
-      "nuvio": true,
+      "cloudstream": false,
+      "passive": true,
+      "nuvio": false,
       "nuvioAddon": false,
       "vpnNote": false
     },
