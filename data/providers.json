@@ -1,11 +1,11 @@
 {
-  "version": "1.11.48",
+  "version": "1.11.49",
   "stats": {
     "cloudstream": 136,
     "passive": 9,
     "nuvioTotal": 143,
     "nuvioActive": 132,
-    "nuvioPlugins": 133,
+    "nuvioPlugins": 134,
     "liveRows": 7,
     "liveChannels": 245
   },
@@ -1380,7 +1380,7 @@
       "icon": "assets/icons/liderfilm.webp",
       "cloudstream": false,
       "passive": true,
-      "nuvio": false,
+      "nuvio": true,
       "nuvioAddon": false,
       "vpnNote": false
     },
