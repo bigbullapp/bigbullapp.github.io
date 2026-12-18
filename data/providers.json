@@ -1,11 +1,11 @@
 {
-  "version": "1.11.46",
+  "version": "1.11.47",
   "stats": {
-    "cloudstream": 135,
-    "passive": 10,
+    "cloudstream": 136,
+    "passive": 9,
     "nuvioTotal": 143,
-    "nuvioActive": 131,
-    "nuvioPlugins": 132,
+    "nuvioActive": 132,
+    "nuvioPlugins": 133,
     "liveRows": 7,
     "liveChannels": 245
   },
@@ -1021,9 +1021,9 @@
         "anime"
       ],
       "icon": "assets/brand-mark.webp",
-      "cloudstream": false,
-      "passive": true,
-      "nuvio": false,
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
       "nuvioAddon": false,
       "vpnNote": false
     },
