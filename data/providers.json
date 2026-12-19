@@ -1,11 +1,11 @@
 {
-  "version": "1.11.59",
+  "version": "1.11.60",
   "stats": {
     "cloudstream": 135,
     "passive": 10,
     "nuvioTotal": 143,
     "nuvioActive": 131,
-    "nuvioPlugins": 133,
+    "nuvioPlugins": 134,
     "liveRows": 7,
     "liveChannels": 245
   },
@@ -151,7 +151,7 @@
       "icon": "assets/icons/asyafanatikleri.webp",
       "cloudstream": false,
       "passive": true,
-      "nuvio": false,
+      "nuvio": true,
       "nuvioAddon": false,
       "vpnNote": false
     },
