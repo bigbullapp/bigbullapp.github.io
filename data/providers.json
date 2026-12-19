@@ -1,11 +1,11 @@
 {
-  "version": "1.11.51",
+  "version": "1.11.57",
   "stats": {
-    "cloudstream": 136,
-    "passive": 9,
+    "cloudstream": 135,
+    "passive": 10,
     "nuvioTotal": 143,
-    "nuvioActive": 132,
-    "nuvioPlugins": 134,
+    "nuvioActive": 131,
+    "nuvioPlugins": 133,
     "liveRows": 7,
     "liveChannels": 245
   },
@@ -602,9 +602,9 @@
         "film"
       ],
       "icon": "assets/icons/dizigecesi.webp",
-      "cloudstream": true,
-      "passive": false,
-      "nuvio": true,
+      "cloudstream": false,
+      "passive": true,
+      "nuvio": false,
       "nuvioAddon": false,
       "vpnNote": false
     },
