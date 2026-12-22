@@ -1,13 +1,13 @@
 {
   "version": "1.11.76",
   "stats": {
-    "cloudstream": 139,
+    "cloudstream": 143,
     "passive": 6,
-    "nuvioTotal": 143,
-    "nuvioActive": 135,
-    "nuvioPlugins": 136,
+    "nuvioTotal": 147,
+    "nuvioActive": 139,
+    "nuvioPlugins": 140,
     "liveRows": 7,
-    "liveChannels": 245
+    "liveChannels": 246
   },
   "providers": [
     {
@@ -573,6 +573,21 @@
         "film"
       ],
       "icon": "assets/icons/dizifilmizle.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "DiziFilmNow",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/icons/dizifilmnow.png",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -1154,6 +1169,20 @@
       "vpnNote": false
     },
     {
+      "name": "FullHDFilmOrg",
+      "type": "Film",
+      "category": "film",
+      "tags": [
+        "film"
+      ],
+      "icon": "assets/icons/fullhdfilmorg.png",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
       "name": "HDFilmCehennemi",
       "type": "Film",
       "category": "film",
@@ -1674,6 +1703,21 @@
       "vpnNote": false
     },
     {
+      "name": "Sinecini",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/icons/sinecini.png",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
       "name": "SinemaCX",
       "type": "Film",
       "category": "film",
@@ -2030,6 +2074,21 @@
         "film"
       ],
       "icon": "assets/icons/yabancidizi.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "YeniKaynak",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/icons/yenikaynak.png",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
