@@ -1,11 +1,11 @@
 {
-  "version": "1.11.78",
+  "version": "1.11.80",
   "stats": {
-    "cloudstream": 143,
-    "passive": 6,
+    "cloudstream": 142,
+    "passive": 7,
     "nuvioTotal": 147,
-    "nuvioActive": 139,
-    "nuvioPlugins": 140,
+    "nuvioActive": 138,
+    "nuvioPlugins": 139,
     "liveRows": 7,
     "liveChannels": 246
   },
@@ -149,9 +149,9 @@
         "film"
       ],
       "icon": "assets/icons/asyafanatikleri.webp",
-      "cloudstream": true,
-      "passive": false,
-      "nuvio": true,
+      "cloudstream": false,
+      "passive": true,
+      "nuvio": false,
       "nuvioAddon": false,
       "vpnNote": false
     },
