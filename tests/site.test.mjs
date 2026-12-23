@@ -746,7 +746,7 @@ test("app.js sanitizes icons, computes provider-level Nuvio count, debounces sea
     stats: baseData.stats,
     providers: [
       { name: null, type: "Dizi", category: "dizi", tags: ["dizi"], icon: "https://evil.com/leak.png", cloudstream: true, passive: false, nuvio: true, nuvioAddon: false },
-      ...baseData.providers.slice(0, 24)
+      ...baseData.providers.slice(-24)
     ]
   };
 
