@@ -1,11 +1,11 @@
 {
-  "version": "1.11.86",
+  "version": "2.0.0",
   "stats": {
-    "cloudstream": 141,
-    "passive": 8,
-    "nuvioTotal": 147,
-    "nuvioActive": 136,
-    "nuvioPlugins": 138,
+    "cloudstream": 216,
+    "passive": 7,
+    "nuvioTotal": 219,
+    "nuvioActive": 208,
+    "nuvioPlugins": 210,
     "liveRows": 7,
     "liveChannels": 246
   },
@@ -25,6 +25,76 @@
       "vpnNote": false
     },
     {
+      "name": "Anichin",
+      "type": "Dizi",
+      "category": "dizi",
+      "tags": [
+        "dizi"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "AniHQ",
+      "type": "Dizi",
+      "category": "dizi",
+      "tags": [
+        "dizi"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "Anikage",
+      "type": "Dizi",
+      "category": "dizi",
+      "tags": [
+        "dizi"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "AniKare",
+      "type": "Dizi",
+      "category": "dizi",
+      "tags": [
+        "dizi"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "Anime9",
+      "type": "Dizi",
+      "category": "dizi",
+      "tags": [
+        "dizi"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
       "name": "AnimeciX",
       "type": "Anime",
       "category": "anime",
@@ -32,6 +102,20 @@
         "anime"
       ],
       "icon": "assets/icons/animecix.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "Animeflv",
+      "type": "Anime",
+      "category": "anime",
+      "tags": [
+        "anime"
+      ],
+      "icon": "assets/brand-mark.webp",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -81,6 +165,20 @@
       "vpnNote": false
     },
     {
+      "name": "Animexin",
+      "type": "Dizi",
+      "category": "dizi",
+      "tags": [
+        "dizi"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
       "name": "Anizm",
       "type": "Anime",
       "category": "anime",
@@ -88,6 +186,36 @@
         "anime"
       ],
       "icon": "assets/icons/anizm.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "Anizume",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "Arc018",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -203,6 +331,21 @@
       "vpnNote": false
     },
     {
+      "name": "Atlantic",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
       "name": "ATV",
       "type": "Dizi",
       "category": "tv",
@@ -214,6 +357,35 @@
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "B98tv",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "BelgeselIzlesene",
+      "type": "Belgesel",
+      "category": "belgesel",
+      "tags": [
+        "belgesel"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": false,
       "nuvioAddon": false,
       "vpnNote": false
     },
@@ -247,6 +419,21 @@
     },
     {
       "name": "BigBullPremium",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "BiluTV",
       "type": "Dizi/Film",
       "category": "dizi",
       "tags": [
@@ -318,6 +505,21 @@
       "vpnNote": false
     },
     {
+      "name": "Cimaclub",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
       "name": "Cizgimax",
       "type": "Çizgi",
       "category": "cizgi",
@@ -363,6 +565,21 @@
       "vpnNote": false
     },
     {
+      "name": "Daoban",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
       "name": "Ddizi",
       "type": "Dizi",
       "category": "dizi",
@@ -399,6 +616,36 @@
         "dizi"
       ],
       "icon": "assets/icons/ddizimag.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "Desicinemas",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "Divxfilmeonline",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -770,6 +1017,21 @@
       "vpnNote": false
     },
     {
+      "name": "DiziPalOrijinal",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
       "name": "DiziPod",
       "type": "Dizi/Film",
       "category": "dizi",
@@ -886,6 +1148,35 @@
       "vpnNote": false
     },
     {
+      "name": "Donghive",
+      "type": "Dizi",
+      "category": "dizi",
+      "tags": [
+        "dizi"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "Dongphimhay",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
       "name": "DramaDizilerim",
       "type": "Dizi",
       "category": "dizi",
@@ -914,6 +1205,38 @@
       "vpnNote": false
     },
     {
+      "name": "Dramahq",
+      "type": "Asya dizi/film",
+      "category": "asya",
+      "tags": [
+        "asya",
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "Dramanice",
+      "type": "Asya dizi/film",
+      "category": "asya",
+      "tags": [
+        "asya",
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
       "name": "DramaVakti",
       "type": "Dizi",
       "category": "dizi",
@@ -921,6 +1244,34 @@
         "dizi"
       ],
       "icon": "assets/icons/dramavakti.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "Dubbindo",
+      "type": "Film",
+      "category": "film",
+      "tags": [
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "Easterneuropeanmovies",
+      "type": "Film",
+      "category": "film",
+      "tags": [
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -979,6 +1330,21 @@
         "film"
       ],
       "icon": "assets/icons/filmekseni.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "Filmeserialeonline",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -1057,6 +1423,35 @@
       "vpnNote": false
     },
     {
+      "name": "Filmizles",
+      "type": "Film",
+      "category": "film",
+      "tags": [
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "Filmizleyim",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
       "name": "Filmizyon",
       "type": "Film",
       "category": "film",
@@ -1064,6 +1459,20 @@
         "film"
       ],
       "icon": "assets/icons/filmizyon.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "FilmKafasi",
+      "type": "Film",
+      "category": "film",
+      "tags": [
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -1141,6 +1550,35 @@
       "vpnNote": false
     },
     {
+      "name": "Fsonlinehd",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "FullFilmizlede",
+      "type": "Film",
+      "category": "film",
+      "tags": [
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
       "name": "FullHDFilm",
       "type": "Film",
       "category": "film",
@@ -1176,6 +1614,65 @@
         "film"
       ],
       "icon": "assets/icons/fullhdfilmorg.png",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "Fusionmovies",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "Gamatotv",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "GoodMovie2",
+      "type": "Asya dizi",
+      "category": "asya",
+      "tags": [
+        "asya",
+        "dizi"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "HDCehennemi",
+      "type": "Film",
+      "category": "film",
+      "tags": [
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -1268,6 +1765,35 @@
       "vpnNote": false
     },
     {
+      "name": "HDFilmIzleseneNet",
+      "type": "Film",
+      "category": "film",
+      "tags": [
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "HDFilmizlet",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
       "name": "Hdkore",
       "type": "Asya dizi",
       "category": "asya",
@@ -1283,11 +1809,40 @@
       "vpnNote": false
     },
     {
+      "name": "HDrezka",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
       "name": "InatTV",
       "type": "Canlı TV",
       "category": "canli",
       "tags": [
         "canli"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "Itasha",
+      "type": "Anime",
+      "category": "anime",
+      "tags": [
+        "anime"
       ],
       "icon": "assets/brand-mark.webp",
       "cloudstream": true,
@@ -1340,6 +1895,20 @@
       "vpnNote": false
     },
     {
+      "name": "Kaizoku",
+      "type": "Anime",
+      "category": "anime",
+      "tags": [
+        "anime"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
       "name": "KanalD",
       "type": "Dizi",
       "category": "tv",
@@ -1355,6 +1924,22 @@
       "vpnNote": false
     },
     {
+      "name": "Kodasusaka",
+      "type": "Asya dizi/film",
+      "category": "asya",
+      "tags": [
+        "asya",
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
       "name": "KoreanTurk",
       "type": "Dizi",
       "category": "asya",
@@ -1363,6 +1948,35 @@
         "dizi"
       ],
       "icon": "assets/icons/koreanturk.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "Koredizi",
+      "type": "Asya dizi",
+      "category": "asya",
+      "tags": [
+        "asya",
+        "dizi"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "Kototv",
+      "type": "Anime",
+      "category": "anime",
+      "tags": [
+        "anime"
+      ],
+      "icon": "assets/brand-mark.webp",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -1407,9 +2021,24 @@
         "film"
       ],
       "icon": "assets/icons/liderfilm.webp",
-      "cloudstream": false,
-      "passive": true,
+      "cloudstream": true,
+      "passive": false,
       "nuvio": false,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "LookMovie",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
       "nuvioAddon": false,
       "vpnNote": false
     },
@@ -1421,6 +2050,21 @@
         "film"
       ],
       "icon": "assets/icons/lovefilm.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "Meoo",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -1464,6 +2108,110 @@
         "cizgi"
       ],
       "icon": "assets/icons/minikago.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "MonosChinos",
+      "type": "Dizi",
+      "category": "dizi",
+      "tags": [
+        "dizi"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "Motchillyy",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "MotPhim",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "Movi47",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "Movie089",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "Movie4",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "Moviesjoy",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -1571,6 +2319,64 @@
       "vpnNote": false
     },
     {
+      "name": "Pelisflix",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "Pinoymoviehubs",
+      "type": "Film",
+      "category": "film",
+      "tags": [
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "Pinoymoviepedia",
+      "type": "Film",
+      "category": "film",
+      "tags": [
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "Pressplayz",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
       "name": "PuhuTV",
       "type": "Dizi/Film",
       "category": "tv",
@@ -1602,6 +2408,20 @@
       "vpnNote": false
     },
     {
+      "name": "Retroflix",
+      "type": "Film",
+      "category": "film",
+      "tags": [
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
       "name": "RoketDizi",
       "type": "Dizi",
       "category": "dizi",
@@ -1609,6 +2429,35 @@
         "dizi"
       ],
       "icon": "assets/icons/roketdizi.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "RoketFilm",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "Samehadaku",
+      "type": "Anime",
+      "category": "anime",
+      "tags": [
+        "anime"
+      ],
+      "icon": "assets/brand-mark.webp",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -1645,6 +2494,21 @@
       "vpnNote": false
     },
     {
+      "name": "Seriesdays",
+      "type": "Asya dizi",
+      "category": "asya",
+      "tags": [
+        "asya",
+        "dizi"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
       "name": "SetFilmIzle",
       "type": "Dizi/Film",
       "category": "dizi",
@@ -1674,6 +2538,20 @@
       "vpnNote": false
     },
     {
+      "name": "Shonen",
+      "type": "Anime",
+      "category": "anime",
+      "tags": [
+        "anime"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
       "name": "Shortizle",
       "type": "Dizi",
       "category": "dizi",
@@ -1696,6 +2574,20 @@
         "dizi"
       ],
       "icon": "assets/icons/showtv.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "Silverscrin",
+      "type": "Film",
+      "category": "film",
+      "tags": [
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -1834,6 +2726,65 @@
       "vpnNote": false
     },
     {
+      "name": "Streamingunity",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "Supercartoons",
+      "type": "Film",
+      "category": "film",
+      "tags": [
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "Superfilmizle",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "Thugtv",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
       "name": "TLCtr",
       "type": "Dizi",
       "category": "tv",
@@ -1892,6 +2843,20 @@
       "vpnNote": false
     },
     {
+      "name": "Turkanimelist",
+      "type": "Anime",
+      "category": "anime",
+      "tags": [
+        "anime"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
       "name": "TurkAnimeTV",
       "type": "Anime",
       "category": "anime",
@@ -1927,6 +2892,20 @@
         "film"
       ],
       "icon": "assets/icons/turkcedizi.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "TurkceFilmIzleHD",
+      "type": "Film",
+      "category": "film",
+      "tags": [
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -2007,6 +2986,49 @@
       "vpnNote": false
     },
     {
+      "name": "Vezifilmehd",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "Veziseriale",
+      "type": "Dizi",
+      "category": "dizi",
+      "tags": [
+        "dizi"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "Watchdocumentaries",
+      "type": "Film",
+      "category": "film",
+      "tags": [
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": false,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
       "name": "WebdramaTurkey2",
       "type": "Asya dizi/film",
       "category": "asya",
@@ -2059,6 +3081,36 @@
         "film"
       ],
       "icon": "assets/icons/webteizle.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "WedoTv",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "Wiflix",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -2124,6 +3176,21 @@
       "vpnNote": false
     },
     {
+      "name": "Youplex",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
       "name": "YouTubeDiziFilm",
       "type": "Dizi/Film",
       "category": "dizi",
@@ -2150,6 +3217,21 @@
       "cloudstream": false,
       "passive": true,
       "nuvio": false,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
+      "name": "Zetflix",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/brand-mark.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
       "nuvioAddon": false,
       "vpnNote": false
     },
