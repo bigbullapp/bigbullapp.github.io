@@ -1,11 +1,11 @@
 {
-  "version": "1.11.84",
+  "version": "1.11.85",
   "stats": {
     "cloudstream": 141,
     "passive": 8,
     "nuvioTotal": 147,
-    "nuvioActive": 137,
-    "nuvioPlugins": 139,
+    "nuvioActive": 136,
+    "nuvioPlugins": 138,
     "liveRows": 7,
     "liveChannels": 246
   },
@@ -895,7 +895,7 @@
       "icon": "assets/icons/dramadizilerim.webp",
       "cloudstream": true,
       "passive": false,
-      "nuvio": true,
+      "nuvio": false,
       "nuvioAddon": false,
       "vpnNote": false
     },
