@@ -170,24 +170,6 @@ export function computeSitemapSync(sitemapXml, dateStr = new Date().toISOString(
   return sitemapXml.replace(re, `$1${dateStr}$3`);
 }
 
-export function computeDesignSync(designMd, data) {
-  if (!data || !Array.isArray(data.providers)) {
-    throw new Error("Invalid providers.json payload");
-  }
-  const s = computeProviderStats(data);
-  let out = designMd;
-  out = out.replace(
-    /(- \*\*Product:\*\* Cloudstream ve Nuvio istemcileri için )\d+( Cloudstream modülü, )\d+( aktif Nuvio eklentisi ve )\d+( canlı TV kanalını tek kurulum adresinde sunan Türkçe sağlayıcı deposu \(toplam )\d+( sağlayıcı\)\.)/,
-    `$1${s.csCount}$2${s.nuvioActive}$3${s.liveChannels}$4${s.total}$5`
-  );
-  out = out.replace(
-    /(çerçevelere oturan )\d+( sağlayıcıyı kapsayan 3 sütunlu dizin)/,
-    `$1${s.total}$2`
-  );
-  out = syncCspScriptHashes(out);
-  return out;
-}
-
 export function computeHtmlSync(html, data) {
   if (!data || !Array.isArray(data.providers)) {
     throw new Error("Invalid providers.json payload");
@@ -328,7 +310,6 @@ export function computeHtmlSync(html, data) {
 export function syncHtml({ checkOnly = false, root = path.resolve(import.meta.dirname, ".."), lastmod } = {}) {
   const providersPath = path.join(root, "data", "providers.json");
   const indexPath = path.join(root, "index.html");
-  const designPath = path.join(root, "DESIGN.md");
   const sitemapPath = path.join(root, "sitemap.xml");
   const rawProviders = fs.readFileSync(providersPath, "utf8");
   const data = JSON.parse(rawProviders);
@@ -353,17 +334,7 @@ export function syncHtml({ checkOnly = false, root = path.resolve(import.meta.di
   const currentHtml = fs.readFileSync(indexPath, "utf8");
   const nextHtml = computeHtmlSync(currentHtml, data);
   const htmlChanged = nextHtml !== currentHtml;
-  let designChanged = false;
   let sitemapChanged = false;
-
-  if (fs.existsSync(designPath)) {
-    const currentDesign = fs.readFileSync(designPath, "utf8");
-    const nextDesign = computeDesignSync(currentDesign, data);
-    designChanged = nextDesign !== currentDesign;
-    if (!checkOnly && designChanged) {
-      fs.writeFileSync(designPath, nextDesign, "utf8");
-    }
-  }
 
   if (!checkOnly && htmlChanged) {
     fs.writeFileSync(indexPath, nextHtml, "utf8");
@@ -377,13 +348,12 @@ export function syncHtml({ checkOnly = false, root = path.resolve(import.meta.di
     }
   }
 
-  const changed = htmlChanged || designChanged;
+  const changed = htmlChanged;
   const s = computeProviderStats(data);
 
   return {
     changed,
     htmlChanged,
-    designChanged,
     sitemapChanged,
     version: s.version,
     cloudstream: s.csCount,
@@ -396,8 +366,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
   const checkOnly = process.argv.includes("--check");
   const res = syncHtml({ checkOnly });
   if (checkOnly && res.changed) {
-    const stale = [res.htmlChanged && "index.html", res.designChanged && "DESIGN.md"].filter(Boolean).join(", ");
-    console.error(`ERROR: ${stale} out of sync with data/providers.json. Run: node scripts/sync-html.mjs`);
+    console.error("ERROR: index.html out of sync with data/providers.json. Run: node scripts/sync-html.mjs");
     process.exit(1);
   }
   const verb = checkOnly ? "OK (in sync)" : (res.changed ? "UPDATED" : "OK (unchanged)");

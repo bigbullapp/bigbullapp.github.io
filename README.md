@@ -20,7 +20,7 @@ npm ci
 # ES modüllerini ve CSS'i derle, minify et ve içerik hash'li dist/ üret
 npm run build
 
-# index.html, DESIGN.md ve sitemap.xml dosyalarını data/providers.json ile senkronla
+# index.html ve sitemap.xml dosyalarını data/providers.json ile senkronla
 npm run sync
 
 # Yerel geliştirme sunucusu (http://127.0.0.1:4173)
@@ -47,13 +47,13 @@ npm run check:links
 | `assets/icons/` | Sağlayıcı kartları için normalize edilmiş 88×88 yerel WebP simgeler. |
 | `assets/tv-logos/` | **CanliTV / Nuvio canlı TV eklentileri için GitHub Pages üzerinden sunulan statik kanal logosu CDN'i** (web sayfasından doğrudan çağrılmaz; eklenti istemcileri bu URL'leri tüketir, silinmemelidir). |
 | `badges/` | Nuvio ve Stremio akış kartı rozet paketi (`bigbull-badges.json`, 110 rozet) ve regex derleyici (`compile-badge-regex.mjs`). |
-| `scripts/` | `build.mjs` (minify+hash), `sync-html.mjs` (HTML/CSP/DESIGN/sitemap senkronu), `sync-icons.mjs` (88×88 WebP), `generate-badges.mjs`, `check-links.mjs`, `serve.mjs`. |
+| `scripts/` | `build.mjs` (minify+hash), `sync-html.mjs` (HTML/CSP/sitemap senkronu), `sync-icons.mjs` (88×88 WebP), `generate-badges.mjs`, `check-links.mjs`, `serve.mjs`. |
 | `tests/` | `site.test.mjs` (şema, CSP, SEO, rozet regex, WebP/PNG bütünlüğü, performans bütçesi, birim testler) ve `e2e.spec.mjs` (Playwright + `axe-core`). |
 
 ## Veri Güncelleme ve Dağıtım Akışı
 
 1. Sağlayıcı kaynak kodu ve eklentiler ana depoda bulunur: <https://github.com/F0Rextasy/bigbullapp-cs>
-2. Ana depodaki yayın/güncelleme otomasyonu yeni `data/providers.json` dosyasını bu depoya aktarır ve `node scripts/sync-html.mjs` ile `index.html`, `DESIGN.md` ve `sitemap.xml` dosyalarını günceller ("Sağlayıcı dizini güncellendi" commit'leri).
+2. Ana depodaki yayın/güncelleme otomasyonu yeni `data/providers.json` dosyasını bu depoya aktarır ve `node scripts/sync-html.mjs` ile `index.html` ve `sitemap.xml` dosyalarını günceller ("Sağlayıcı dizini güncellendi" commit'leri).
 3. `main` dalına yapılan her push ve PR'da `.github/workflows/ci.yml` çalışır (`npm run check`, Playwright + `axe-core`, dış link kontrolü ve Lighthouse CI); GitHub Pages doğrudan `main` dalının kök dizininden yayın yapar (`.nojekyll` ile Jekyll devre dışıdır).
 
 ## Katkı Kuralları

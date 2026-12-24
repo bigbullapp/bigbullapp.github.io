@@ -6,12 +6,12 @@ Design Read: Reading this as: Turkish streaming plugin repository for Cloudstrea
 
 ## Yon (Direction)
 
-- **Product:** Cloudstream ve Nuvio istemcileri için 141 Cloudstream modülü, 137 aktif Nuvio eklentisi ve 245 canlı TV kanalını tek kurulum adresinde sunan Türkçe sağlayıcı deposu (toplam 145 sağlayıcı).
+- **Product:** Cloudstream ve Nuvio istemcileri için Türkçe dizi, film, anime ve canlı TV sağlayıcılarını tek kurulum adresinde sunan eklenti deposu.
 - **Character:** editoryal, optik, davetkar
 - **World:** BigBullApp'in ikonik kulaklıklı karakterinin geniş ekran altın halesi üzerinde süzülen yalın optik cam paneller (Liquid Glass).
 - **Moments:**
   1. Hero arkasını kaplayan dev BigBullApp illüstrasyonu üzerinde yüzen Liquid Glass üst bar ve Kurulum konsolu.
-  2. Cam kenarlıklı (specular rim-light) çerçevelere oturan 145 sağlayıcıyı kapsayan 3 sütunlu dizin (Kart/Tablo görünümü, dinamik KPI/grafik filtreleme) ve yenilenmiş Liquid Glass alt bilgi paneli.
+  2. Cam kenarlıklı (specular rim-light) çerçevelere oturan 3 sütunlu sağlayıcı dizini (Kart/Tablo görünümü, dinamik KPI/grafik filtreleme) ve yenilenmiş Liquid Glass alt bilgi paneli.
 - **Signature:** İkonik BigBullApp altın (`#F4B942`) vurgusu, optik cam kenar yansıması ve dokunsal `tabular-nums` indeks sayıları.
 
 ## Renk Sistemi

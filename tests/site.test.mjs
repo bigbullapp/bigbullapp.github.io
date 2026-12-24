@@ -7,7 +7,7 @@ import vm from "node:vm";
 import zlib from "node:zlib";
 import { compileBadgePattern } from "../badges/compile-badge-regex.mjs";
 import { SPECS as BADGE_SPECS } from "../scripts/generate-badges.mjs";
-import { computeDesignSync, computeHtmlSync, computeSitemapSync, syncCspScriptHashes, syncHtml } from "../scripts/sync-html.mjs";
+import { computeHtmlSync, computeSitemapSync, syncCspScriptHashes, syncHtml } from "../scripts/sync-html.mjs";
 import { resolveInstallTarget } from "../src/js/constants.js";
 import { computeProviderSummary, safeIconPath } from "../src/js/stats.js";
 
@@ -727,11 +727,6 @@ test("scripts/sync-html.mjs keeps index.html in sync, updates SVG metrics CSP-sa
   assert.ok(synced.includes('"softwareVersion": "v9.9.9"'));
   assert.ok(synced.includes("<li><strong>P0</strong> (Pasif)</li>"));
   assert.equal(/\sstyle="/i.test(synced), false, "Synced HTML must remain CSP-safe with zero inline styles");
-
-  const syncedDesign = computeDesignSync(readUtf8("DESIGN.md"), mockData);
-  assert.ok(syncedDesign.includes("199 Cloudstream modülü, 195 aktif Nuvio eklentisi ve 321 canlı TV kanalını"));
-  assert.ok(syncedDesign.includes("toplam 200 sağlayıcı"));
-  assert.ok(syncedDesign.includes("oturan 200 sağlayıcıyı kapsayan"));
 
   const updatedSitemap = computeSitemapSync(readUtf8("sitemap.xml"), "2026-12-31");
   assert.ok(updatedSitemap.includes("<lastmod>2026-12-31</lastmod>"));
