@@ -1,11 +1,11 @@
 {
-  "version": "2.0.9",
+  "version": "2.0.10",
   "stats": {
     "cloudstream": 186,
     "passive": 7,
     "nuvioTotal": 189,
-    "nuvioActive": 179,
-    "nuvioPlugins": 180,
+    "nuvioActive": 178,
+    "nuvioPlugins": 179,
     "liveRows": 7,
     "liveChannels": 246
   },
@@ -1965,7 +1965,7 @@
       "icon": "assets/brand-mark.webp",
       "cloudstream": true,
       "passive": false,
-      "nuvio": true,
+      "nuvio": false,
       "nuvioAddon": false,
       "vpnNote": false
     },
