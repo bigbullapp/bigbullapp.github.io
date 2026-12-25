@@ -1,11 +1,11 @@
 {
-  "version": "2.0.17",
+  "version": "2.0.19",
   "stats": {
-    "cloudstream": 185,
-    "passive": 8,
+    "cloudstream": 184,
+    "passive": 9,
     "nuvioTotal": 189,
-    "nuvioActive": 174,
-    "nuvioPlugins": 175,
+    "nuvioActive": 173,
+    "nuvioPlugins": 174,
     "liveRows": 7,
     "liveChannels": 246
   },
@@ -1127,9 +1127,9 @@
         "film"
       ],
       "icon": "assets/icons/filmcibaba.webp",
-      "cloudstream": true,
-      "passive": false,
-      "nuvio": true,
+      "cloudstream": false,
+      "passive": true,
+      "nuvio": false,
       "nuvioAddon": false,
       "vpnNote": false
     },
