@@ -1,11 +1,11 @@
 {
-  "version": "2.0.10",
+  "version": "2.0.11",
   "stats": {
-    "cloudstream": 186,
-    "passive": 7,
+    "cloudstream": 185,
+    "passive": 8,
     "nuvioTotal": 189,
-    "nuvioActive": 178,
-    "nuvioPlugins": 179,
+    "nuvioActive": 177,
+    "nuvioPlugins": 178,
     "liveRows": 7,
     "liveChannels": 246
   },
@@ -1497,9 +1497,9 @@
         "film"
       ],
       "icon": "assets/icons/hdfilmcehennemi.webp",
-      "cloudstream": true,
-      "passive": false,
-      "nuvio": true,
+      "cloudstream": false,
+      "passive": true,
+      "nuvio": false,
       "nuvioAddon": false,
       "vpnNote": false
     },
