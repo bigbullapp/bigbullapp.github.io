@@ -1,11 +1,11 @@
 {
-  "version": "2.0.8",
+  "version": "2.0.9",
   "stats": {
-    "cloudstream": 187,
-    "passive": 6,
+    "cloudstream": 186,
+    "passive": 7,
     "nuvioTotal": 189,
-    "nuvioActive": 180,
-    "nuvioPlugins": 181,
+    "nuvioActive": 179,
+    "nuvioPlugins": 180,
     "liveRows": 7,
     "liveChannels": 246
   },
@@ -821,9 +821,9 @@
         "film"
       ],
       "icon": "assets/icons/dizilife.webp",
-      "cloudstream": true,
-      "passive": false,
-      "nuvio": true,
+      "cloudstream": false,
+      "passive": true,
+      "nuvio": false,
       "nuvioAddon": false,
       "vpnNote": false
     },
