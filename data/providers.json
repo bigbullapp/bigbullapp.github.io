@@ -1,11 +1,11 @@
 {
-  "version": "2.0.11",
+  "version": "2.0.15",
   "stats": {
     "cloudstream": 185,
     "passive": 8,
     "nuvioTotal": 189,
-    "nuvioActive": 177,
-    "nuvioPlugins": 178,
+    "nuvioActive": 174,
+    "nuvioPlugins": 175,
     "liveRows": 7,
     "liveChannels": 246
   },
@@ -1789,7 +1789,7 @@
       "icon": "assets/brand-mark.webp",
       "cloudstream": true,
       "passive": false,
-      "nuvio": true,
+      "nuvio": false,
       "nuvioAddon": false,
       "vpnNote": false
     },
@@ -1848,7 +1848,7 @@
       "icon": "assets/brand-mark.webp",
       "cloudstream": true,
       "passive": false,
-      "nuvio": true,
+      "nuvio": false,
       "nuvioAddon": false,
       "vpnNote": false
     },
@@ -2270,7 +2270,7 @@
       "icon": "assets/icons/sinecini.png",
       "cloudstream": true,
       "passive": false,
-      "nuvio": true,
+      "nuvio": false,
       "nuvioAddon": false,
       "vpnNote": false
     },
