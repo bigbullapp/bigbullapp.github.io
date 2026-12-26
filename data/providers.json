@@ -1,8 +1,8 @@
 {
-  "version": "2.0.19",
+  "version": "2.0.21",
   "stats": {
-    "cloudstream": 184,
-    "passive": 9,
+    "cloudstream": 183,
+    "passive": 10,
     "nuvioTotal": 189,
     "nuvioActive": 173,
     "nuvioPlugins": 174,
@@ -2268,8 +2268,8 @@
         "film"
       ],
       "icon": "assets/icons/sinecini.png",
-      "cloudstream": true,
-      "passive": false,
+      "cloudstream": false,
+      "passive": true,
       "nuvio": false,
       "nuvioAddon": false,
       "vpnNote": false
