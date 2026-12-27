@@ -1,11 +1,11 @@
 {
-  "version": "2.0.24",
+  "version": "2.0.26",
   "stats": {
-    "cloudstream": 180,
-    "passive": 13,
+    "cloudstream": 184,
+    "passive": 9,
     "nuvioTotal": 189,
-    "nuvioActive": 170,
-    "nuvioPlugins": 171,
+    "nuvioActive": 177,
+    "nuvioPlugins": 178,
     "liveRows": 7,
     "liveChannels": 246
   },
@@ -440,9 +440,9 @@
         "cizgi"
       ],
       "icon": "assets/icons/cizgimax.webp",
-      "cloudstream": false,
-      "passive": true,
-      "nuvio": false,
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
       "nuvioAddon": false,
       "vpnNote": false
     },
@@ -1025,7 +1025,7 @@
       "icon": "assets/icons/dramadizilerim.webp",
       "cloudstream": true,
       "passive": false,
-      "nuvio": false,
+      "nuvio": true,
       "nuvioAddon": false,
       "vpnNote": false
     },
@@ -1127,9 +1127,9 @@
         "film"
       ],
       "icon": "assets/icons/filmcibaba.webp",
-      "cloudstream": false,
-      "passive": true,
-      "nuvio": false,
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
       "nuvioAddon": false,
       "vpnNote": false
     },
@@ -1497,8 +1497,8 @@
         "film"
       ],
       "icon": "assets/icons/hdfilmcehennemi.webp",
-      "cloudstream": false,
-      "passive": true,
+      "cloudstream": true,
+      "passive": false,
       "nuvio": false,
       "nuvioAddon": false,
       "vpnNote": false
@@ -1789,7 +1789,7 @@
       "icon": "assets/brand-mark.webp",
       "cloudstream": true,
       "passive": false,
-      "nuvio": false,
+      "nuvio": true,
       "nuvioAddon": false,
       "vpnNote": false
     },
@@ -1848,7 +1848,7 @@
       "icon": "assets/brand-mark.webp",
       "cloudstream": true,
       "passive": false,
-      "nuvio": false,
+      "nuvio": true,
       "nuvioAddon": false,
       "vpnNote": false
     },
@@ -1965,7 +1965,7 @@
       "icon": "assets/brand-mark.webp",
       "cloudstream": true,
       "passive": false,
-      "nuvio": false,
+      "nuvio": true,
       "nuvioAddon": false,
       "vpnNote": false
     },
@@ -2078,9 +2078,9 @@
         "film"
       ],
       "icon": "assets/icons/p720pizle.webp",
-      "cloudstream": false,
-      "passive": true,
-      "nuvio": false,
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
       "nuvioAddon": false,
       "vpnNote": false
     },
