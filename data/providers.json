@@ -1,11 +1,11 @@
 {
-  "version": "2.0.35",
+  "version": "2.0.36",
   "stats": {
-    "cloudstream": 169,
+    "cloudstream": 161,
     "passive": 9,
-    "nuvioTotal": 174,
-    "nuvioActive": 162,
-    "nuvioPlugins": 163,
+    "nuvioTotal": 167,
+    "nuvioActive": 155,
+    "nuvioPlugins": 156,
     "liveRows": 7,
     "liveChannels": 245
   },
@@ -1386,36 +1386,6 @@
       "vpnNote": false
     },
     {
-      "name": "Gamatotv",
-      "type": "Dizi/Film",
-      "category": "dizi",
-      "tags": [
-        "dizi",
-        "film"
-      ],
-      "icon": "assets/brand-mark.webp",
-      "cloudstream": true,
-      "passive": false,
-      "nuvio": true,
-      "nuvioAddon": false,
-      "vpnNote": false
-    },
-    {
-      "name": "GoodMovie2",
-      "type": "Asya dizi",
-      "category": "asya",
-      "tags": [
-        "asya",
-        "dizi"
-      ],
-      "icon": "assets/brand-mark.webp",
-      "cloudstream": true,
-      "passive": false,
-      "nuvio": true,
-      "nuvioAddon": false,
-      "vpnNote": false
-    },
-    {
       "name": "HDCehennemi",
       "type": "Film",
       "category": "film",
@@ -1559,21 +1529,6 @@
       "vpnNote": false
     },
     {
-      "name": "HDrezka",
-      "type": "Dizi/Film",
-      "category": "dizi",
-      "tags": [
-        "dizi",
-        "film"
-      ],
-      "icon": "assets/brand-mark.webp",
-      "cloudstream": true,
-      "passive": false,
-      "nuvio": true,
-      "nuvioAddon": false,
-      "vpnNote": false
-    },
-    {
       "name": "InatTV",
       "type": "Canlı TV",
       "category": "canli",
@@ -1639,22 +1594,6 @@
         "dizi"
       ],
       "icon": "assets/icons/kanald.webp",
-      "cloudstream": true,
-      "passive": false,
-      "nuvio": true,
-      "nuvioAddon": false,
-      "vpnNote": false
-    },
-    {
-      "name": "Kodasusaka",
-      "type": "Asya dizi/film",
-      "category": "asya",
-      "tags": [
-        "asya",
-        "dizi",
-        "film"
-      ],
-      "icon": "assets/brand-mark.webp",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -1793,21 +1732,6 @@
       "vpnNote": false
     },
     {
-      "name": "Movie089",
-      "type": "Dizi/Film",
-      "category": "dizi",
-      "tags": [
-        "dizi",
-        "film"
-      ],
-      "icon": "assets/brand-mark.webp",
-      "cloudstream": true,
-      "passive": false,
-      "nuvio": true,
-      "nuvioAddon": false,
-      "vpnNote": false
-    },
-    {
       "name": "NetFilmizle",
       "type": "Film",
       "category": "film",
@@ -1932,20 +1856,6 @@
         "film"
       ],
       "icon": "assets/icons/rectv.webp",
-      "cloudstream": true,
-      "passive": false,
-      "nuvio": true,
-      "nuvioAddon": false,
-      "vpnNote": false
-    },
-    {
-      "name": "Retroflix",
-      "type": "Film",
-      "category": "film",
-      "tags": [
-        "film"
-      ],
-      "icon": "assets/brand-mark.webp",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -2401,20 +2311,6 @@
       "vpnNote": false
     },
     {
-      "name": "Watchdocumentaries",
-      "type": "Film",
-      "category": "film",
-      "tags": [
-        "film"
-      ],
-      "icon": "assets/brand-mark.webp",
-      "cloudstream": true,
-      "passive": false,
-      "nuvio": false,
-      "nuvioAddon": false,
-      "vpnNote": false
-    },
-    {
       "name": "WebdramaTurkey2",
       "type": "Asya dizi/film",
       "category": "asya",
@@ -2558,21 +2454,6 @@
       "cloudstream": false,
       "passive": true,
       "nuvio": false,
-      "nuvioAddon": false,
-      "vpnNote": false
-    },
-    {
-      "name": "Zetflix",
-      "type": "Dizi/Film",
-      "category": "dizi",
-      "tags": [
-        "dizi",
-        "film"
-      ],
-      "icon": "assets/brand-mark.webp",
-      "cloudstream": true,
-      "passive": false,
-      "nuvio": true,
       "nuvioAddon": false,
       "vpnNote": false
     },
