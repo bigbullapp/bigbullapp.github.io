@@ -1,13 +1,13 @@
 {
-  "version": "2.0.32",
+  "version": "2.0.33",
   "stats": {
-    "cloudstream": 184,
+    "cloudstream": 188,
     "passive": 9,
-    "nuvioTotal": 189,
-    "nuvioActive": 177,
-    "nuvioPlugins": 178,
+    "nuvioTotal": 192,
+    "nuvioActive": 180,
+    "nuvioPlugins": 181,
     "liveRows": 7,
-    "liveChannels": 246
+    "liveChannels": 245
   },
   "providers": [
     {
@@ -478,6 +478,21 @@
       "vpnNote": false
     },
     {
+      "name": "Daoban",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/icons/daoban.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
       "name": "Ddizi",
       "type": "Dizi",
       "category": "dizi",
@@ -702,7 +717,7 @@
         "dizi",
         "film"
       ],
-      "icon": "assets/icons/dizifilmnow.png",
+      "icon": "assets/icons/dizifilmnow.webp",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -1104,6 +1119,21 @@
       "vpnNote": false
     },
     {
+      "name": "Filmania",
+      "type": "Dizi/Film",
+      "category": "dizi",
+      "tags": [
+        "dizi",
+        "film"
+      ],
+      "icon": "assets/icons/filmania.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
       "name": "FilmBurada",
       "type": "Dizi/Film",
       "category": "dizi",
@@ -1262,6 +1292,20 @@
       "vpnNote": false
     },
     {
+      "name": "FilmIzlesene4K",
+      "type": "Film",
+      "category": "film",
+      "tags": [
+        "film"
+      ],
+      "icon": "assets/icons/filmizlesene4k.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": true,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
       "name": "Filmizleyim",
       "type": "Dizi/Film",
       "category": "dizi",
@@ -1389,6 +1433,20 @@
       "vpnNote": false
     },
     {
+      "name": "FullHDDiziIzle",
+      "type": "Dizi",
+      "category": "dizi",
+      "tags": [
+        "dizi"
+      ],
+      "icon": "assets/icons/fullhddiziizle.webp",
+      "cloudstream": true,
+      "passive": false,
+      "nuvio": false,
+      "nuvioAddon": false,
+      "vpnNote": false
+    },
+    {
       "name": "FullHDFilm",
       "type": "Film",
       "category": "film",
@@ -1423,7 +1481,7 @@
       "tags": [
         "film"
       ],
-      "icon": "assets/icons/fullhdfilmorg.png",
+      "icon": "assets/icons/fullhdfilmorg.webp",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
@@ -2267,7 +2325,7 @@
         "dizi",
         "film"
       ],
-      "icon": "assets/icons/sinecini.png",
+      "icon": "assets/icons/sinecini.webp",
       "cloudstream": false,
       "passive": true,
       "nuvio": false,
@@ -2717,7 +2775,7 @@
         "dizi",
         "film"
       ],
-      "icon": "assets/icons/yenikaynak.png",
+      "icon": "assets/icons/yenikaynak.webp",
       "cloudstream": true,
       "passive": false,
       "nuvio": true,
