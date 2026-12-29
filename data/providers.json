@@ -1,11 +1,11 @@
 {
-  "version": "2.0.45",
+  "version": "2.0.46",
   "stats": {
     "cloudstream": 161,
     "passive": 9,
     "nuvioTotal": 167,
-    "nuvioActive": 155,
-    "nuvioPlugins": 158,
+    "nuvioActive": 157,
+    "nuvioPlugins": 160,
     "liveRows": 7,
     "liveChannels": 245
   },
@@ -823,7 +823,7 @@
       "icon": "assets/icons/dizipal.webp",
       "cloudstream": true,
       "passive": false,
-      "nuvio": false,
+      "nuvio": true,
       "nuvioAddon": false,
       "vpnNote": false
     },
@@ -1409,7 +1409,7 @@
       "icon": "assets/icons/hdfilmcehennemi.webp",
       "cloudstream": true,
       "passive": false,
-      "nuvio": false,
+      "nuvio": true,
       "nuvioAddon": false,
       "vpnNote": false
     },
