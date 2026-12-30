@@ -1,11 +1,11 @@
 {
-  "version": "2.0.47",
+  "version": "2.0.48",
   "stats": {
-    "cloudstream": 161,
-    "passive": 9,
+    "cloudstream": 163,
+    "passive": 7,
     "nuvioTotal": 167,
     "nuvioActive": 157,
-    "nuvioPlugins": 160,
+    "nuvioPlugins": 158,
     "liveRows": 7,
     "liveChannels": 245
   },
@@ -178,8 +178,8 @@
         "film"
       ],
       "icon": "assets/icons/asyafanatikleri.webp",
-      "cloudstream": false,
-      "passive": true,
+      "cloudstream": true,
+      "passive": false,
       "nuvio": true,
       "nuvioAddon": false,
       "vpnNote": false
@@ -328,7 +328,7 @@
       "icon": "assets/icons/buzfilmizle3.webp",
       "cloudstream": true,
       "passive": false,
-      "nuvio": true,
+      "nuvio": false,
       "nuvioAddon": false,
       "vpnNote": false
     },
@@ -1668,8 +1668,8 @@
         "film"
       ],
       "icon": "assets/icons/liderfilm.webp",
-      "cloudstream": false,
-      "passive": true,
+      "cloudstream": true,
+      "passive": false,
       "nuvio": true,
       "nuvioAddon": false,
       "vpnNote": false
@@ -2467,7 +2467,7 @@
       "icon": "assets/icons/zipfilmizle.webp",
       "cloudstream": true,
       "passive": false,
-      "nuvio": true,
+      "nuvio": false,
       "nuvioAddon": false,
       "vpnNote": false
     }
